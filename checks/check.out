@@ -1,0 +1,4 @@
+C3^2 formal test: dim S = 10, full norm = 0, cyclic ranks = [3, 3, 3, 3]
+local image and strict dual dimensions, R / I = (9, 1) (9, 2)
+C3 unipotent lifts mod 9: 81; odd norm coefficients: OK; p=2 test fails as required
+order 243 nonnormal C9; orbit stabilizers = [[9, 3, 1], [9, 3, 1], [9, 3, 1]] ; [G:J0]=9

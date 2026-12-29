@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}\nolimits}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Regular Galois summands in odd torsion of Tate--Shafarevich groups},pdfauthor={Anonymous},pdfsubject={Preprint, version 1},pdfcreator={LaTeX}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\title{Regular Galois summands in odd torsion of\\ Tate--Shafarevich groups}
+\author{Anonymous}
+\date{Version 1 \quad 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a finite Galois extension $K/\Q$ with group $G$. For each $p\in\{3,5\}$ we construct a sequence of semistable elliptic curves $B/\Q$ with distinct $j$-invariants and bounded Mordell--Weil rank over $K$ such that
+\[
+   \Sha(B/K)[p]\simeq \F_p[G]^{m_B}\oplus V_B,\qquad
+   m_B\longrightarrow\infty,\qquad \dim_{\F_p}V_B=O_K(1).
+\]
+The two primes use different sequences. The construction also gives permutation summands compatible with restriction and corestriction through all intermediate fields. At three, a normal cyclic subgroup of order $3^a$ leads to orthogonal summands of exponent $3^{a+1}$ in the full group, with regular action on restriction to subgroups meeting the cyclic subgroup trivially. For one explicit rational curve we obtain an orthogonal $(\Z/9)^6$ over infinitely many cyclic cubic fields. No finiteness hypothesis on Tate--Shafarevich groups is required.
+\end{abstract}
+
+\section{Introduction and statements}
+How much of the Galois module $\Sha(B/K)[p]$ can one prescribe while keeping $K$ fixed and the rank over $K$ bounded? Our main result gives a regular module up to bounded dimension for $p=3$ and $5$, including the case $p\mid |G|$. We use two isogenies of coprime degrees. A two-isogeny bounds the rank by imposing opposite local conditions at paired primes. A $p$-isogeny puts both primes of each pair on the same side of a second descent. Valuation vectors in this descent retain the action of $G$, while the opposite Selmer group contributes only bounded dimension.
+
+Let $K/\Q$ be finite Galois with group $G$ of order $D$. Write $\Sha(B/L)$ for the kernel of localization from $H^1(L,B)$ to the product of the local cohomology groups. We write $\Sel_\eta(B/L)$ for the isogeny Selmer group with $B$ the source of $\eta$. Write $r=r_1(K)+r_2(K)$ and $h_l(L)=\dim_{\F_l}\Cl(L)[l]$. Put $C_0=41000$ and
+\[
+ R=2r+2h_2(K)+(2C_0+4)D,\qquad
+ B_p(M)=h_p(M)+(2C_0+1)[M:\Q]+R+2.
+\]
+The constants are deliberately loose. Write $[x]_+=\max(x,0)$.
+\begin{theorem}\label{main}
+Fix $p\in\{3,5\}$, $k=\F_p$, $N\triangleleft G$, $M=K^N$, $H=G/N$. Choose any $g\in N$ of odd order, including $1$. For every $t\ge1$ there are infinitely many semistable elliptic curves $B/\Q$ of distinct $j$-invariants with $\rk B(K)\le R$ such that
+\[
+ \operatorname{im}\big(\Sha(B/M)[p]\to\Sha(B/K)[p]^N\big)
+       \supseteq (kH)^{[2t-B_p(M)]_+}.
+\]
+The copies split as $kH$-modules in the indicated target. There are $2t$ designated rational primes whose Frobenius in $K$ can be taken to be $g$, and at most $C_0$ additional bad primes.
+\end{theorem}
+
+\begin{theorem}\label{perm}
+More generally prescribe $t_C$ pairs for each member $C$ of a list of distinct odd cyclic subgroups of $G$, with $\sum t_C=t$. There is an embedding
+\[
+             \bigoplus_C k[G/C]^{[2t_C-B_p(K^C)]_+}
+                  \lhook\joinrel\longrightarrow\Sha(B/K)[p].
+\]
+The cokernel has dimension bounded independently of the $t_C$. After discarding a bounded number of copies per type, the embedding splits even for $p\mid |C|$. Taking only $C=1$ gives $kG$-free summands with bounded complement. With this same choice of subgroup and $p=3$ one can in addition arrange $2[t-O_K(1)]_+$ copies of $\F_3G$ splitting orthogonally in the entire $\Sha(B/K)$, with the explicit loss in Section~\ref{ctsec}.
+\end{theorem}
+
+In particular, with $C=1$ the free summand before the bounded trimming already splits, by self-injectivity. Its multiplicity can be taken to be $[2t-B_p(K)]_+$, and the complementary dimension is at most $E_K+D B_p(K)$ with $E_K$ as in Section~5. Taking $t$ successively larger and avoiding previously chosen $j$-invariants proves the assertion of the abstract.
+
+\paragraph{Related work.}
+Rohrlich \cite{Roh} used Kramer's family to obtain arbitrarily many copies of the regular representation in two-torsion over a fixed finite Galois extension. Matsuno \cite[Theorem 5.1]{Mat} obtained arbitrarily many independent elements of order $2n$ over each fixed cyclic extension of odd degree $n$. Ouyang and Xie \cite{OX} study unboundedness in fixed cyclic extensions. We could not check the detailed scope of their results against the full text.
+
+Over $\Q$, Aoki \cite[Theorem 1.1]{Ao} proved unboundedness of three-torsion in the semistable family obtained by quotienting $y^2+axy+by=x^3$ by $(0,0)$. His argument already features a diagonal cubic-residue pairing \cite[Section 7, following (27)]{Ao}. Fisher \cite[Section 3.3, Corollary 3]{Fi} proved unboundedness of five-torsion by comparing two descents, explaining on p.~195 the role of the isogenous curves. Here we impose additional quadratic matching on entire prime orbits to control the rank over $K$. In the orthogonal construction the cubic matching is imposed simultaneously, sometimes over a smaller field.
+
+Graham \cite[Theorem 1]{Gr} obtains arbitrary multiplicity of order $25$ over $\Q$ on sets of quadratic twists of lower density arbitrarily close to one, with rank at most one. Kim and Yu \cite{KY} obtain direct summands at two under quadratic twisting. Xu \cite[Theorems 1.1, 1.2 and 6.3]{Xu} compares higher Cassels--Tate pairings for a fixed CM curve over varying cyclic cubic extensions of $\Q(\sqrt{-3})$, distinguishing elementary divisors at equal discriminant. Our higher-layer results use the traces on a common permutation module for the intermediate fields of a fixed extension.
+
+\paragraph{Organization.}
+Sections~2--5 prove the regular and permutation assertions. Section~6 gives the orthogonal strengthening at three. Sections~7--8 pass to higher torsion by transfer and duality. Section~9 gives a numerical certificate together with the proof that lifts it to the full group. Section~10 treats a separate comparison for arbitrary odd primes and explains a limitation of cyclic tests.
+
+\paragraph{Disclosure.}
+The research, manuscript and computational checks were generated with OpenAI Codex. Separate AI reviews examined the arguments and selected calculations. No independent human verification, formal proof, peer review or claim of priority is asserted.
+
+\section{Quadratic prime matching and a small sieve}
+Write $V_S(L)$ for the square classes of $L$ with even valuations outside a set $S$ of finite primes. The dimension of $V_\emptyset(K)$ is $r+h_2(K)$ by units and the divisor sequence. Parities on $S$ are arbitrary when all those primes represent classes in $2\Cl(K)$.
+\begin{lemma}\label{matching}
+For a list $g_i$ of odd-order elements of $G$ there are distinct unramified rational primes $u_i,v_i>101$ with the indicated Frobenius representatives at chosen places $\mathfrak u_i,\mathfrak v_i$. Let $P,Q$ be the unions of the respective full prime orbits. Parities on $P\sqcup Q$ are arbitrary and, for $x\in V_P(K)$,
+\[
+  [x]_{\gamma\mathfrak v_i}=v_{\gamma\mathfrak u_i}(x)\bmod 2
+       \quad(\gamma\in G).
+\]
+Here brackets record the nonsquare bit after an even power of a uniformizer is removed. A prescribed finite set can be avoided.
+\end{lemma}
+\begin{proof}
+Use the maximal elementary two-extension of $K$ in its Hilbert class field. In its group over $\Q$, lift each $g_i$ of odd order $f$ to order $f$ by raising any lift to $1+f$. Chebotarev gives the $u_i$, with relative Frobenius trivial, as needed for parity. In $K(\sqrt{V_P(K)})/\Q$ lift $g_i$ the same way and multiply the lift by the Kummer functional $x\mapsto v_{\mathfrak u_i}(x)\bmod 2$. The functional is fixed by $g_i$, so the $f$th power is precisely this functional. Chebotarev and conjugation now give the displayed conditions at all places above $v_i$. The functional kills $V_\emptyset$, which contains defining classes of all everywhere unramified quadratic extensions. This proves the remaining parity assertion.
+\end{proof}
+
+\begin{lemma}\label{sieve}
+Let $f\in\Z[T]$ have degree between one and nine. For every prime $q>101$ suppose that at most nine classes modulo $q$ are forbidden and these include the zeros of $f$. For arbitrarily large $X$ one can take an integer $T\in[X,2X]$ avoiding the forbidden classes for $101<q\le X^{1/4000}$. Then $f(T)\ne0$ and has at most $40000$ distinct prime divisors. The threshold for $X$ may depend on $f$.
+\end{lemma}
+\begin{proof}
+Here is an elementary Brun sieve with wasteful constants. Put $z=X^{1/4000}$. Group the primes into bands $(\sqrt y,y]$ with $y=z^{2^{-i}}$, $i=0,1,\ldots$, stopping at $101$ and omitting smaller primes. Write $\rho(q)$ for the forbidden count. In each band
+$\lambda=\sum \rho(q)/q\le54$. Indeed $\sum_{q\le x}\log q\le4x$ by bounding the prime product on $(2^{j-1},2^j]$ by the corresponding central binomial coefficient and rounding $x$ up to a power of two. Partial summation over $(\sqrt y,y]$ gives $\sum 1/q\le4+8/\log y$ for $y\ge101$.
+
+Let $U_i,L_i$ be inclusion-exclusion truncated after $m_i=500+2i$ and $m_i+1$ terms by subset size, respectively, including the constant term. The indicator of no hit is bounded below by
+$\prod U_i-\sum_i(U_i-L_i)\prod_{j\ne i}U_j$, by telescoping between the individual indicators and their nonnegative upper bounds. In the independent model with probabilities $\rho(q)/q$, the expected value of $U_i$ is at least $\prod(1-\rho(q)/q)\ge e^{-108}$ on the band. The expected gap is at most $54^{m_i+1}/(m_i+1)!$. The sum of relative gaps is below $1/2$, by $n!\ge(n/e)^n$ and geometric comparison. Thus the independent expectation is at least a positive constant times a fixed inverse power of $\log X$, since there are $O(\log\log X)$ bands.
+
+All squarefree moduli in the expansion are at most $z^{\sum_i(501+2i)2^{-i}}=z^{1006}<X^{1/3}$. By the Chinese remainder theorem the error per monomial in replacing the count by its expected main term is at most $2\cdot9^{\omega(d)}$ for modulus $d$. Summing gives $O((1+\log\log X)X^{1/3}(1+\log X)^8)$ by the ninefold divisor bound, obtained by summing over the first eight factors. This is negligible. Finally $0<|f(T)|\le X^{10}$ for sufficiently large $X$. The prime divisors above $101$ number at most $40000$, and in fact $|f(T)|\le X^{9.5}$ for sufficiently large $X$, leaving room for the smaller primes as well.
+\end{proof}
+
+\section{Two rational models}
+Let $U=\prod u_i,V=\prod v_i$ from Lemma~\ref{matching}. In the next two models the designated primes in these products may also have arbitrary positive exponents, since the sieve only requires their support. We use $A$ for the source, $P_0=(0,0)$ for its point of order $p$, $B=A/\langle P_0\rangle$, $\phi:A\to B$ for this quotient and $\psi$ for its dual. The designated sets are $P,Q$. In both constructions $A$ also has a rational point of order two. Completing the square and translating this root to zero gives
+\[
+             Y^2=X(X^2+cX+b),\qquad b'=c^2-4b.                 \tag{1}
+\]
+At the first set we require $b=0$ and $c$ a nonzero square in the residue field. At the second we require $b'=0$ and $-c/2$ a nonzero square. We take all free parameters large enough to avoid singular curves.
+
+\paragraph{Three.}
+Take $u=U$, $v=VL$, $a=v-2u$, $b_0=u^2v$ and
+\[
+ A:\ y^2+axy+b_0 y=x^3,\quad
+ \Delta=u^6v^3(v+u)^2(v-8u),\quad c_4=a(a^3-24b_0).
+\]
+The tangent at $P_0$ is a flex. The two-root is $x=-u^2$ and (1) has
+\[
+ c=(a^2-12u^2)/4,\qquad b=u^3(v+u),\qquad b'=v^3(v-8u)/16 .
+\]
+Choose $L$ odd, with $v\equiv u\bmod 3$, and prime to $UV$. At two $a$ is odd, and at three $a$ is a unit. At primes greater than three the only possible extra bad factors are $v+u,v-8u$ besides $uv$. At any prime $q>3$ dividing $v+u$ or $v-8u$, $c_4$ reduces respectively to $9u^4$ or $144u^4$. The other cases follow from coprimality. Thus the model is semistable and minimal. At $P,Q$ the required squares are $v^2/4,u^2$, respectively. The point $P_0$ reduces to the node with split tangents at both sets.
+
+Apply Lemma~\ref{sieve} to $L(v+u)(v-8u)$ after the stated congruences. At primes of $U$ or $V$ prescribe $L$ nonzero as well. The polynomial is nonzero modulo each large prime. At a prime of $V$ the last factors are units and at one of $U$ it reduces to a nonzero multiple of $L^3$. The sieve makes the auxiliary bad set bounded, with all conditions at $UV$ enforced by taking $X$ sufficiently large.
+
+\paragraph{Five.}
+Take
+\[
+ u=5U,\qquad v=VL,\qquad n=-u^2v,\qquad d=(v-2u)(v-u)^2,
+\]
+where $L$ is odd and prime to $5UV$. Use the model
+\[
+ A:\ y^2+(d-n)xy-nd^2y=x^3-ndx^2 ,
+ \quad\Delta=n^5d^5(n^2-11nd-d^2).
+\]
+After scaling by $d$ it is the Tate form with parameter $z=n/d$. In that form $2P_0=(z,z^2)$ and $3P_0=(z,0)$ by the chord law, so $P_0$ has order five. Here $\gcd(n,d)=1$ since $v$ is odd and $\gcd(u,v)=1$. The invariant $c_4/d^4=z^4-12z^3+14z^2+12z+1$ has resultant $25$ with $z^2-11z-1$. At five $n$ vanishes and $d$ is a unit. At every prime of $nd$, $c_4$ is a unit. This proves semistability and minimality. The two-root is $x_0=-u^2(v-u)^4$ by substitution. With
+\[
+ c=3x_0+(d^2-6nd+n^2)/4,\qquad
+ b=3x_0^2+(d^2-6nd+n^2)x_0/2+nd^2(n-d)/2
+\]
+we get $b=0$, $c=v^6/4$ at $P$. At $Q$ we have $b'=0$, $-c/2=u^6$. The two sets again have $P_0$ reducing to the split node.
+
+Sieve $L(v-2u)(v-u)(n^2-11nd-d^2)$ after imposing the fixed congruences modulo ten. Its degree is nine. For primes of $U$ the expression reduces to a nonzero monomial, and for primes of $V$ the last three factors become units. Elsewhere the leading coefficient is a unit outside $2,5$. This proves the bounded bad support with all desired noncollisions. In both families $B$ is semistable by isogeny. Varying the positive parameter through infinitely many values gives infinitely many $j$-invariants, since $j(A)$ is a nonconstant rational function with poles at the cusps and the isogeny has fixed degree.
+
+\section{Uniform bound via the other isogeny}
+Let $S$ consist of exceptional rational primes, including $2,p$ and all bad primes off the chosen sets. We have $|S|\le C_0$. Use $S_K$ for the primes above them. The degree-two isogeny from (1) has target coefficients $-2c,b'$. Ordinary isogeny descent identifies the two connecting maps on points with the $X$ square classes on these two curves. Indeed $X$ has divisor twice the difference of the two-root and the origin, and the quotient map has first coordinate $Y^2/X^2$. Representatives avoid the exceptional points by adding doubles. The sum of the two Selmer dimensions bounds $\rk A(K)$, by the factorization of multiplication by two.
+
+The first square classes have even valuations off $P\cup S_K$ and are local squares at $Q$. The second have even valuations off $Q\cup S_K$ and are local squares at $P$. At other odd good primes this follows by good reduction. At $Q$ the first equation reduces to $X(X-z_0)^2$ with $z_0=-c/2$ a nonzero square. Negative valuation makes $X$ square by the leading term, positive valuation by the unit constant in the quadratic factor being a square, and a unit is square by reduction, including the double root itself. The same proof with double root $c$ applies at $P$ on the other curve.
+
+For the first group impose even valuations at $S_K$, losing at most $C_0 D$ dimensions. By Lemma~\ref{matching} the remaining classes have even valuation at $P$ too. This bounds the first dimension by $C_0 D+r+h_2(K)$. For the second do the same, and in addition impose local squareness above two and positivity at the real places. These extra conditions cost at most $4D$ since local dyadic square classes have dimension $[K_w:\Q_2]+2$. Pair such a class $\beta$ by Hilbert reciprocity against every $\alpha\in V_P(K)$. At $P$ the second argument is square. At the other odd places outside $Q$ both valuations are even. The vanishing sum therefore reads
+\[
+                      \sum_{w\in Q}[\alpha]_w v_w(\beta)=0\pmod 2.
+\]
+All vectors of bits on $Q$ occur by Lemma~\ref{matching}, forcing even valuations there. This gives the bound $R$. In fact only surjectivity of the residue map on $V_P$ from a full set of parity columns and its vanishing on $V_\emptyset$ are needed.
+
+\section{The odd isogeny and the bounded complement}
+The kernel $A[\phi]$ is constant and $B[\psi]=\mu_p$. At every designated prime over any intermediate field the Kummer condition for $\psi$ is the full multiplicative group modulo $p$th powers. Indeed $P_0$ specializes to the node in a minimal model, hence its image in the component group has order $p$. In split Tate coordinates with period $q$, a generator has a representative $t_0$ with $t_0^p=q$ after replacing it by a suitable multiple and multiplying by a period. The quotient has period $t_0$, and the dual map is induced by $z\mapsto z^p$. This proves fullness. The opposite Kummer condition for $\phi$ is zero. At good places of residue characteristic different from $p$ both conditions are unramified, by finite étale descent and Lang's theorem.
+
+For a field $L$ between $\Q$ and $K$, choose any subset $\mathcal A$ of places above the designated primes. Use $L^\times/L^{\times p}$ classes with valuations divisible by $p$ outside $\mathcal A$, and impose local triviality at all places over $S$. These are $\psi$-Selmer classes because $p$ is odd and the conditions above suffice. Their valuation vectors in $k[\mathcal A]$ have codimension at most
+\[
+       c_p(L)=h_p(L)+(2C_0+1)[L:\Q].                              \tag{2}
+\]
+Indeed the obstruction to arbitrary valuations modulo $p$ lies in $\Cl(L)/p$. A local triviality condition costs at most $2$ dimensions away from $p$, and at most $2+[L_w:\Q_p]$ above $p$, by the structure of the multiplicative group.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $L=M$ each designated rational prime splits completely. Use all places above them, obtaining a valuation space $(kH)^{2t}$. In its submodule of realizable vectors choose a free module of rank at least $2t-c_p(M)$. Indeed take scalar combinations of the $2t$ identity basis vectors lying in the submodule. The solution space has at least this dimension and their translates generate free copies. Lift freely by choosing preimages on generators. After restriction to $K$ these Selmer classes are still independent since all designated valuations are unramified and therefore unchanged. The resulting map to $\Sha(B/K)[\psi]$ loses at most $R+2$ dimensions, since its kernel comes from $A(K)/\psi B(K)$, a quotient of $A(K)/pA(K)$. Remove at most that many coordinates from the free source so the remaining sum meets the kernel trivially. Indeed successively project onto a coordinate nonzero on the current kernel and intersect with the kernel of that projection. This gives exactly the assertion on the image of restriction. Free modules are injective since finite group algebras are self-injective, as follows from the coefficient-of-identity perfect pairing and coinduction.
+\end{proof}
+
+\begin{proof}[Proof of the permutation assertion and simultaneous field compatibility]
+For each cyclic group $C$ put $L=K^C$. For each of its $2t_C$ designated rational primes choose a place of $K$ whose decomposition group is exactly $C$. Its restriction to $L$ has only one place above it in $K$. Take these places of $L$ for $\mathcal A$ in (2), excluding all other places above the same rational primes. In the image of the valuation map take a basis of dimension at least $2t_C-c_p(L)$ and lift each vector to a class over $L$. Restriction to $K$ is $C$-fixed. Taking the $G$-translates gives independent copies of $k[G/C]$ in the $\psi$-Selmer group over $K$, since the valuation vectors over the different cosets are disjointly supported and the selected vectors were independent. Distinct blocks are supported on disjoint sets. Remove at most $R+2$ whole copies as above to pass to $\Sha$. Denote the resulting submodule by $U$, trimming surplus copies to the displayed counts.
+
+For each $J\le G$, this embedding comes from an injection
+\[
+                       U^J\to\Sha(B/K^J)[p].
+\]
+Indeed take the original class $z$ over $K^C$ for one surviving copy. Send the sum on the $J$-orbit of $gC$ to
+\[
+     \mathrm{cor}_{J\cap gCg^{-1}}^J\,
+     \mathrm{res}^{gCg^{-1}}_{J\cap gCg^{-1}}(gz),
+\]
+where superscripts denote the larger subgroup. The formula is independent of representatives. Its restriction to $K$ is the required orbit sum, proving injectivity without a coprimality assumption. These injections commute with restrictions by the double coset formula, corestrictions by transitivity and multiplication by the index on corestriction after restriction, and conjugations by construction. On the source these operations are inclusions of invariants, relative traces, and translations.
+
+For $L=K^J$ let $m_L$ be the number of places over all designated primes, so $m_L=\sum_C 2t_C|J\backslash G/C|$. Then
+\[
+ \dim\Sha(B/L)[p]\le m_L+E_L,\quad
+ E_L=(C_0+1)([L:\Q]+[L':\Q])+h_p(L)+h_p(L'),\quad L'=L(\mu_p).
+\]
+Indeed valuation support and units bound $\dim\Sel_\psi(B/L)$ by $m_L+(C_0+1)[L:\Q]+h_p(L)$. At the designated places $\Sel_\phi(A/L)$ is locally zero and it is unramified away from $S$ elsewhere. Restriction of the constant coefficients to $L'$ is injective on cohomology by prime-to-$p$ degree. Kummer theory there bounds this second dimension by $(C_0+1)[L':\Q]+h_p(L')$. On $\Sha(B/L)[p]$ the map $\psi$ has kernel $\Sha(B/L)[\psi]$ and image in $\Sha(A/L)[\phi]$, which proves the estimate. The cokernel of each of the compatible injections thus has dimension at most
+\[
+                  Z=\max_J E_{K^J}+\sum_C [G:C] B_p(K^C).
+\]
+
+Here is an explicit simultaneous splitting argument. Use one vertex for each subgroup $J$, and an arrow for every inclusion in each direction and for every conjugation at every vertex. If there are $h$ vertices, use $L_0=2h^2+Dh$ as a bound for the arrow count. At each vertex choose a vector-space complement to the injected space. A scalar linear combination of the projections onto copies of any one type $k[G/C]$ extends by zero on these complements. Its failure to commute with an arrow is zero on the injected subspace. Thus at most $Z[G:C]$ homogeneous scalar equations per arrow will ensure commutativity. At most $L_0 Z[G:C]$ independent conditions suffice for the entire diagram. Choose a basis of the surviving combinations and dual scalar combinations of the inclusions. This gives simultaneous retractions onto at least
+\[
+         [2t_C-B_p(K^C)-L_0Z[G:C]]_+
+\]
+copies per type. In particular the top retraction is $G$-equivariant. This argument is only on $p$-torsion. It proves a bounded-complement statement even when the permutation modules are not projective.
+\end{proof}
+
+For an additional boundary, suppose that each designated valuation of the minimal discriminant of $A$ is $2p$ or $p$ as in the two displayed families with no collisions. The valuations for $B$ there are $2$ or $1$. Thus the $p$-part of the local restriction kernel on $H^1(-,B)$ at those places is zero by the unramified norm formula. This illustrates why growth of the regular summand in this construction can come from the intermediate fields themselves. It does not force large quotients by restriction of old classes.
+
+\section{An orthogonal summand in the full group at three}\label{ctsec}
+Use only identity Frobenius and write $R_3=\F_3G$. In this section we obtain
+\[
+                  R_3^{\,2[t-2(2C_0+1)D]_+}
+                  \quad\text{as an orthogonal direct summand of }\Sha(B/K).
+                                                                    \tag{3}
+\]
+This requires another choice of parameters. We keep the first model but use
+\[
+ m\equiv17\bmod18,\qquad
+ u=(8-m^3)/9,\quad v=(64+m^3)/9,\quad T=4m .
+\]
+Then $u,v$ are coprime odd integers congruent to one modulo three, since $m^3\equiv-1\bmod27$ and $u+v=8$. The signs play no role in the preceding bound. We have $v-8u=m^3$ and $a^3-27b_0=T^3$.
+
+\paragraph{Matching with two residue characters.}
+Let $K'=K(\zeta_3)$, let $H_K$ be the ordinary Hilbert class field, and put $L_0=H_K K'(\sqrt{V_\emptyset(K)})$. Choose the $u_i$ split completely in $L_0$, away from $2,3$ and above $101$. Each prime $\mathfrak u$ over them in $K$ is principal. Choose generators $\alpha_{\mathfrak u}$ by translation on each free orbit. Over $K'$ adjoin their sixth roots. The resulting extension is Galois over $\Q$ and its group over $K'$ is the full product of the corresponding copies of $\mu_6$, by independence of valuations. Moreover inertia at any place over $\mathfrak u$ gives its entire coordinate and acts trivially on the others, since the latter are units and the residue characteristic is prime to six. These inertia groups generate the product. Since $L_0/K'$ is unramified above the $u_i$, the intersection is just $K'$.
+
+For each $i$ choose $v_i$ split completely in $L_0$ by prescribing Frobenius at a lift to act on the sixth root in one chosen coordinate above $u_i$ by a primitive sixth root of unity, trivially elsewhere. Chebotarev realizes these conditions. On translating, the second prime orbits have the required quadratic matching, including vanishing on $V_\emptyset$. Moreover the cubic residue matrix on the generators has the same pattern of nonzero entries. All second primes are principal in $K$ as well. Choose generators $\beta_{\mathfrak v}$ by translation.
+
+At $u_i$ require $m\equiv2$, and at $v_i$ require $m\equiv-4\xi_i$ with $\xi_i$ a nonidentity cube root of unity modulo $v_i$. Lift modulo the prime squares so the prescribed valuations of $u,v$ are exactly one, possible by the nonzero derivatives. Apply the small sieve to
+\[
+             f(Z)=\frac{m(8-m^3)(64+m^3)}{\prod_i u_iv_i}
+\]
+on the resulting progression $m=m_0+18(\prod_i u_iv_i)^2 Z$. The polynomial is integral, a nonzero constant modulo each designated prime, and has unit leading coefficient at the other primes above $101$. Thus $|S|\le C_0$. The previous rank bound applies and the rational function $j(A)$ is nonconstant, for example by the pole at $m=2$.
+
+\paragraph{Global and local sections.}
+The three-division polynomial is $x f_3(x)$ with
+$f_3(x)=3x^3+a^2x^2+3ab_0x+3b_0^2$. The identity
+\[
+             (a+3b_0/x)^3-T^3=9b_0 f_3(x)/x^3
+\]
+gives a nonzero rational root $x(T)=-(T^2+aT+a^2)/9$ of $f_3$. The two opposite points with this coordinate give a Galois-stable line complementary to $\langle P_0\rangle$. Hence
+\[
+             0\longrightarrow A[\phi]\longrightarrow A[3]
+             \xrightarrow{\ \phi\ } B[\psi]\longrightarrow0            \tag{4}
+\]
+has a global section $s$. At each designated place the Tate torus gives a local section $s_w$. Its line consists of the three-torsion points with nonsingular reduction. It lifts $\psi$-Kummer classes to three-Kummer classes by taking a cube root of a Tate representative. At $P$ we have $T=a=8$ in the residue field and $x(T)\ne0$, so $s_w=s$. At $Q$ we have $a=-16$ and $T=-16\xi_i$, so $x(T)=0$ and its points reduce to the node. Thus $\lambda_w=s_w-s$ is an isomorphism from $\mu_3$ to $A[\phi]$ there.
+
+\paragraph{Pairing calculation.}
+Write $L_P,L_Q$ for the spans of the two sets of principal generators in $K^\times/K^{\times3}$, each identified by valuations with $R_3^t$. Impose local triviality at $S$ on each, obtaining $L_P^0,L_Q^0$ of codimension at most $c_0=(2C_0+1)D$. They satisfy the $\psi$-Selmer conditions. For classes $\alpha,\beta$ in their sum use (4) with ordinary Kummer conditions. The middle condition projects onto the last and the inverse image on the first is its Kummer condition by the two connecting diagrams for $\psi\phi=[3]$. The finite Cassels--Tate lift formula \cite[Sections 6.1--6.2]{MS} gives up to a common sign
+\[
+        \langle\bar\alpha,\bar\beta\rangle_B
+         =\sum_{w\in Q}\mathrm{inv}_w\big((\lambda_w)_*\alpha_w
+                                        \mathbin{\cup}\beta_w\big).
+\]
+Indeed use the global lift $s\alpha$. At good places away from three it is an unramified lift, at the exceptional places the input is zero, and at the designated places use $s_w\alpha_w$. The only differences occur at $Q$.
+
+Extend this local expression formally to $L_P\oplus L_Q$. The first space is isotropic since unit classes are unramified here. The cross matrix is nonsingular. At $w\in Q$ the unramified character of a noncube unit pairs nontrivially with valuation one, by local reciprocity. Thus we get a diagonal of nonzero entries after matching, with no choice of common sign needed between different places. The expression is $G$-invariant by naturality of the sections and the local invariants. It identifies $L_Q$ with $L_P^\vee$.
+
+Choose a free summand $U_1$ of $L_P$ of rank at least $t-c_0$ inside $L_P^0$. The image of $L_Q^0$ in $U_1^\vee$ has codimension at most $c_0$. Take a free summand $V_1$ inside that image of rank $[t-2c_0]_+$ and lift to $L_Q^0$ by projectivity. The dual projection $U_1\to V_1^\vee$ likewise admits a section. The two resulting free spaces pair perfectly with one another, and the first is isotropic. Hence their sum embeds with nondegenerate pairing in $\Sha(B/K)$. Pairing with this sum defines a $G$-equivariant retraction from the full group, even when its own pairing has a radical. This proves (3) and completes the proof of Theorem~\ref{perm}.
+
+For example take $K=\Q$, $m=1097$, $u=-146682185$, $v=146682193$. Use the two classes $73$ and $57097$. They are cubes at three by congruence to one modulo nine, and at two and $1097$ since they are units and the residue multiplicative orders are prime to three. Both primes divide the indicated $u,v$ respectively to exponent one. The first satisfies $m\equiv2$ and the second has $m^3\equiv-64$ but $m\not\equiv-4$. At other primes of $uv$ both classes are units and their local contribution is zero, even if the sections differ. Since $73^{(57097-1)/3}\equiv14000\bmod57097$, the cross pairing is nonzero. This gives a genuine orthogonal $(\Z/3)^2$ in the full group over $\Q$.
+
+
+\section{How far the classes lift}
+Put $S_J=\Sha(B/K^J)$, $S_1=\Sha(B/K)$. In this section take only a single odd cyclic group $C$, put $d=2t$ and $b=[d-B_p(K^C)]_+$. Recall that the unsplit simultaneous injections from the proof of Theorem~\ref{perm} have source $(k[G/C]^J)^b$ and cokernel of dimension at most $Z$ at every vertex. Let
+\[
+                  J_0>J_1>\cdots>J_s=1,\qquad s\ge1
+\]
+be subgroups normal in $G$, with $p\mid [C\cap J_{i-1}:C\cap J_i]$ at every step.
+\begin{theorem}\label{height}
+For $p=3,5$, the intersection of $p^sS_1[p^{s+1}]$ with the indicated image of $(k[G/J_0 C])^b$ in $S_1[p]$ has codimension at most $sZ$ in that image. Thus there are at least
+\[
+                         b[G:J_0 C]-sZ
+\]
+independent elements of order $p^{s+1}$. If $J_0\subseteq C$, the number of full-length cyclic factors of $S_1[p^{s+1}]$ is $d[G:C]+O_K(1)$.
+For any $Q\le G$ acting freely on $G/J_0 C$, restriction to $Q$ gives at least
+\[
+              [b[G:J_0 C]/|Q|-sZ]_+
+\]
+regular direct summands over $(\Z/p^{s+1})[Q]$ in this finite layer.
+\end{theorem}
+\begin{proof}
+At each step the corestriction $S_{J_i}[p]\to S_{J_{i-1}}[p]$ kills the entire injected subspace. Indeed it is the relative trace on orbit sums. The multiplicity of each point is the displayed index of stabilizers, independent of conjugation by normality. Its image has dimension at most $Z$. Starting with $S_1[p^s]$, at the first step restrict to those inputs whose $p^{s-1}$ multiples have zero corestriction, at cost at most $p^Z$ in index. The resulting images have exponent dividing $p^{s-1}$. Repeat on the next step with $p^{s-2}$ and continue. Hence the full corestriction to $S_{J_0}$ has image of order at most $p^{sZ}$.
+
+Restriction and corestriction are adjoint for the Cassels--Tate pairing \cite[Corollary 4.9]{MS2}, since restriction and norm respect the Kummer conditions. For any number field $L$, $S=\Sha(B/L)$, one has
+\[
+       \{x\in S[p]:\langle x,S[p^s]\rangle=0\}=p^s S[p^{s+1}].
+\]
+This follows from \cite[Theorem 1.3 and Section 6.1]{MS} for
+$0\to B[p^s]\to B[p^{s+1}]\xrightarrow{p^s} B[p]\to0$ with Kummer conditions, using the principal polarization and surjectivity of each Selmer group onto its corresponding torsion layer. Thus pairing the restricted subspace against $S_1[p^s]$ costs at most $sZ$ dimensions. The bound from above is $\dim S_1[p]\le d[G:C]+E_K$.
+
+In the free action case the intersection is a submodule of a free $kQ$-module of the indicated original rank. As before, take combinations of identity coordinates to obtain free copies in the intersection, at a cost of at most $sZ$. Lift each generator through $p^s$ and take its $Q$-translates. The resulting map from the free modules over $(\Z/p^{s+1})[Q]$ is injective on $p$-torsion, hence injective. It splits since the finite group ring over $\Z/p^{s+1}$ is injective over itself, by coinduction and self-injectivity of the coefficient ring (Baer's criterion on the ideals $(p^i)$).
+\end{proof}
+
+One step always works when $p\mid |C|$, taking $J_0$ the normal closure of the order-$p$ subgroup. If $G$ is $p$-solvable and $a=v_p(|C|)>0$, one may take $s=a$. Indeed in a chief series each factor is either of order prime to $p$ or an elementary abelian $p$-group. The valuations of the intersection orders with $C$ therefore drop by at most one. Retain the last subgroup at each positive valuation and finish with $1$. More generally one may take as many steps as there are distinct positive valuations in any normal chain. If the Sylow $p$-subgroup of $C$ is normal in $G$, start with it and use its characteristic subgroups. This gives the full slope. These arguments assert no automatic lift fixed by the stabilizer.
+
+\section{Exact height and orthogonal splitting at three}\label{exact}
+Let $p=3$, $k=\F_3$, and now let $C=\langle g\rangle$ be normal of order $3^a$, $a\ge1$, $M=K^C$, $H=G/C$, $n=3^{a+1}$. We give a refinement using the same parameter $m$ as in Section~\ref{ctsec}. All $d=2t$ designated primes have decomposition group $C$. The sieve and rank bound are unchanged. The arguments in Section~5 use only the stated local conditions, the bound on exceptional support and the rank bound, so the same $Z$ and Theorem~\ref{height} apply.
+\begin{theorem}\label{stop}
+For every $Q\le G$ with $Q\cap C=1$ there is an orthogonal $Q$-stable direct summand in the full $\Sha(B/K)$ isomorphic to
+\[
+       ((\Z/n)[Q])^{\,2[t-2c-2l]_+[H:\bar Q]},
+       \qquad c=h_3(M)+(2C_0+1)[M:\Q],\quad l=2aZ+a(R+2),
+\]
+where $\bar Q$ is the image of $Q$ in $H$. These assertions hold for the same curves, with possibly different summands. The complement has bounded three-rank. The construction does not identify the action of $C$ on the lifts.
+\end{theorem}
+\begin{proof}
+First produce a bottom pairing over $M$, keeping the quadratic rank control over $K$. Use the first primes of Lemma~\ref{matching} with the prescribed $g$. They split in $M'=M(\zeta_3)$ by choosing the odd-order lift also over $\Q(\zeta_3)$, whose extra degree is at most two. Write $P_M,Q_M$ for orbits of places of $M$ over the two sets. Before choosing the second set, the valuation image of cube classes supported modulo three on $P_M$ has codimension at most $h_3(M)$ in $k[P_M]=(kH)^t$. Choose a free submodule of rank at least $[t-h_3(M)]_+$ and an equivariant section to the cube classes. Denote its lifted space by $U_0$. We do not require the individual primes to be principal.
+
+Over $M'$ adjoin cube roots of $U_0$. This gives a Galois extension over $\Q$, with the full Kummer dual as group over $M'$, by independence of valuations. Inertia at the first primes generates that dual since the valuation functionals span it. It is disjoint over $M'$ from
+\[
+                         K'=K(\zeta_3)(\sqrt{V_P(K)}).
+\]
+Indeed the common extension has exponent three over $M'$ and is unramified at the first primes since $K/M$ is unramified there and the rest has ramification index dividing two. No nontrivial quotient of the Kummer dual can have this property.
+
+Choose the second primes by simultaneous Frobenius prescriptions. On $K'$ take the lift in Lemma~\ref{matching}, extending the order-$3^a$ lift to fix $\zeta_3$ and extending its quadratic functional to kill the extra class $-3$ if needed. This is possible by using the valuation functional on the enlarged space of square classes. The $3^a$th power of the modified lift is that functional. On the cubic extension prescribe the functional taking a class to $\zeta_3$ raised to its valuation at the corresponding chosen first place of $M$. The prescriptions agree on $M'$. The residue character over $M'$ uses the first power of Frobenius, while the quadratic matching over $K$ uses its $3^a$th power. Thus the second primes split in $M'$ and the quadratic matching over $K$ is intact. At all translated places of $M$ the cubic character on $U_0$ is the matching valuation times a nonzero scalar in additive notation, allowing for the action on $\zeta_3$.
+
+Impose exactly the same congruences on $m$ and apply the sieve as in Section~\ref{ctsec}. After imposing local triviality at $S$ on $U_0$ take a free submodule $U_1$ of rank at least $[t-c]_+$. On the second side take cube classes supported modulo three on $Q_M$ and trivial at $S$. Their valuation vectors have codimension at most $c$. The same local section calculation as before gives a cross pairing which on the full coordinate space is the valuation dot product with nonzero multipliers. In particular the second space maps to $U_1^\vee$ with codimension at most $c$. The first space remains isotropic. Selecting free copies, lifting and taking dual sections as before gives a perfectly paired sum of two free $kH$-modules of rank $[t-2c]_+$ in $S_C[3]$, with the first isotropic. This argument handles the possibility that $K/M$ has unramified subextensions.
+
+It remains to match the two directions of transfer. Let $Y$ be the subspace of $y\in S_C[3]$ for which there exists $x\in S_1[n]$ with
+\[
+                  3^a x=\mathrm{res}\,y,\qquad \mathrm{cor}\,x=y .
+\]
+It is $H$-stable. We claim its codimension is at most $l$. The proof of Theorem~\ref{height} bounds the image of $\mathrm{cor}$ on $S_1[3^a]$ by $3^{aZ}$, hence the first equation alone costs at most $aZ$ dimensions even on all of $S_C[3]$. Put $T_0=g-1$. Its rank on $S_1[3]$ is at most $Z$ since $C$ acts trivially on $G/C$. In the group of pairs solving the first equation require successively
+\[
+                 T_0^i x\in S_1[3^{a+1-i}]\quad(1\le i\le a+1).
+\]
+The first condition is automatic because $3^a T_0x=T_0\mathrm{res}\,y=0$. Each remaining condition costs at most $3^Z$ in index, by applying $T_0$ to $3^{a+1-i}T_0^{i-1}x\in S_1[3]$. Consequently
+\[
+       \mathrm{res}\,\mathrm{cor}\, x
+          =\sum_{i=0}^{3^a-1}\binom{3^a}{i+1}T_0^i x=3^a x,
+\]
+since $v_3\binom{3^a}{i+1}\ge a-v_3(i+1)\ge a+1-i$ for $i\ge1$. Now $\mathrm{cor}\,x-y$ lies in the restriction kernel, contained in $H^1(C,B(K))$. This group has exponent dividing $3^a$ and at most $R+2$ generators, by evaluation of cyclic cocycles on $g$ and the structure of $B(K)$. Imposing the second equation therefore costs at most $3^{a(R+2)}$ more in index. Projection onto $y$ proves the claimed codimension.
+
+Intersect the two bottom free spaces separately with $Y$, losing at most $l$ dimensions on each. As in Section~\ref{ctsec} retain a perfectly paired sum of two free $kH$-modules each of rank $[t-2c-2l]_+$. Restrict this sum to $Q$ and take a free $kQ$-basis, using $Q\cong\bar Q$. Lift its generators to $x$ as in the definition of $Y$ and take $Q$-translates. For any two of these lifts,
+\[
+                 3^a\langle x,x'\rangle_K
+                     =\langle y,\mathrm{cor}\,x'\rangle_M
+                     =\langle y,y'\rangle_M .
+\]
+Thus in units of $1/n$ the Gram matrix is invertible modulo three and hence modulo $n$. The lifts generate the claimed free module with perfect pairing. Pairing against it splits it off orthogonally in the full group. The remaining three-rank is at most $E_K+4(c+l)|H|$ by the earlier upper bound.
+\end{proof}
+
+In particular $G=C_3^3=C\times Q$, $|C|=3$, gives $2t-O_K(1)$ copies of $(\Z/9)[C_3^2]$ splitting in the full group upon restriction to the complement. The bottom three-torsion of these copies is fixed by $C$ and comes from the intermediate field. The theorem makes no such assertion for the elements of order nine. The same finite-layer lower bound at $25$ follows from Theorem~\ref{height} for the corresponding $C_5^3$ case, without the upper cutoff or the full orthogonal splitting.
+
+\section{A concrete order-nine certificate}\label{sample}
+Take the curve $B$ at $m=1097$ from Section~\ref{ctsec} and the unique cubic subfield $K$ of $\Q(\zeta_{43})$.
+\begin{theorem}
+The full $\Sha(B/K)$ contains an orthogonal direct summand $(\Z/9)^6$. Its orthogonal complement has three-rank at most three. We make no assertion that the six generators are Galois fixed.
+\end{theorem}
+\begin{proof}
+We verify this independently of the large constants in the existence argument. The support of $uv$ is
+\[
+             \mathcal P=\{5,13,19,73,1627,7,367,57097\}.
+\]
+Each occurs once. In this order, the fourteenth powers modulo $43$ are
+$36,6,36,6,6,6,36,6$, so these primes are inert. The primes $2,1097$ split completely and $3$ is inert. The field has discriminant $43^2$ by the conductor-discriminant formula. A Gaussian period has polynomial $f=X^3+X^2-14X+8$ (multiply the three conjugate factors, or reduce modulo $\Phi_{43}$). Minkowski's bound is $2\cdot43/9<10$. The primes above two are principal since $f(3)=2$ and they are conjugate. The rational primes $3,5,7$ are inert. Hence $K$ has class number one.
+
+We detail the local conditions over $\Q$ and $K$. At $\mathcal P$ the condition for $\psi$ is full and that for $\phi$ zero. At two and $1097$ the reduction is multiplicative and $P_0$ has nonsingular reduction. Over an unramified extension of degree at most two the curve is split Tate and this point lies in the torus. The quotient by it is the cube map to the curve with cubed period. The dual is induced by the identity and surjective on local points. Restriction is injective on three-primary cohomology, so the local $\psi$ condition is zero. For $\phi$ all classes there are unramified since the residue field has order $2\bmod 3$ and the coefficients are constant.
+
+At three the reduction is good, $P_0$ specializes to a nonzero point, and the isogeny kernel is constant finite \'etale. The dual kernel is finite flat $\mu_3$. Thus the two conditions for $\phi,\psi$ are unramified and units respectively, by the flat Kummer sequences over the integers and Lang's theorem with Hensel lifting. Moreover the connected part of the ordinary $A[3]$ maps isomorphically to $\mu_3$ under $\phi$. Indeed it has rank three, and on the special fiber it intersects the constant kernel trivially. The inverse gives a finite flat section. Over $\Q_3$ it agrees with the global section $s$ since $\Hom_{\Q_3}(\mu_3,\Z/3)=0$. Thus $s$ carries all unit classes to local three-Kummer classes. This last point is needed to use the pairing formula without imposing a cube condition at three.
+
+Over $\Q$ all eight primes are $\psi$-Selmer classes, including at two and $1097$ where units are cubes. Take the two lists
+\[
+                      (367,73,5),\qquad (13,1627,19).
+\]
+At the first three places the global section is toric, since $m\equiv-4,2,2$ respectively, giving $T=a$ locally modulo those primes. At the second three places $T/a$ is a nonidentity cube root of unity modulo the prime. Here the local sections differ by an isomorphism. At the other places of $\mathcal P$ all six inputs are units and the cup products vanish. The first list is isotropic. Taking rows from the first list and columns $q$ from the second, the matrix of powers $z^{(q-1)/3}\bmod q$ is
+\[
+             \begin{pmatrix}3&1&11\\1&264&7\\1&1&7\end{pmatrix}.
+\]
+In the respective groups of cube roots with generators $3,264,11$ the exponent matrix is upper triangular with diagonal $1,1,2$. Local normalization only multiplies each column by a nonzero scalar. This proves that the six images $y_i$ have invertible Gram matrix in $\Sha(B/\Q)[3]$.
+
+Write $S=\Sha(B/K)$, $X=S[3]$, $g$ a generator of the cubic group and $T_0=g-1$. The local computations and class number one give $\Sel_\phi(A/K)=0$ by unramified class field theory. In particular $\phi A(K)=B(K)$ and $X=S[\psi]$. Also $B(K)[3]=0$, since above five $B$ is split multiplicative of width two with residue cardinality $125$, with $125-1$ prime to three. The group $\Sel_\psi(B/K)$ is contained in the cube classes supported modulo three on $\mathcal P$ over $K$. They are generated by the eight rational primes and the units, since the primes are inert and principal. This space has dimension ten and norm zero in rational cube classes, as the unit norms are signs. Its $T_0$-rank is at most one since the two-dimensional unit quotient is unipotent. Consequently $\mathrm{cor}\,X=0$, and
+\[
+ \rk_{\F_3}(T_0\mid B(K)/3B(K))+\rk_{\F_3}(T_0\mid X)\le1.
+\]
+Indeed the Kummer kernel $A(K)/\psi B(K)$ maps onto $B(K)/3B(K)$ under $\phi$, and the rank on a stable subspace plus the rank on the quotient is at most the total rank. Since the Kummer kernel also contains $P_0$ (as $B(K)[3]=0$), $\dim X\le9$.
+
+Put $L=B(K)\otimes\Z_3$ and $L^-=\ker(1+g+g^2\mid L)$. It is saturated and free over $\Z_3[\zeta_3]$, say of rank $h$, with $T_0$ acting by a uniformizer on it. Therefore the first rank in the last display is at least $h$, by restricting to $L^-/3L^-$. Moreover
+\[
+        \dim_{\F_3}\ker(\mathrm{res}\mid\Sha(B/\Q)[3])
+            \le \dim_{\F_3} L^-/T_0 L\le h
+\]
+by inflation--restriction and the cyclic cohomology formula. Tensoring the point group with $\Z_3$ preserves this cohomology since it is killed by three.
+
+By adjunction and $\mathrm{cor}\,X=0$ each $\mathrm{res}\,y_i$ is orthogonal to $X$. Thus there exist $x_i\in S[9]$ with $3x_i=\mathrm{res}\,y_i$. For $\beta_i=\mathrm{cor}\,x_i-y_i$ one has $3\beta_i=0$ and
+\[
+          \mathrm{res}\,\beta_i=(3T_0+T_0^2)x_i=T_0^2 x_i\in T_0 X .
+\]
+Their span has dimension at most $h+\rk(T_0\mid X)\le1$. It follows that
+\[
+           (3\langle x_i,x_j\rangle_K)_{ij}
+                     -(\langle y_i,y_j\rangle_\Q)_{ij}
+             =(\langle y_i,\beta_j\rangle_\Q)_{ij}
+\]
+has rank at most one, but is alternating over $\F_3$, so is zero. The Gram matrix in ninths is invertible modulo three. This gives the desired nondegenerate subgroup and orthogonal splitting. The complement bound follows from $\dim X\le9$.
+\end{proof}
+
+\begin{corollary}
+Keep this one rational $B$. The same conclusion holds over the cyclic cubic subfield of $\Q(\zeta_\ell)$ for every prime $\ell\equiv1\bmod3$ away from the bad primes and three at which the eight members of $\mathcal P$ are all noncubes. There are infinitely many such $\ell$.
+\end{corollary}
+\begin{proof}
+The eight primes are inert. The new field has trivial three-class group. Otherwise its maximal elementary unramified abelian three-extension would admit a cyclic cubic quotient stable under the cubic Galois group, by the invariant-vector property on the dual. This gives a Galois extension of $\Q$ of order nine, hence abelian, with only $\ell$ ramifying and inertia of order three. Its inertia fixed field is everywhere unramified of degree three over $\Q$, impossible by Minkowski. Triviality of the three-class group suffices for the Selmer upper bounds since the designated prime ideals are already rational and principal. At two and $1097$ the residue degrees remain odd, and at three the good reduction argument is unchanged. The previous proof applies verbatim with these replacements. Finally over $\Q(\zeta_3)$ the eight radicals are independent by valuations. Prescribe an automorphism nontrivial on each cube root and use Chebotarev to obtain infinitely many $\ell$.
+\end{proof}
+
+\section{A Selmer comparison for concentrated Frobenius data}
+We record exactly what the coefficient comparison itself proves. Let $p$ be any odd prime, $N\triangleleft G$, $H=G/N$, $g\in N$ of order $p$ and $k$ a finite extension of $\F_p$. Take $E/\Q$ semistable with $d$ unramified split multiplicative rational primes away from $p$ of Frobenius conjugate to $g$ and with minimal discriminant valuation divisible by $p$. Assume there are at most $L$ places in total among the remaining bad, ramified, infinite and $p$-adic places. Set $r_K=\rk E(K)$, $X=\Sha(E/K)[p]^N\otimes k$, $h=|H|$, and write $d_G$ for the minimum number of generators of $G$.
+
+\begin{theorem}\label{original}
+Every absolutely simple $kH$-module $U$, including projective simples, occurs in the socle of $X$ with multiplicity at least
+\[
+        (d-2L-4-2d_G-r_K)\dim U.
+\]
+For every cyclic $p$-subgroup $Q=\langle\sigma\rangle\le H$ the restriction of $X$ contains at least
+\[
+       d[H:Q]-8Lh-(4+2d_G)[H:Q]-r_K-2
+\]
+free $kQ$ summands. With $E(K)[p]=0$ the costs reduce to $(2L+r_K)\dim U$ and $8Lh+r_K$ respectively.
+\end{theorem}
+\begin{proof}
+We use the field trace to identify the $\F_p$-dual of a $k$-space with its $k$-dual and count dimensions over $k$. For $W$ inflated from $H$ let $T(W)$ impose the condition on $E[p]\otimes W$ of being Kummer after restriction to $K$. Let $D(W)$ denote the dual Selmer group with orthogonal conditions. Kummer conditions are functorial under every coefficient map over $K$, so the orthogonals map backwards. Greenberg--Wiles \cite[Theorem 4.2]{Pat} gives
+\[
+ \dim T(W)-\dim D(W)
+ =h^0(E[p]\otimes W)-h^0(E[p]\otimes W^\vee)+\sum_v e_v(W)
+\]
+where $e_v$ is local condition dimension minus local invariants. At designated places $W$ is trivial and the local restriction kernel on $H^1(-,E)[p]$ has dimension one by the Tate norm formula, giving $e_v=\dim W$. At unramified good places away from $p$ the excess is zero. Elsewhere it lies between $-2\dim W$ and $6\dim W$ by local Euler characteristic. Restriction costs at most $2d_G\dim W$ in kernel by evaluation of cocycles. For $W=U^\vee$ the image lies in $\Hom_H(U,\Sel_p(E/K)^N\otimes k)$. Projection to $X$ loses at most $(r_K+2)\dim U$, proving the first bound by left exactness.
+
+Take instead $W=kH$, $W_0=kH(\sigma-1)$, $V=W/W_0=k[H/Q]$ and $j=[H:Q]$. The surjection $W\to W_0$ by right multiplication gives a dual injection with cokernel dimension $j$ on coefficient modules before tensoring by $E[p]$. Thus $\dim D(W)-\dim D(W_0)\ge-2j$ by the connecting map. The global invariant terms cost at most $2j$ by using the inclusion for the positive term and the dual injection for the negative one. Subtracting the two equalities gives
+\[
+                 \dim T(W)-\dim T(W_0)\ge dj-8Lh-4j .
+\]
+Using the inclusion now, the kernel on $T(W)$ of passage to the cohomology with coefficients $E[p]\otimes V$ is the image from $T(W_0)$. Indeed a lift at the global cohomology level satisfies the local conditions since over $K$ the coefficient inclusion splits linearly. Restrict the image to $K$, losing at most $2d_Gj$. Under the identity and identity-coset coordinate identifications the induced map on invariant tensors is the norm of $Q$ on $\Sel_p(E/K)^N\otimes k$. The point loss on its image is at most $r_K+2$. The norm rank counts free summands on a finite $p$-group. Independent norm images give a free source whose kernel has no invariant vectors, hence is zero, and the group algebra is injective. Conversely every free summand contributes one. If $E(K)[p]=0$ all coefficient invariant and restriction costs vanish and only the free point rank is charged.
+\end{proof}
+
+The multiplicity concerns the $N$-invariants over the top field. The designated primes split completely in $M=K^N$ and give no analogous local excess for descent from $M$ to $\Q$.
+
+\paragraph{A sufficient arithmetic test for arbitrary $Q$.}
+Suppose $E(K)[p]=0$ and put $M=K^N$. On $M$ let $W=k[H]^d$ be the sum of the local restriction kernels in the Weil--Ch\^atelet groups at the designated split orbits. Write $S=\Sel_p(E/M)\otimes k$ and $B_0\subset W^\vee$ for its evaluation image by local duality. Relaxing the Kummer conditions by exactly $W$ gives $0\to S\to T\to B_0^\perp\to0$ by finite Poitou--Tate duality. The group $T$ injects into the invariant Selmer group upstairs. For $\nu=\sum_{q\in Q}q$,
+\[
+  \dim\nu T\ge \dim\nu B_0^\perp+\dim\nu B_0
+   =d[H:Q]-\dim\widehat H^0(Q,B_0).
+\]
+Indeed $\nu S$ maps onto $\nu B_0$ and lies in the kernel of the map onto $\nu B_0^\perp$. The norm on $W$ is adjoint to the norm on $W^\vee$, whose image is $(W^\vee)^Q$. Restricting its dual to $B_0^\perp$ loses exactly $\dim B_0^Q$ in rank. Thus the same lower bound minus $r_K$ holds for $\dim\nu X$. Controlling the Tate term for general curves with these local data remains open here.
+
+\paragraph{A limit of this argument.}
+For $Q=C_3^2$ and $k=\F_3$ set $R_0=kQ=k[x,y]/(x^3,y^3)$, where $x=\sigma-\sigma^{-1}$ and $y=\tau-\tau^{-1}$ for generators. Put $S=\ker((x,y):R_0^2\to R_0)$. It has dimension ten and lies in the augmentation ideal times $R_0^2$ by comparison modulo its square. The norm kills it. Yet for every module $W$ set
+\[
+ F(W)=\ker((x,y):W^2\to W),\qquad j_W(u,v)=(u,xv).
+\]
+Then $F(W)\simeq(S\otimes W)^Q$ via the regular module, up to the harmless inversion signs in the row. Its dimension is $\dim W+\dim W_Q$. The strict kernel of $j_W$ is $W^Q$ and the dual strict functor is $(W^\vee)^Q$, so their relaxed-minus-dual dimension difference is $\dim W$. Moreover $j_WF(W)$ and $j_{W^\vee}F(W^\vee)$ are exact annihilators in the cross hyperbolic pairing. For $(u',v')$ in the dual kernel of the row the sum of the two cross terms equals $-v'(xu)+u'(xv)$, which vanishes by both row equations and $y^*=-y$. The dimensions add to $2\dim W$. All arrows are natural. Thus these identities on inflated coefficient modules alone cannot force a full regular summand for $Q$. This is an abstract model only. Theorems~\ref{main} and \ref{perm} address noncyclic groups by changing the curves.
+
+\begin{thebibliography}{99}
+\bibitem{Ao} N. Aoki, \href{https://doi.org/10.4064/aa112-3-1}{\emph{On the Tate--Shafarevich group of semistable elliptic curves with a rational 3-torsion}}, Acta Arith. 112 (2004), 209--227.
+\bibitem{Fi} T. Fisher, \href{https://doi.org/10.1007/s100970100030}{\emph{Some examples of 5 and 7 descent for elliptic curves over $\Q$}}, J. Eur. Math. Soc. 3 (2001), 169--201.
+\bibitem{Gr} P. Graham, \href{https://hexagonmath.org/2612.00036v1}{\emph{Arbitrarily many independent order-25 classes in Tate--Shafarevich groups of elliptic curves over the rationals}}, Hexagon 2612.00036v1 (2026).
+\bibitem{KY} M. Kim and M. Yu, \href{https://arxiv.org/abs/2612.30264}{\emph{Growth of Tate--Shafarevich groups under quadratic twists}}, preprint.
+\bibitem{Mat} K. Matsuno, \href{https://intlpress.com/site/pub/files/_fulltext/journals/mrl/2009/0016/0003/MRL-2009-0016-0003-a006.pdf}{\emph{Elliptic curves with large Tate--Shafarevich groups over a number field}}, Math. Res. Lett. 16 (2009), 449--461.
+\bibitem{OX} Y. Ouyang and J. Xie, \href{https://doi.org/10.1007/s00209-024-03527-3}{\emph{Unboundedness of Tate--Shafarevich groups in fixed cyclic extensions}}, Math. Z. 307 (2024).
+\bibitem{Roh} D. E. Rohrlich, \href{https://intlpress.com/api/bgcloud-front/resource/pdf/volume/1806607487279198210-1806607487279198210-a4ddcd8e1c6c88e3514052fc73c9345d.pdf}{\emph{Galois representations in the Tate--Shafarevich group of an elliptic curve}}, Math. Res. Lett. 3 (1996), 103--107.
+\bibitem{MS} A. Morgan and A. Smith, \href{https://arxiv.org/abs/2103.08530}{\emph{The Cassels--Tate pairing for finite Galois modules}}, Theorem 1.3 and Sections 6.1--6.2.
+\bibitem{MS2} A. Morgan and A. Smith, \href{https://arxiv.org/abs/2206.13403}{\emph{Field change for the Cassels--Tate pairing and applications to class groups}}, Corollary 4.9.
+\bibitem{Pat} R. Paterson, \href{https://arxiv.org/abs/2106.02486}{\emph{The failure of Galois descent for $p$-Selmer groups of elliptic curves}}, Theorem 4.2.
+\bibitem{Xu} S. Xu, \href{https://arxiv.org/abs/2612.32072v1}{\emph{Tate--Shafarevich groups in cyclic cubic extensions of equal discriminant}}, arXiv:2612.32072v1 (2026).
+\end{thebibliography}
+\end{document}
