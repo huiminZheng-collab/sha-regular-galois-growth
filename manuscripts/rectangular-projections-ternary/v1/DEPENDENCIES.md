@@ -1,0 +1,33 @@
+# Dependency and scope statement
+
+Theorem 1 and Appendix A need only finite linear algebra over the field of three elements. Theorem 2 is a conditional deduction. Its six inputs are stated in Section 8.1 of the paper. No reader needs an earlier manuscript to check either proof as stated. The existence of the input collection in the proposed arithmetic application is a separate research problem for the reader of this note.
+
+## Intended arithmetic setting
+
+The motivating construction takes a fixed Galois extension \(K/\mathbf Q\) with group \(C_3^2\), two designated cyclic subgroups and an ordered list of \(16n\) designated rational primes. In the proposed design there are \(4n\) slots per line with two primes per slot. A model of the curves uses positive integers \(T,\ell,U\), with \(U\) fixed by the list. Here \(T\) is a parameter unrelated to the module denoted by \(T\) in Section 8. Put
+\[
+ L=U^2\ell,\quad a_0=T+9L,\quad Q=T^2+9TL+27L^2,\quad b=LQ,
+ \qquad A:y^2+a_0xy+by=x^3,\qquad B=A/\langle(0,0)\rangle.
+\]
+One imposes prescribed congruences and valuations at the list, coprimality and an absolute bound on the support outside the prescribed places. The model by itself does not imply any of the six inputs. The intended curves are semistable with distinct \(j\)-invariants and bounded rank over \(K\). A uniform bound of 40000 additional factors counted with multiplicity is sufficient in the proposed route. It must be the same construction throughout both inequalities.
+
+## What would be needed to apply Theorem 2
+
+| Input in Section 8.1 | Required statement and audit boundary |
+|---|---|
+| 1 | At least \(3^{4n^2-O_K(n)}\) **different unmarked types** before imposing the diameter. Local label counts do not imply this. One must realize the total label on curves, compare whole error vectors, then bound the number of labels representing a type. |
+| 2 | At most \(3^{O_K(n)}(1+a)^{O_K(1)}\) isomorphism types of the **joint** marked diagram. Bounding each arrow separately with unrelated markings is insufficient. An already abundant common diagram may replace inputs 1 and 2. |
+| 3 | Bounded tails in generator rank, small proper third layers, bounded restriction kernels and bounded defects in the invariant nine-layers. The required pairing radical is the actual restricted radical. |
+| 4 | A decomposition of displacements in common coordinates. The symmetry criterion in Section 8.2 proves this partition if its list exists and the small radical bound holds. |
+| 5 | Bounded deficiency in the concatenated frames for the lower estimate and a fiber bound for a single matrix reading for the upper estimate. A bound on the total size of the template space is insufficient. |
+| 6 | A simultaneous additive system of low commutators. Section 8.3 gives a sufficient test. Sections 8.4–8.5 prove the lifting and the averaging, including for sets that are not linear. |
+
+The audit checked the following interfaces in the preceding research drafts. Those drafts are outside this package. These notes explain why the inputs were chosen. They do not replace proofs of the inputs.
+
+* **Occurrence and the sieve.** The intended joint space of local tests has dimension at least \(4n^2-512n-O_K(1)\). For each fixed \(n\), choose the ordered primes, test space, auxiliary fields, modulus and all target labels first. Only then may the sieve box tend to infinity. The proposed distribution argument uses finite-order nonreal twists in [Kai, Theorems 2.3.1–2.3.2](https://arxiv.org/pdf/2209.11816v3#page=9), [Leng–Sah–Sawhney, Theorem 1.2](https://arxiv.org/pdf/2402.17994v3#page=1) at degree two and [Leng, Theorem 4](https://arxiv.org/pdf/2312.10772v5#page=5) on a four-variable box. The latter step needs nonzero frequency on the last lower central subgroup or a separate torus argument. The positive-mass sieve uses the negative exponent \(1/5+2012/4000-1\) in its summed boundary estimate. The signed mass needs a different uniformity argument. None of these analytic statements alone establishes input 1.
+* **Local comparison and pairing.** The twisted reference over the Eisenstein field distinguishes inertia from Frobenius. A ninth-order rational character at each assigned prime cannot simply be assumed when that prime is \(4\) or \(7\bmod9\). Descent of a Weil–Châtelet class needs separate local verification to give a Tate–Shafarevich class. The necessary error estimate gives at most \(3^{O_K(n)}\) possible whole label errors. One can make bounded cuts per curve. A common cut over all curves would be unjustified. For the pairing conventions see [Morgan–Smith, Proposition 3.5 and Section 6](https://arxiv.org/pdf/2103.08530) and [field change, Corollary 4.9](https://arxiv.org/pdf/2206.13403#page=14). The latter needs local conditions compatible with restriction and transfer.
+* **Heights.** The proposed upper field calculation has successive layer dimensions \(3d,2d,d,O_K(1)\) to bounded error, \(d=16n\), with bounded fourth layers at all vertices. Under this estimate \(X_F/T_F\) has bounded generator rank by multiplication by 27. Freezing the forms separately requires a simultaneous gap in elementary-divisor lengths at an auxiliary cutoff. A gap may be chosen per curve and pigeonholed among boundedly many choices. A perfect plane of exponent \(3^{l+1}\) restricts at height \(l\ge2\) to a form with a radical of order nine inside three times the truncated plane. An unconditional direct-summand claim at an arbitrary cutoff would be false.
+* **Template and marking.** In the intended integral model there are two matrix readings and two scalars. A comparison allowing bounded colength and bounded radical must show that one matrix leaves only \(3^{O_K(n)}\) choices for the other. With the scalars this gives the classification cost. For the lower argument a full reading kernel must yield intertwiners acting trivially on both the quotient by nine-torsion and the ninefold image, so that their differences from the identity satisfy the additive equation (9). Bounded-index cuts in the large common subgroup can be charged through maps with one bounded argument. The transfer proof does not assume unrestricted lifting. For instance, for \(X=\mathbf Z/81\) and \(T=3X\), a nonzero map \(T/9X\to9T\) cannot extend to \(X\to9T\), since the latter kills \(3X\).
+
+The source-statement checks above concern hypotheses and conventions. Neither the internal construction nor the cited external proofs have been verified from first principles for this release. The paper makes no unconditional assertion that all six inputs hold for the displayed curve model. No conjecture on finiteness of the entire Tate–Shafarevich group is needed for the conditional implication.
+

@@ -1,0 +1,25 @@
+[intersection.py]
+symplectic dimension 6, all Lagrangians by projection [4, 144, 972]
+equal-projection-dimension pairs with replacement 483328
+nonzero quotient-map loss 105408
+both loss and bilinear rank positive 69984
+[geo-pressure.py]
+Sp(40,3), r=5, t=4, beta=6, e=2, q=2, d=1 (ordinary dimensions)
+accepted among 729 corners by direct distances: [(0, 0, 0, 0, 0, 0), (0, 0, 1, 0, 0, 0), (0, 0, 2, 0, 0, 0)]
+without section correction: 0
+common chart found on trial 4
+distinct single-window readings: 8
+admissible integer cut tuples checked: 43775
+[counter17.py]
+cross 1 0 1
+cross 1 1 3
+cross 2 0 1
+cross 2 1 3
+cross 2 2 81
+cross 3 1 3
+exact scalar checks 59640
+fiber checks 5124
+[lifts17.py]
+two lifts: 3 x 729 symmetric completions, 3 legal per trial
+disagreements (omitted correction, wrong sign): [(6, 6), (6, 6), (3, 3)]
+opposite graph distance=2, compatible-plane distance=1

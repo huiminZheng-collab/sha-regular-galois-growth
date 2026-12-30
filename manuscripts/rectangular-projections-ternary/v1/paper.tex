@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rectangular projections of symmetric rank anticodes over the ternary field},pdfauthor={},pdfsubject={Finite geometry and a conditional application to Galois modules}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\ann}{\operatorname{ann}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\setlength{\emergencystretch}{3em}
+\title{Rectangular projections of symmetric rank anticodes over the ternary field}
+\date{Research note \(\cdot\) version 1}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a family of symmetric matrices over the field of three elements have pairwise rank distance at most \(s\). We bound the number of distinct \(m\)-square matrices obtained by restricting both arguments to two fixed frames. For \(s\le m\) the optimal base-three logarithm is \(ms-s^2/4+O(m)\). For a sum of two such restrictions the optimum is \(2ms-s^2+O(m)\) when \(s\le 4m/5\). The upper bounds hold for arbitrary frames. Matching lower bounds require only bounded joint rank deficiency. The proof compares two fibers in a symplectic reduction and uses two witnesses in one of them. We give a conditional application to the number of unmarked Galois module types of the 27-torsion of Tate--Shafarevich groups. We specify the arithmetic inputs separately and prove the passage from low-level changes of basis to one finite system of field maps.
+\end{abstract}
+\noindent\textit{Disclosure.} This research note, its proofs, checks and adversarial reviews were generated with AI. No independent human proof verification, formal verification or peer review is claimed.
+\section{The projection problem}
+All vector spaces in this paper are over \(k=\mathbf F_3\). Let \(\mathcal A\) be an arbitrary nonempty set of symmetric tensors \(S:V^*\to V\). Suppose every pair has difference of rank at most $s$. For fixed linear maps \(A_i,B_i:V\to k^m\) consider the rectangular reading
+\[
+                  \Phi(S)=\sum_{i=1}^c A_i S B_i^t,\qquad c=1,2 .
+\]
+Here a reading means one matrix in the image of \(\Phi\), regardless of its number of preimages. Set \(f_c(z)=2mcz-c^2z^2\). Logarithms are to base three.
+
+\textbf{Theorem 1.} Let \(m\) be a positive integer and \(s\) a nonnegative integer. Uniformly in the maps and in the set, one has
+\[
+ \log|\Phi(\mathcal A)|\le f_c(s/2)+O(m)
+ \quad
+ \begin{cases}
+ c=1,\quad 0\le s\le m,\\
+ c=2,\quad 0\le s\le4m/5 .
+ \end{cases}                                                        \tag{1}
+\]
+For maps jointly onto all \(2cm\) coordinates these bounds are sharp up to the error. A bounded deficiency in joint rank changes the lower bound only by \(O(m)\), with a constant depending on the deficiency. One can take \(S=ZZ^t\) with \(\lfloor s/2\rfloor\) columns. Every difference has rank at most $s$ and all matrices of rank at most \(c\lfloor s/2\rfloor\) occur as readings by rank factorization in the onto case. Their count follows by choosing their images and full-rank maps onto them. With bounded deficiency, deleting boundedly many matched indices in all frames leaves an onto map to the shortened frames. This proves the lower estimate. In particular for the single window at \(s=m=2n\) the exponent is \(3n^2+O(n)\).
+
+A linear family already gives the same lower estimate. Use the symmetric compression construction, as in the bounded-rank literature \cite{Pazzis}. Put \(b=\lfloor s/2\rfloor\). In the onto case choose \(u_1,\ldots,u_b\) with
+\(A_i u_j=B_i u_j=e_{(i-1)b+j}\)
+for every \(i,j\). The family
+\[
+            \sum_{j=1}^b (u_jv_j^t+v_ju_j^t)
+\]
+with arbitrary \(v_j\) has diameter at most \(2b\). Its projection is the whole space supported on the first \(cb\) rows or columns, since the images of every \(v_j\) in all frames are independent choices. This gives dimension \(2mcb-c^2b^2\). For bounded rank deficiency, take a basis of the rows of the joint map and delete each coordinate index of an omitted row from all frames. In the remaining square of side \(m'\), use at most \(\lfloor m'/c\rfloor\) columns. This changes the leading cost by \(O(m)\) at every endpoint.
+
+
+The proof below uses elementary finite geometry. The argument makes no linearity assumption on the family and imposes no common support. The distinction between radius and diameter matters even when \(c=1\). In the onto case the ball of radius \(m\) about zero realizes all \(3^{m^2}\) readings, whereas the diameter bound \(m\) gives exponent \(3m^2/4+O(m)\).
+
+The basic rectangle and symmetric-form counts below are classical. We give the linearized polynomial constructions for clarity \cite{Gab,Sch}. Polar-space intersection results \cite{IM,SW} concern the size of an entire family of generators. Here many graphs can have one reading. We first discard repetitions. We then count a pair of fibers over two symplectic reductions, controlling both the restrictions on their lifts and the number of their projected graphs. Section 8 derives a conditional application to Galois modules. Appendix A contains the reduction count used in Section 3.
+
+\section{Conventions, two distances and charts}
+
+Replace $V$ by \(k^N\), \(N=2cm\), by pushing the tensors through the joint map. This preserves all outputs and does not increase the diameter. Take a single representative per different reading. Write \(2r\) for the attained diameter of this family. If \(r=0\) there is only one representative. Otherwise \(r>0\) can be a half-integer. The target is \(f_c(r)\), increasing up to \(m/c\).
+
+In exponents below dimensions will be normalized by $r$, costs (logarithms of numbers of choices) by \(r^2\), unless stated otherwise. Set \(\nu=N/r\), so \(\nu\ge4\) for \(c=1\) and \(\nu\ge10\) for \(c=2\). The normalized ball exponent at radius $z$ is
+\[
+                        F_c(z)=\nu z-c^2z^2 .
+\]
+All comparisons of costs allow an additive \(O(m)\) \textbf{before normalization}. Rounding dimensions by bounded amounts costs this much even when \(r=o(m)\). When reducing by inequalities between several upper bounds one may uniformly subtract the common error before optimizing. More explicitly, each budget is a sum of a bounded number of products of ordinary dimensions at most \(O(m)\). Changing either factor by \(O(1)\) costs \(O(m)\). We keep the actual integer dimensions until this expansion. In particular this convention applies to the radius of a ball. A rounding error \(O(1/r)\) multiplied by \(\nu\) costs \(O(N)\) in the original units, even for \(r=1/2\). All stratifications have a polynomial number of parts. Constants in (1) are absolute.
+
+In the hyperbolic symplectic space \(V\oplus V^*\) with form \(\langle(v,x),(w,y)\rangle=y(v)-x(w)\) the graphs \(L=\{(Sx,x)\}\) are Lagrangians, that is, maximal totally isotropic subspaces. For equal-dimensional spaces put \(d(L,L')=\dim L-\dim(L\cap L')\). On graphs this gives the rank of the difference.
+
+We recall three counts, in ordinary dimensions.
+
+\begin{itemize}
+\item In a rectangle of side lengths \(l,p\), diameter $u$ costs at most \(\max(l,p)u\). For \(u\ge\min(l,p)\) just use all matrices. Otherwise for \(l\le p\) restrict the maps \(x\mapsto \sum_{i=0}^{l-u-1} a_i x^{3^i}\) on \(\mathbf F_{3^p}\) to a fixed $l$-dimensional subspace. Nonzero such maps have rank \(>u\) by the root bound, so the code has dimension \(p(l-u)\). There is at most one family member per coset. Transpose for \(p<l\). This also bounds $l$-planes in dimension \(l+p\) at diameter $u$ up to a constant factor by a graph chart. In fact the number of $l$-planes is between \(3^{lp}\) and a constant times this, by the product formula with \(\prod_{i\ge1}(1-3^{-i})>0\). Averaging the complement puts a constant fraction in a single chart.
+\item Lagrangians in symplectic dimension \(2l\) at diameter $b$ cost at most \(lb/2+O(l)\). A constant fraction lie in a symmetric graph chart, since there are \(\prod_{i=1}^l(3^i+1)\) Lagrangians by counting lines and reducing modulo one line, and \(3^{l(l+1)/2}\) transverse to a given one. For \(b<l\) put \(h=\lfloor(l-b-1)/2\rfloor\). Use the selfadjoint maps for the trace pairing on the extension of degree $l$,
+\[
+ x\mapsto a_0x+\sum_{i=1}^h(a_i x^{3^i}+(a_i x)^{3^{l-i}}).
+\]
+Trace invariance gives selfadjunction. This is the step-one specialization of Schmidt'$s$ trace construction \cite[Theorem 4.4]{Sch}. Raising the result to \(3^h\) gives disjoint Frobenius exponents modulo $l$ and degree at most \(3^{2h}\), so nonzero coefficients give rank \(>b\). Use the nondegenerate trace pairing to convert these maps to symmetric forms and count cosets of this space of dimension \(l(h+1)\). For \(b=l\) use the total count.
+\item Graphs within distance $R$ of an \textbf{arbitrary Lagrangian} $D$ give at most \(3^{f_c(R)+O(1)}\) readings if \(cR\le m\). Put \(D_0=D\cap V\) of dimension $v$. The projection to \(V^*\) is the annihilator of \(D_0\), where $D$ defines a symmetric form with values interpreted in \(V/D_0\). Extend to a tensor $P$. Direct intersection gives \(d(L,D)=v+\operatorname{rk}((S-P)\bmod D_0)\). Thus modulo a rank-\(\le R-v\) tensor, \(S-P\) has zero quotient tensor modulo \(D_0\). To do this, lift the symmetric quotient tensor through a linear splitting, preserving its rank. The remaining contribution lies in fixed row and column strips each of width at most $cv$, using a basis adapted to \(D_0\). Pad both to $cv$. Outside these strips the square of side \(m-cv\) has rank at most \(c(R-v)\). Counting by image gives the stated bound since the missing dimension is \((m-cR)^2\).
+
+\end{itemize}
+\section{Comparable fibers and farthest witnesses}
+
+Return to normalized dimensions. Take two members at maximum distance 2. Their intersection $K$ is isotropic, of dimension \(\nu-2\). Choose a symplectic splitting \(K\oplus W\oplus K^*\) with hyperbolic outer summands by completing a basis of $K$ to hyperbolic pairs. In $W$, of dimension 4, the two original members reduce to transverse Lagrangians \(B_0,B_1\). For a family member $L$ let
+\[
+        Q_L=\operatorname{pr}_{K^*}L,\quad t=\dim Q_L,\qquad
+        B_L=\operatorname{pr}_W(L\cap K^\perp).
+\]
+The latter is Lagrangian of dimension 2 since \(L\cap K\) is the annihilator of \(Q_L\) in $K$. The distances to the two members are \(t+d(B_L,B_i)\), hence \(t\le1\). Put \(y=1-t\). Each $B$ meets each \(B_i\) in dimension at least $t$.
+
+Fix $t$. For each occurring $B$ count the members with \(B_L=B\). Group the reductions by the integer part of the base-three logarithm of this count \textbf{in ordinary units}. There are \(O(m^2+1)\) size classes. Retain one such class. Use the lower endpoint of its logarithmic interval divided by \(r^2\) as $M$. The counts differ by a factor of at most three. In this class give each $B$ its eccentricity \(\beta\), the largest distance to a $B'$ in that same size class. Group by \(\beta\) but allow a farthest witness $B'$ from the size class before this last cut. No subsequent cuts in counting the reductions are imposed on the witness fiber.
+
+Set
+\[
+ x=\max(y,\beta/2),\quad e=x-y,\quad w=1-x=t-e,\quad P=1+y .
+\]
+Write the cost of the reductions of this eccentricity as at most \(Px+y+E\). We use the following bounds from Appendix A:
+\[
+ \begin{aligned}
+ E&\le e-xy,\\
+ E&\le0 \quad\text{if }y\ge 1/2\text{ or } x\ge1-y,\\
+ E&\le\min\{y(1-x-y),\ xy-y^2/2\}
+                  \quad\text{if }0\le y\le1/2,\quad y\le x\le1-y.
+ \end{aligned}                                                        \tag{2}
+\]
+Only an upper bound on the size of the family of reductions is meant. There is no restriction on their fiber thickness in (2).
+
+\section{Compatibility between two lifts}
+
+Fix $B$ with a farthest $B'$. First let $L$ and $L'$ be any two members over these two reductions. Abbreviate \(Q=Q_L,Q'=Q_{L'}\), \(J=Q\cap Q'\), \(j=\dim J\). $L$ gives a linear map \(p_L:Q\to W/B\) by taking $W$ coordinates of lifts. Let
+\[
+             J_0=\ker\big((p_L-p_{L'})|_J:J\to W/(B+B')\big)
+\]
+where both terms are projected to the common quotient. Write \(f=j-\dim J_0\). On \(J_0\) choose lifts with equal $W$ parts. Their $K$ differences evaluated on \(J_0\) define a symmetric bilinear form \(\gamma\).
+
+For clarity, for \(z\in B\cap B'\), compare lifts of $z$ with zero last coordinate. The $K$ difference evaluated on $J$ is unambiguous since the choices differ by annihilators of $Q$ and \(Q'\). Isotropy identifies this map to \(J^*\), up to sign, with the transpose of the difference map defining \(J_0\). Indeed \(W/(B+B')\) pairs perfectly with \(B\cap B'\). Thus these differences span precisely the annihilator of \(J_0\) in \(J^*\). This proves independence of the common $W$ lift in the definition of \(\gamma\). For a fixed section \(a\mapsto\widehat p(a)\), isotropy determines the $K$ coordinate \(k_z\) of a lift of \(z\in B\) by
+\[
+                      a(k_z)=-\langle z,\widehat p(a)\rangle_W .
+\]
+This is the correction needed when two sections differ by a vector in $B$. Symmetry follows by applying isotropy to two lifts with their respectively matched $W$ coordinates.
+
+The projection of \(L\cap L'\) to \(K^*\) is exactly \(\ker\gamma\). A difference vanishing on \(J_0\) can be canceled on $J$ by moving the common $W$ coordinate as just proved, then everywhere by the two annihilators. Inside \(K^\perp\) the intersection projects to a subspace of \(B\cap B'\) of codimension $f$ by the transpose computation, with kernel the annihilator of \(Q+Q'\) in $K$. Hence for \(i=\operatorname{rk}\gamma\),
+\[
+                 d(L,L')=\beta+2(t-j)+2f+i\le 2 .                       \tag{3}
+\]
+For \(e>0\), this gives \(j-f-i/2\ge e\). The space \(J_0\) therefore contains a totally isotropic subspace $H$ for \(\gamma\) of dimension $e$ up to a bounded rounding loss. Indeed include the radical and split hyperbolic planes, since every nonsingular ternary form over $k$ is isotropic by diagonalization. One may take \(\max(0,\lfloor re\rfloor-1)\) in ordinary dimensions throughout. For \(e=0\) take $H$ zero. Call $H$ compatible for the two lifts. Equality of actual lifts on $H$ in the full ambient space is \textbf{not} assumed.
+
+\section{How many coordinates does compatibility specify?}
+
+For \(A\subset Q\) put \(K_A=\operatorname{Ann}_K A\), and define the center
+\[
+             C_A=(L\cap K_A^\perp)+K_A .
+\]
+It is Lagrangian with \(d(L,C_A)=t-\dim A\). Modulo \(K_A\) one works in \(A^*\oplus W\oplus A\). Given \(A,B,p_L|_A\), lift the last map by a fixed linear section of \(W\to W/B\). The $K$ coordinates on these lifts, evaluated on $A$, form a matrix whose antisymmetric part is prescribed by isotropy. The coordinates of lifts of $B$ are completely determined modulo \(K_A\) by orthogonality to those lifts of $A$. Thus the remaining choices for \(C_A\) lie in an affine space of symmetric bilinear forms on $A$. For \(A=Q\), \(C_A=L\).
+
+For $H$ compatible with a fixed \(L'\), the map \(p_L|_H\) costs at most \(\beta e\). Its composition to \(W/(B+B')\) is given by \(L'\). Once chosen, the \textbf{whole center on $H$} is determined. To verify this, choose $W$ representatives of the basis lifts that are also allowed by \(L'\). Their $K$ coordinates on $H$ then equal those of \(L'\) because \(\gamma|_{H\times H}=0\). The values for \(L'\) are unique on $H$ with the $W$ part fixed. Changing the chosen $W$ representatives back to the fixed section needs only the $K$ coordinates of lifts of $B$, already determined by orthogonality. Consequently two prescribed compatible restrictions on \(H_1,H_2\), for the same $L$ but possibly different witnesses, leave at most \(d^2\) cost for the symmetric freedom on \(A=H_1+H_2\), where \(\dim(H_1\cap H_2)=e-d\). Only the cross entries between complements of the intersection remain. Inconsistent restrictions give no choices.
+
+With just one witness \(L'\), $H$ costs \(ew\) since it lies in \(Q'\). The ball estimate from Section 2 gives
+\[
+                M\le D:=ew+2xe+F_c(w).
+\]
+In particular
+\[
+             Px+y+D-F_c(1)=(2+2c^2-\nu)x+(1-c^2)x^2 .                \tag{4}
+\]
+For \(c=2,\ \nu\ge10\), (2) gives \(E\le x^2\), so (4) proves (1) for that case. For \(c=1\) this proves (1) if \(E\le0\). Henceforth take \(c=1,\ \nu\ge4,\ E>0\), so \(0<y<1/2,\ y<x<1-y,\ \beta=2x\).
+
+\section{Two far lifts or a small opposite fiber}
+
+Fix $B$ and $B'$ as above. For every \(L'\) over $B'$ form the graph
+\[
+             G_{L'}=\{(v,p_{L'}(v)\bmod (B+B')):v\in Q_{L'}\}
+                      \ \subseteq K^*\oplus W/(B+B').
+\]
+Let $q$ be the diameter of these $t$-planes. We do not prescribe $q$ globally. All subsequent estimates concern this \textbf{same} pair of fibers.
+
+\textbf{Counting the first fiber.} Choose \(L'_1,L'_2\) whose graphs have distance $q$, possibly identical. For each $L$ over $B$ choose a compatible $H$ of dimension $e$ for each of the two witnesses, called \(H_1,H_2\). The intersection projects to equal graph values because both witnesses agree there with the projection from $L$. Thus the intersection must lie in the projection of \(G_{L'_1}\cap G_{L'_2}\), a space of dimension \(t-q\). Group by intersection dimension \(e-d\). The cost of the two subspaces is at most
+\[
+                     (e-d)(w-q+d)+2dw.
+\]
+Indeed after selecting the intersection, each extension costs at most \(d(t-e)\). Empty cases need not be counted. There is no need to encode the graph of $L$ on all of $Q$.
+
+Now \(p_L|_{H_1+H_2}\) costs at most \(2x(e+d)\) since its quotient map is already specified on a spanning set. By Section 5 add \(d^2\) for the cross entries. The remaining ball has radius \(w-d\). Thus
+\[
+ \begin{aligned}
+ M&\le (e-d)(w-q+d)+2dw+2x(e+d)+d^2+F_1(w-d)\\
+  &=D-eq-d(\nu-3+y-q+d)\le D-eq.
+ \end{aligned}\tag{5}
+\]
+Here \(q\le t=1-y\). This counts distinct readings in the fiber, using the single representative retained for each reading.
+
+\textbf{Counting the opposite fiber.} By Section 2 there are at most \((\nu-3+y+2w)q\) units of cost for its possible graphs, since the ambient dimension is \(\nu-2+2w\), at least \(2t\). Each graph specifies \(Q'\) and the quotient of \(p_{L'}\). Restoring the map \(p_{L'}\) costs \(2xt\). The free symmetric coordinates on \(Q'\) cost at most \(t^2/2\). Alternatively fix one member over $B$ and require a compatible $H$. It costs at most \(ew\) inside the now fixed \(Q'\), and saves \(e^2/2\) in symmetric entries by Section 5. Both estimates hold for $M$ since the two fibers had comparable sizes \textbf{before} the farthest $B'$ was chosen. Therefore
+\[
+ \begin{aligned}
+ M&\le D-\max(A_1,A_2)+(\nu-3+y+2w)q,\\
+ A_1&=D-2xt-t^2/2,\qquad
+ A_2=D-2xt-t^2/2-ew+e^2/2 .
+ \end{aligned}
+\]
+Combine with (5) to obtain
+\[
+           D-M\ge \frac{e\max(A_1,A_2)}{\nu-1-x}.                       \tag{6}
+\]
+Indeed multiply the saving \(eq\) by \((\nu-3+y+2w)/(\nu-1-x)\) and the opposite saving \(\max(A_1,A_2)-(\nu-3+y+2w)q\) by \(e/(\nu-1-x)\), then add. The weights sum to one. To account for a rounded $H$ in (5), use its actual dimension $h$ first. The intersection has dimension \(h-rd\), the span has dimension \(h+rd\), and the residual radius in ordinary units is \(rt-h-rd\le r\). Replacing $h$ by \(re\) after expanding changes the unnormalized cost by \(O(m)\). The sign of the coefficient of $d$ in (5) follows from the exact \(q\le t\). The equations in normalized costs tolerate the rounding convention of Section 2. In particular no inverse of a small quantity such as $e$ is needed for (6). Its right side is least at \(\nu=4\). Each numerator \(A_i\) increases by \((\nu-4)w\) and at 4 they equal
+\[
+ A_1=5/2-3x+xy-y^2/2,\qquad A_2=w(5/2-3x/2+y).
+\]
+Both are at most \(w(3-x)\). The respective differences are \((w^2+e^2)/2\) and \(w((1+x)/2-y)\).
+
+\section{Absorption}
+
+We verify that (6) covers $E$. It suffices to compare the right sides of (2) and (6) algebraically, without any rounding errors.
+
+For \(x\le1/2\) put \(b=y/x\). The ratio \(A_1/(3-x)\) at \(\nu=4\) is decreasing in $x$ with $b$ fixed, as follows by differentiation, and so is at least \(2/5+b/10-b^2/20\). If \(b\le1/2\) then
+\[
+       (xy-y^2/2)/e= xb(1-b/2)/(1-b)\le3/8 .
+\]
+For \(b\ge1/2\), combine \(E\le e-xy\) and \(E\le(1-b/2)xy\) to give
+\(E/e\le (2-b)/(4-b)\le3/7<7/16\), again below the ratio. The divisions express comparisons of the leading polynomials only, for \(e>0\).
+
+For \(x\ge1/2\) positivity of $E$ requires \(b<1/(1+x)\le2/3\). By (2),
+\(E/e\le y(w-y)/(x-y)\le bw\). Up to \(x=3/5\), the second saving \(A_2/(3-x)\) is at least \(2w/3\). For \(x\ge3/5\), \(3wy-2y^2\le9w^2/8\le xw\), so \(y(w-y)\le ew/2\). Also \(A_2/(3-x)\ge w/2\). This exhausts the cases.
+
+Thus \(M+Px+y+E\le D+Px+y\le F_1(1)\) by (4), with the stated ordinary linear error. The polynomial number of layers and size classes does not change that error. This proves (1).
+
+The nontrivial new input is Section 6. A single witness gives compatible restrictions whose count can be too large in a thick fiber. Omitting the initial partition by size would allow the two estimates of $M$ to concern different quantities.
+\section{A conditional application to Galois modules}
+Theorem 1 is independent of this section. Here we specify sufficient inputs under which the exponent survives marking the field maps and then forgetting the markings. We do not prove occurrence of these inputs on elliptic curves in this note.
+
+\subsection{Problem and hypotheses}
+Fix a Galois extension \(K/\mathbf Q\) with \(G=C_3^2\), two distinguished lines and a basis \(g,h\) of \(G\). Put \(m=2n,\ n\ge2\), and write \(\theta:G\to k\) for the additive map with \(\theta(g)=0,\theta(h)=1\). Let \(c\) count the distinguished lines on which \(\theta\) is nonzero. For a finite cutoff \(a\ge3\) take a collection of rational elliptic curves \(B\) that may depend on \(n,a\). Put
+\[
+   X_F=\Sha(B/F)[3^a],\qquad T_F=X_F[27],\qquad Y_F=X_F[9]
+\]
+at all six fields including the endpoints, omitting subscripts at \(K\). Consider subcollections in one simultaneous identification of
+\begin{itemize}
+\item the six finite abelian groups with their restricted alternating Cassels--Tate forms, all restriction and transfer arrows and all proper-field actions,
+\item the actions on \(Y,T/9T,X/9X\) with the structural maps, and the actual operator of \(g\) on \(X\).
+\end{itemize}
+Use equivariant arrows satisfying transitivity and the norm identities, adjoint in opposite directions. The actions preserve the forms, which may have radicals. Write \(r_F,c_F\) for restriction to \(K\) and transfer to \(F\) respectively, and \(H_F=\operatorname{Gal}(K/F)\). For \(H\le G\) write \(N_H=\sum_{\sigma\in H}\sigma\).
+
+Let \(D(s)\) be the maximum logarithm of the number of distinct unmarked \(G\)-types of \(T\) over such subcollections and identifications with every pair of \(h\)-operators on \(X\) at rank distance at most \(s\). Isomorphisms keep the names of elements of \(G\) and need preserve neither markings nor forms. The rank is the dimension over \(k\) of the image. We justify this below.
+
+Use uniform bounds in the chosen collection, with bounded meaning \(O_K(1)\). Length means logarithm of order. Here are sufficient inputs. The upper bound requires only items 4 and 5 together with the marked diagram identities. The lower bound requires all the indicated lower-bound hypotheses simultaneously on a large family. No cutoff at infinity is used.
+
+\begin{enumerate}
+\item There exist at least \(3^{m^2-O_K(n)}\) pairwise different \emph{unmarked} $G$-types of $T$ in the chosen collection, one actual curve per type. Any additional requirements of distinct $j$-invariants, semistability or a uniform rank bound over $K$ are imposed on these representatives at the outset. This hypothesis is needed for the lower bound only.
+\item The number of possible marked diagram types at cutoff $a$ is at most \(3^{O_K(n)}(1+a)^{O_K(1)}\). The six forms are included in this count. For the lower argument items 1 and 2 may be replaced by a single already marked family with at least \(3^{m^2-O_K(n+\log(1+a))}\) different unmarked $T$-types and the required rank and $j$ properties. Only one large fiber is required. There is no externally prescribed diagram.
+\item The lengths of all \(T_F\) are \(O_K(n)\). The minimal numbers of generators of \(X_F/T_F\) are bounded, including at $K$. For proper fields the lengths of \(T_F/Y_F\), the kernels of \(r_F:T_F\to T\), and the cokernels of \(r_F:Y_F\to Y^{H_F}\) are bounded. The radical of the pairing on $T$ has bounded length.
+\item At the low cutoff, displacements on a common marked diagram can be partitioned into \(3^{O_K(n)}\) parts. On each part, $h$-differences are \(U_{S-S'}\) for symmetric matrices over $k$ of size \(l=O_K(n)\), with \(U\) linear, \(\operatorname{rk} U_S=\operatorname{rk} S\), and \(U_S(Y)=0,\ U_S(T)\subseteq9T\). For each proper vertex one has \(U_S r_F=0,\ c_F U_S=0\) at 27. A common reference can precede the partition. Its fixed displacement to the chosen part is allowed. Relative to a basepoint in a part write one matrix $S$ per member. The upper hypothesis on the reading applies on each such part, with frames allowed to depend on the part. The lower hypotheses on the frames and commutators must hold together on the parts of the abundant diagram.
+\item On each part use the linear reading
+\[
+ \Phi(S)=\sum_{i=1}^c R_i^t S L_i,\qquad L_i,R_i:k^m\longrightarrow k^l .
+\]
+Absorb nonzero scalar factors into the frames. For the lower bound on this same part the concatenated frames have bounded nullity. For the upper bound a fixed reading, allowing a common affine shift, gives at most \(3^{O_K(n)}\) actual unmarked $T$-types. No exact self-duality of a surrounding presentation is assumed. If an upper bound on the \emph{total} number of types via near-self-duality is known, this conditional fiber bound still needs its own argument.
+\item On each surviving part for the lower bound there is an \emph{additive subgroup of pairs} \((S,A)\), with \(S\in\ker\Phi\) and $A$ an endomorphism of $T$. Its projection to \(\ker\Phi\) has codimension \(O_K(n)\) there. Each $A$ is nilpotent, skew-adjoint for the actual form, maps $T$ to $Y$, kills \(9T\), and satisfies
+\[
+ [A,\rho(s)]=\theta(s)U_S \quad(s\in G),\tag{7}
+\]
+where the bracket denotes the difference of composites and $s$ denotes a group element locally. Individual existence of unrelated changes of coordinates would not give the additive cuts in the next section. No linear section of a division map or of a reduction of lattices is required.
+
+\end{enumerate}
+\noindent\textbf{Theorem 2 (conditional).} Under the stated inputs for the corresponding ranges of Theorem 1,
+\[
+     f_c(s/2)-O_K(n+\log(1+a))\le D(s)\le f_c(s/2)+O_K(n).       \tag{8}
+\]
+In particular, for a distinguished direction \(g\) and \(\log(1+a)=O_K(n)\), including \(a=3^n\), one has \(D(2n)=3n^2+O_K(n)\). The constant here may depend on the chosen bound for \(\log(1+a)/n\). Rank bounds on the curves and distinctness of \(j\)-invariants in the abundance hypothesis pass to the resulting family.
+
+\subsection{Difference operators and the upper bound}
+
+For each line $H$ the operators \(sN_H=r_{K^H}\bar s c_{K^H}\) are marked. Their span in \(\mathbf Z_3[G]\) is an ideal containing \(3=\sum_H N_H-N_G\) and thus \((s-1)^2=N_{\langle s\rangle}-3s\) for \(s\ne1\). The identity
+\[
+ 2s(s-1)(t-1)=(st-1)^2-(s-1)^2-s^2(t-1)^2
+\]
+gives the full square of the augmentation ideal. Hence differences \(D_s\) between any two top actions satisfy \(3D_s=0,\ D_{st}=D_s+D_t\), and \(D_s=\theta(s)D_h\). The fixed nine-pieces give \(D_s(Y)=0\) and image in \(9X\cap X[3]=9T\). Equivariance kills the restriction images and all proper corestrictions kill the differences.
+
+For the upper estimate first restrict pairwise differences to $T$, then apply the partition of item 4. Retain one matrix for each distinct reading. Within a part the diameter remains at most $s$. The finite theorem on projected symmetric diameter bounds the number of readings, and item 5 pays \(O_K(n)\) logarithmic cost per upper estimate to pass to the number of unmarked types. There is no claim that the reading itself is invariant under unmarked isomorphisms. The upper bound uses no prime distribution hypothesis.
+
+We give a useful criterion for the partition in item 4. Put \(d=\dim_k9T\) and let \(b\) be the form on \(T\). Suppose there are \(d-O_K(1)\) independent \(G\)-fixed vectors \(v_i\in9T\) killed by proper transfers, with independent functionals \(b(v_i,-)\) on \(T\), identifying the subgroup of order three of \(\mathbf Q/\mathbf Z\) with \(k\). Then
+\[
+              U_S x=\sum_{i,j}v_i S_{ij} b(v_j,x),\qquad S=S^t,
+\]
+has rank \(\rk S\) by surjectivity of evaluation and independence on the output side. It satisfies the arrow conditions by adjointness. The difference \(U\) of two actual \(h\)-actions has isotropic image, so invariance for both makes \(b(Ux,\rho(h)y)\) symmetric on \(T/Y\) for a fixed reference \(\rho\). Thus the space given by this linear symmetry condition inside \(\operatorname{Hom}(T/Y,9T)\) has dimension at most \(d(d+1)/2+O_K(n)\) under item 3. Indeed the kernel of the passage to forms consists of maps into the bounded radical. All \(U_S\) belong to this space, and their dimension is \(d(d+1)/2-O_K(n)\). Their cosets give the asserted partition. This criterion does not supply item 5.
+
+\subsection{A sufficient low-level test for item 6}
+In the preceding criterion write \(\mathfrak m=(3,I)\) with \(I\) the augmentation ideal. Suppose \(Y/(Y\cap\mathfrak m T)\) has bounded length. For \(S\) in a subspace of \(\ker\Phi\) of codimension \(O_K(n)\), suppose there is an endomorphism \(N\) of \(T\) satisfying
+\[
+ N(T)\subset Y,\qquad N(9T)=0,\qquad
+ [N,\rho(\sigma)]=\theta(\sigma)U_S\quad(\sigma\in G).                \tag{9}
+\]
+Take all such pairs. An additive test with image of length \(O_K(n)\) decreases the logarithm of the size of their projection by at most that amount.
+
+Split \(T=T_0\perp T_1\) with the form perfect on \(T_0\) and \(T_1\) of bounded length. Indeed, whenever two elements pair to the current maximal order, split off their perfect plane by orthogonal projection. If that order is \(q\) and no such pair remains, multiplying each maximal cyclic generator by \(q/3\) gives independent radical elements. Discard these boundedly many factors temporarily. Restriction to the shorter factors enlarges the radical length by at most the discarded length by taking annihilators. There are at most three exponents. All extracted perfect planes split off in the full group, with bounded complement.
+
+Require \(N\) to kill \(T_1\) and to land in \(T_0\). These tests have the stated cost. Take the adjoint on \(T_0\) extended by zero on \(T_1\). It has the same filtration bounds. Since \(U_S\) is skew-adjoint, taking adjoints at \(\sigma^{-1}\) in (9) gives
+\[
+ [N^*,\rho(\sigma)]\equiv-\theta(\sigma)U_S
+                         \pmod{\operatorname{rad} b}.
+\]
+Require these bounded-target errors to vanish. Then \(A=(N-N^*)/2\) is skew-adjoint and satisfies (9) in place of \(N\). Require \(A(T)\subseteq\mathfrak m T\), using the assumed bound on the image of \(Y\) modulo \(\mathfrak m T\). The resulting \(A\) raises the \(\mathfrak m\)-filtration. Indeed single commutators land in \(9T\subset\mathfrak m^2 T\), and products of at least two generators commute with \(A\) because \(\mathfrak m U_S=U_S\mathfrak m=0\). This filtration terminates by nilpotence of the augmentation ideal modulo three and \(27T=0\). Thus the surviving additive pairs give item 6.
+
+\subsection{Simultaneous isometries through the cutoff}
+In a common marked fiber fix lifts at each vertex of a bounded list of generators of \(X_F/T_F\) and denote their additive span by \(J_F\). The group \(J_F\cap T_F=J_F[27]\) has bounded length, even for very large \(a\). Partition by the $h$-images of the chosen top lifts before choosing the final family. Changes lie in \(9T\), so this costs at most \(O_K(n)\) in the logarithm. All differences in this part vanish on \(J_K\). For the extension argument take a reference in this part, or first partition on lifts and then apply the low hypotheses. A displacement on $T$ from a different reference does not change the commutator equation since $A$ kills \(9T\) and lands in $Y$.
+
+Restrict the additive group of pairs successively. The cost of each cut is the log-size of its target, or a bound on that size. After projection to $S$ the index can only decrease. All the groups at cutoff three have exponent dividing 27. A Hom group having one bounded-length argument and another of length \(O_K(n)\) thus costs at most \(O_K(n)\). Only boundedly many fields and arrows occur.
+
+\begin{itemize}
+\item On $Y$ the commutator vanishes, so $A$ preserves \(Y^{H_F}\). Require it to preserve \(r_FY_F\) at the stated cost by the bounded cokernel. Require it to kill the images of lifts of generators of \(T_F/Y_F\). This gives \(A I_F\subset I_F\) with \(I_F=r_F T_F\).
+\item Put \(K_F^0=\ker(r_F:T_F\to T)\). For a cyclic generator of \(I_F\) of order $q$ the obstruction to lifting its image through \(r_F\) with the correct exponent is in \(I_F[q]/r_F(T_F[q])\). Sending an element to $q$ times a lift injects this group into \(K_F^0/qK_F^0\). Thus all generators together cost \(O_K(n)\). After this cut adjoin all** homomorphic lifts \(l_F:I_F\to T_F\) of \(A|_{I_F}\). This enlarges the tuple group without reducing its projection. Set \(A_F=l_Fr_F,\ A_K=A\). Then \(A_F\) kills \(K_F^0\) and is nilpotent since \(r_FA_F=A r_F\).
+\item For the proper actions the equivariance defects vanish after composition with \(r_F\), by \(U_Sr_F=0\). The same holds for the restriction squares by transitivity. Cut the resulting bounded-kernel defects. For transfer from the top the residual defect after restriction is \([A,N_{H_F}]=0\) by summing \(\theta\) over \(H_F\). For \(E\subset F\subsetneq K\) it vanishes by the lower equivariance and the norm for \(F/E\). Cut these bounded-kernel defects as well.
+\item At every proper vertex \(c_F T\) has bounded index in \(T_F\). In fact its annihilator maps under \(r_F\) into the bounded radical on $T$, and the kernel is bounded. For a subgroup $I$ of a finite abelian group $D$ with a possibly degenerate form, \(|I^\perp|=[D:I]|I\cap\operatorname{rad} D|\), by descending to the perfect quotient. The skew defect of \(A_F\) vanishes when one input lies in \(c_FT\), by the two already commuting squares, top skewness and adjunction. Requiring it to vanish identically therefore has bounded cost.
+\item Require \(A_F(J_F\cap T_F)=0\), and extend by zero on \(J_F\). Require \(A_F T_F\) orthogonal to the selected high lifts under the actual pairing. Their test values are killed by 27, so the cost remains \(O_K(n)\). For each diagram arrow or reference group operator \(\eta:F\to F'\), require \(A_{F'}\eta(j)=0\) at each selected source lift. These values are in \(T_{F'}\). All commutator identities extend to the high groups. In particular \(U_S\) extends by zero on \(J_K\), since the commutator for $h$ vanishes on \(J_K\).
+
+\end{itemize}
+The Cayley operators \(W_F=(1+A_F/2)(1-A_F/2)^{-1}\) exist by nilpotence and preserve the restricted pairings by skewness. They commute with every field arrow and proper group action. At the top write \(\bar U_S\) for the extension. Both \(A_K\bar U_S\) and \(\bar U_S A_K\) are zero. Thus \([A_K^i,\rho(s)]=0\) for \(i\ge2\). Conjugation by \(W_K\) adds exactly \(\theta(s)\bar U_S\), fixes $g$ and both nine-actions, and gives the same translation on each already displaced action in the part. This last assertion needs the initial partition on high lifts. No automorphism of a prescribed infinite tower is used.
+
+The projected translation subspace \(\mathcal N_*\) of \(\ker\Phi\) has codimension \(O_K(n)\) there. In particular its quotient in the entire symmetric space has dimension at most \(m^2+O_K(n)\).
+
+\subsection{Counting unmarked types}
+Begin with one curve per distinct unmarked $T$-type. Select the common diagram, then the $h$-values on lifts and one low part. In the quotient \(Q=\operatorname{Sym}_l(k)/\mathcal N_*\) with projection \(\pi\), the surviving type representatives inject onto a set $C$. Equal points would give isomorphic actions on $T$ by the preceding isometries. The density of $C$ is at least \(3^{-O_K(n+\log(1+a))}\).
+
+For any set \(\mathcal A\) of symmetric matrices of pairwise rank diameter at most $s$,
+\[
+ \mathbb E_{t\in Q}|C\cap(t+\pi\mathcal A)|
+       =\frac{|C|}{|Q|}\,|\pi\mathcal A|,
+ \qquad |\pi\mathcal A|\ge|\Phi(\mathcal A)|.
+\]
+The set need not be a subspace or be closed under negatives. Choose one $t$ attaining at least the average and one lift of $t$. For each hit choose one witnessing matrix \(S_i\). The discrepancy between the actual displacement on $T$ and the prescribed translated matrix is in \(\mathcal N_*\). Correct it by its own isometry on \emph{all six vertices at once}. These are existing curves. Their unmarked types remain distinct. Differences on the high lifts are zero, so the ranks of differences on $X$ are exactly the ranks on $T$, also at every intermediate cutoff of height at least three. The translate need not come from a curve.
+
+For the lower set take \(ZZ^t\) with \(e=\lfloor s/2\rfloor\) columns. Remove a bounded number of common column indices from the windows until they are jointly independent, by deleting the indices of a complement to a set of independent columns. If the remaining width is \(m'\), simultaneous evaluation on each column of $Z$ prescribes all \(2c\) frame vectors in \(k^{m'}\) independently. Thus the principal reading includes all \(m'\)-square matrices of rank at most \(\min(ce,m')\), by splitting a rank factorization among $c$ summands. The logarithmic lower bound is \(r(2m-r)-O_K(n+\log(1+a))\) for \(r=\min(ce,m)\). The floor and deleted indices change this by \(O_K(n)\), also near the endpoints. This gives \(ms-s^2/4\) for the first range and \(2ms-s^2\) for the second, to the stated accuracy. This completes the proof of Theorem 2. We count module types, without drawing any inference on the order of an individual Tate--Shafarevich group.
+
+
+\appendix
+\section{Counting the reductions}
+We prove (2) for a family of reductions $B$ of diameter at most \(2x\) with \(0\le y\le x\le 1\). The two fixed opposite Lagrangians are \(B_0,B_1\). Each reduction meets each of them in dimension at least \(1-y\). All dimensions and costs have the normalization of Section 2. We subtract \(Px+y\) from the cost to obtain $E$, with \(P=1+y,\ e=x-y\). Letters used as local dimensions or matrices in this appendix are independent of the symbols in Sections 4--8.
+
+\subsection{The easy bounds and a partial graph}
+
+The symmetric graph count of Section 2 gives
+\[
+                       E\le 2x-Px-y=e-xy.
+\]
+This is nonpositive for \(y\ge1/2\). Group by \(l=\dim(B\cap B_0)=1-y+j\), where \(0\le j\le2y\). Write \(p=2-l=P-j,\ d=y-j/2\). By averaging over complements with multiplicities given by the number of reductions, a constant fraction of the intersection spaces project isomorphically onto a fixed summand of dimension $l$ in \(B_0\), with complement of dimension $p$. By isotropy the corresponding reductions are graphs over the $l$-summand together with the $p$ dual coordinates of the complement. In fact a vector in the kernel of this projection has dual part vanishing on the $l$-summand by orthogonality to the intersection, and its remaining primal part lies both in that intersection and in the complement, hence is zero. The symmetric matrices are
+\[
+               \begin{pmatrix}0&Z\\Z^t&\Gamma\end{pmatrix},
+                  \qquad \operatorname{rk}\Gamma\le2d .
+\]
+The zero corner is the graph condition on the intersection, and the kernel of \(\Gamma\) has dimension at least \(1-y\) by intersection with \(B_1\). Changes of sign on the swapped coordinates have been absorbed into the chart. Their full rank diameter is at most \(2x\). In particular $Z$ has rank diameter at most $x$.
+
+\subsection{A cut with multiplicity}
+
+For \(y\le1/2\), put \(w=p-d=1-j/2\), using \(\max(0,\lfloor rw\rfloor-1)\) in ordinary units. A symmetric \(\Gamma\) as above vanishes bilinearly on at least
+\[
+                     3^{r^2d^2/2-O(r)}
+\]
+subspaces of dimension $w$. In this paragraph $k$ denotes a number. Let $k$ be its rank in normalized units. In its nonsingular quotient choose a hyperbolic part with ordinary half-dimension \(\max(0,\lfloor rk/2\rfloor-1)\), thus with normalized half-dimension \(h=k/2+O(1/r)\) by the elementary splitting argument of Section 4. There are at least \(3^{r^2 h^2/2-O(r)}\) isotropic $h$-planes in it by taking graphs of skew matrices. Add the radical to such a plane and choose a $w$-plane inside the sum projecting onto that plane. This is possible since \(w-d=1-y\ge1/2\) and \(w\le p-k+h\) after the indicated rounding. Its cost for each chosen plane is \(w(p-k+h-w)\) to the working precision, by choosing the kernel inside the radical and a graph to the radical modulo that kernel. Projection prevents double counting. The resulting exponent coefficient is at least
+\[
+              k^2/8+(p-d)(d-k/2)\ \ge\ d^2/2
+\]
+to the same precision, using \(p-d\ge d\) and \(k\le2d\).
+
+Thus fixing a common $w$-plane by averaging costs at most \(wd-d^2/2\). In these coordinates the matrices are
+\[
+        \begin{pmatrix}
+          0&Z_1&Z_0\\ Z_1^t&P_0&Y\\ Z_0^t&Y^t&0
+        \end{pmatrix}.
+\]
+The stack \(\binom{Z_0}{Y}\) has rank diameter at most $x$. Its cost is at most \((1+j/2)x\) by the rectangular bound. The remaining \(Z_1,P_0\) cost at most \(ld+d^2/2\). Summing gives
+\[
+            (1+j/2)x+(2-d)d
+               \ \le\ x+(2-y)y ,
+\]
+since the difference is \((j/2)(x-2+2y)-j^2/4\). Thus
+\[
+                       E\le y(1-y-x).
+\]
+In particular this handles \(x\ge1-y\).
+
+\subsection{Restriction at a farthest rectangular witness}
+
+We may assume \(y\le1/2,\ y\le x\le1-y\). Use the original partial graph of Appendix A.1, \textbf{before} fixing any $w$-plane. Partition $Z$ by its maximum distance $u$ from another $Z$ in that graph. The $Z$-cost within the part is at most \(Pu\). For each individual $Z$ choose a farthest \(Z'\) and a single member over it with lower corner \(\Gamma'\). Put \(v=x-u\). The full rank cap on \(\Gamma\) gives cost at most \(2y\) by counting the image and its symmetric entries in dimension $P$, since \(2y(P-y)=2y\). Hence \(E\le y-Pv\). Assume \(v\le y\).
+
+For every \(\Gamma\) over $Z$, elimination of the $u$ pairs between first and last coordinates gives
+\[
+           \operatorname{rk}((\Gamma-\Gamma')|_{\ker(Z-Z')})\le2v ,
+\]
+with both arguments restricted. Let $b$ be the rank of the restricted \(\Gamma\) itself on this kernel and $c$ the rank of its cross block from the radical of the restriction to a $u$-dimensional complement. Use the larger ambient size $P$ and the cap \(2y\) for upper bounds. Group by $b$ and $c$. Then \(b+2c\le2y\), and the restricted form costs at most
+\[
+       H(b)=b_0(P-u)-b_0^2/2,\qquad b_0=\min(b,2v).
+\]
+Indeed use the smaller of the two rank bounds, centered respectively at zero and at the restriction of the fixed witness. Here \(P-u\ge 2y\). The ordinary cost of symmetric forms of rank at most $D$ in dimension $L$ is \(D(2L-D)/2+O(L)\) for \(D\le L\), by choosing an image space and then a symmetric tensor on it.
+
+The additional cost to restore \(\Gamma\) is at most
+\[
+       J(b,c)=ub+c(P-b-c)+\tfrac12u^2-
+                              \tfrac12(u-2y+b+c)_+^2.
+\]
+The first term restores the cross entries at the nonsingular $b$-block, the second counts a rectangular rank-$c$ block, and the last two count symmetric $u$-blocks. After removing the $b$-block by Schur complement and then $c$ hyperbolic pairs, the remaining \((u-c)\)-square restriction has rank at most \(2y-b-2c\). Both prior corrections are known at this point.
+
+This bound increases with $c$ up to \(y-b/2\) since the derivative is at least \(1-y-u\). Evaluating the formula at that endpoint is legitimate even if the endpoint lies outside the original feasible dimensions. The derivative of \(J(b,y-b/2)\) is
+\[
+                 u-P/2+b/2-(u-y+b/2)_+/2\le0
+\]
+for \(b\le2y,\ u\le1-y\), while adding \(P-u-b\) makes it nonnegative. Hence \(H(b)+J(b,y-b/2)\) is maximized at \(b=2v\). Substituting there and adding the $Z$-cost gives
+\[
+          E\le Pu+H(2v)+J(2v,y-v)-Px-y
+                 = xy-y^2/2-xv-v^2/2\le xy-y^2/2 .
+\]
+This proves all three bounds. The charts and additional partitions in Appendix A.2--A.3 may be taken separately, as each gives an upper bound for the cardinality of the \textbf{same original} family of reductions. Neither part is used to select a second fiber of lifts outside the class defined in Section 3.
+\begin{thebibliography}{9}
+\bibitem{Gab} T. Huang, Discrete Mathematics \textbf{64} (1987), 191--198, Remark (1) after Theorem 1. \href{https://doi.org/10.1016/0012-365X(87)90188-9}{doi:10.1016/0012-365X(87)90188-9}.
+\bibitem{IM} F. Ihringer and K. Metsch, Large \(\{0,1,\ldots,t\}\)-cliques in dual polar graphs, \href{https://arxiv.org/abs/1510.01697}{arXiv:1510.01697}, Theorem 1.3.
+\bibitem{Pazzis} C. de Seguins Pazzis, Affine spaces of symmetric or alternating matrices with bounded rank, \href{https://arxiv.org/abs/1507.06213v2}{arXiv:1507.06213v2}.
+\bibitem{Sch} K.-U. Schmidt, Symmetric bilinear forms over finite fields with applications to coding theory, \href{https://arxiv.org/abs/1410.7184}{arXiv:1410.7184}, Theorem 4.4.
+\bibitem{SW} K.-U. Schmidt and C. Wei{\ss}, The linear programming optimum for packings in classical association schemes, \href{https://arxiv.org/abs/2508.12806v2}{arXiv:2508.12806v2}, Corollary 3.4 and Proposition 3.5.
+\end{thebibliography}
+\end{document}
