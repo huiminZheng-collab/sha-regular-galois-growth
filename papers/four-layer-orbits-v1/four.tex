@@ -1,0 +1,510 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Anonymous},pdftitle={A weighted orbit count for four layers over the ternary field}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Mat}{\mathrm{M}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cost}{\log_3}
+\newcommand{\F}{\mathbf F}
+\setlength{\emergencystretch}{1.5em}
+\title{A weighted orbit count for four layers\\ over the ternary field}
+\author{Anonymous}
+\date{Version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a nilpotent shift with \(r\) chains of length four over \(\F_3\).
+Pair it with any operator strictly lowering its image flag.
+Weight each simultaneous similarity class by the number of coadjoint
+orbits of the units of its endomorphism algebra. The logarithm to base
+three of the total weight is \(4r^2+O(r)\). The largest individual
+logarithmic weight is \(2r^2+O(r\log(r+1))\). We construct classes
+realizing the entire linear trade-off between log count and log weight
+from \((3,1)\) to \((2,2)\) in units of \(r^2\).
+The joint estimate uses an inhomogeneous commutator count with two
+defects. The individual estimate controls successive coefficients by
+a stabilizer in a nilpotent centralizer.
+\end{abstract}
+
+\section{The two counts}
+Let \(k=\F_3,\ r\ge1,\ M=\Mat_r(k),\ s=r^2\).
+On four consecutive copies of \(k^r\) let \(t\) send each copy by the
+identity to the next and kill the last. Consider the ordered pairs
+\[
+ (t,D),\qquad D=\begin{pmatrix}
+ 0&0&0&0\\ A_1&0&0&0\\ B_1&A_2&0&0\\ C&B_2&A_3&0
+ \end{pmatrix}.
+\]
+The six blocks vary independently. In particular \(D\) need not commute
+with \(t\). The flag is \(t^i k^{4r}\). A type \([D]\) means a simultaneous
+similarity class. Equivalently, the acting group on \(D\) is
+\(\mathcal G=\GL_r(k[t]/(t^4))\), since an endomorphism commuting with
+the shift is determined by the images of its \(r\) chain generators.
+Set \(E_D=\End_k(t,D)\), the simultaneous centralizer, and for any
+finite dimensional unital algebra \(E\) over \(k\) put
+\[
+ b(E)=\cost\#(E^*/E^\times),\qquad b_D=b(E_D).
+\]
+Here \(E^*=\Hom_k(E,k)\) and the action is dual to conjugation.
+All counts below use base-three logarithms. A cost is a logarithmic upper
+bound. The width \(r\) tends to infinity.
+
+\begin{theorem}\label{main}
+One has
+\begin{align}
+ \cost\sum_{[D]}3^{b_D}&=4s+O(r),\label{joint}\\
+ \max_{[D]} b_D&=2s+O(r\log(r+1)).\label{ind}
+\end{align}
+The log count of any nonempty collection with \(b_D\ge T\) throughout
+is at most \(\min(3s,4s-T)+O(r)\).
+For every integer \(0\le a\le r\), \(r\ge2\), there is a collection
+with log count \(3s-a^2+O(r)\) on which every \(b_D\) equals
+\(s+a^2+O(r)\), uniformly in \(a\) and the type.
+\end{theorem}
+
+Thus for \(s\le T\le2s\) the upper count \(4s-T\) is attained
+to linear error with threshold \(T-O(r)\). For example take
+\(a=\lceil\sqrt{T-s}\rceil\). This formulation keeps the threshold
+slack explicit even at the right endpoint.
+The weighted count is also the orbit count for the simultaneous
+data \((D,x)\) with \(x\in E_D\), by equality of primal and dual fixed
+dimensions for each unit. No further basis or form is marked.
+
+Related problems include extension orbits for similarity over rings
+of length two \cite{pss}, the asymptotic count of commuting tuples as
+the tuple length varies \cite{sharma}, and class numbers of
+unitriangular groups \cite{soffer}. Here the ordered pair has fixed
+length, the chain multiplicity varies, and the conjugating algebra
+for the extra coordinate depends on the pair. We give the counting
+arguments below without using estimates from those papers.
+
+
+\section{Orbit estimates used in the proof}
+Write \(Z(L)\) for the centralizer of a matrix, and use the same
+notation for joint centralizers. A unital algebra \(E\) acting
+faithfully on an \(n\)-space has
+\begin{equation}
+ |E^\times|\ge 3^{\dim E}(2/3)^n. \label{units}
+\end{equation}
+Indeed \(E/\rad E\) is a product of matrix algebras over finite
+extensions of \(k\), by the semisimple structure theorem and the
+finite division ring theorem. Every factor occurs on a composition
+series of the faithful module, since the kernel of the action on
+the associated graded is a nilpotent ideal. The sum of matrix sizes,
+even weighted by residue degrees, is at most \(n\). The product formula
+for general linear orders proves \eqref{units}, as units lift across
+a nilpotent ideal.
+
+A matrix on an \(n\)-space admits at most \(3^{O(n)}\) possibilities
+for its similarity type by counting degrees and coefficients of
+invariant factors. A fixed class costs \(n^2-\dim Z(L)+O(n)\).
+The dimension of the space of intertwiners between two matrices
+equals the inner product of their sequences of Jordan column
+lengths, indexed by eigenvalue and column number. Indeed one may extend
+the field without changing linear ranks. At equal eigenvalues blocks
+of lengths \(i,j\) contribute \(\min(i,j)\), and otherwise contribute
+zero. In particular if their centralizer dimensions are \(c,e\),
+the intertwiner dimension is at most \(\sqrt{ce}\le(c+e)/2\).
+
+Put \(n_i=\dim Z(A_i)\). The four successive dimensions of the
+filtration of \(E_D\) by divisibility by \(t\) are \(f,d,e,s\).
+The constant term commutes with every \(A_i\). For a leading term
+\(t^j x_j\) the first possible equation is
+\(x_j A_i=A_{i+j}x_j\) whenever \(1\le i<i+j\le3\).
+Thus \(f\le(n_1+n_2)/2,\ d\le(n_2+n_3)/2,\ e\le(n_1+n_3)/2\).
+The labelled \(D\)'s at fixed adjacent similarity types cost
+\(6s-\sum n_i+O(r)\). Each orbit has logarithmic size
+\(4s-\dim E_D+O(r)\) by \eqref{units}. This proves the unweighted
+upper bound \(3s+O(r)\).
+
+\section{Two estimates for the weighted count}
+
+\begin{lemma}\label{defect}
+For \(P,Q\in\Mat_u(k)\) prescribe \([P,Q]=R\), where
+\([P,Q]=PQ-QP\). If the common kernel has dimension \(k_0\)
+and the sum of the images has codimension \(l_0\), the number
+of pairs costs at most
+\[
+ u^2-(k_0^2+l_0^2)/2+O(u).
+\]
+\end{lemma}
+\begin{proof}
+Fix \(P\). Mark subspaces of dimensions \(k_0,l_0\) in its kernel and
+left kernel, required to be killed by \(Q,Q^{\mathsf t}\), respectively.
+At fixed marks the affine equations for \(Q\) have at most as many
+solutions as their homogeneous version. The homogeneous count may
+include larger defects with all their choices of marks.
+
+Let \(a_i\) count blocks of length \(i\) in the zero-primary part of
+\(P\). On \(\ker P\) and \((k^u/Pk^u)^*\) the actions of \(Q\in Z(P)\)
+and its transpose give two lower block triangular matrices in increasing
+length order, with diagonals shared up to transpose. All such pairs
+occur. A map from length \(i\) to length \(j\) sends the cyclic generator
+to a multiple of \(t^{\max(j-i,0)}\) in \(k[t]/t^j\). It varies only
+the socle coefficient for \(j>i\), only the head for \(j<i\), and
+the two agree for \(i=j\).
+
+Let \(k_i,l_i\) be the dimensions of the successive projections of
+the marks in the suffix flags, so their sums are \(k_0,l_0\), with
+indices \(i\ge1\). The first mark costs
+\(\sum_i k_i\sum_{j\ge i}(a_j-k_j)+O(u)\).
+Choose the leading plane in each block and lift into the suffix modulo
+its already chosen plane. The same count holds for the second mark.
+Requiring the two matrices to kill the marks has rank
+\[
+ \sum_i\left((k_i+l_i)\sum_{j\ge i}a_j-k_i l_i\right).
+\]
+Indeed independent unit lower block triangular column operations
+on the two matrices preserve their shared diagonals and move the
+marks to sums of planes in individual blocks. On a diagonal block
+the column and row requirements overlap in \(k_i l_i\) entries.
+After subtracting the two mark costs the saving, up to \(O(u)\), is
+\[
+ \tfrac12\left(k_0^2+l_0^2+\sum_i(k_i-l_i)^2\right).
+\]
+The profiles cost \(O(u)\) since \(\prod_i(a_i+1)^2\le 4^u\).
+The class of \(P\) cancels the remaining \(\dim Z(P)\) in the count
+of \(Q\), and summing similarity types proves the result.
+\end{proof}
+
+
+\begin{lemma}\label{tops}
+Let \(x_0,y_0\in M\) commute, with \(h=\dim Z(x_0,y_0)\) and
+\(g=s-h\). One can assign to each pair a common scalar direct summand
+of dimension \(u\), possibly zero, so that for fixed \(h,u\) the
+labelled pairs cost at most
+\[
+ 5g-2H+O(r),\qquad H=s-u^2 .
+\]
+\end{lemma}
+\begin{proof}
+Decompose the commutative image algebra into local factors. Each
+residue field lifts into its factor by lifting a primitive element
+through the nilpotent maximal ideal using its separable polynomial.
+At each step through a square-zero ideal the derivative is invertible.
+On each primary the operators are scalars plus commuting nilpotents
+over this field. Write \(d_i\) for residue degree, \(n_i\) for dimension
+over that field, and \(h_i\) for the joint centralizer dimension there.
+Then \(\sum d_i n_i=r,\ \sum d_i h_i=h\), since intertwiners commute
+with the image algebra. All profiles and scalar pairs together cost
+\(O(r)\) by compositions of \(r\) and \(\log_3(n_i^2+1)=O(n_i)\).
+
+If every \(n_i\le r/2\), take \(u=0\). Each primary costs at most
+\(d_i(n_i^2-h_i)+O(d_i n_i)\) for unlabelled types. Each of the two
+individual centralizers contains the joint one, so one may count the
+two labelled matrices at twice that cost and subtract the joint orbit
+dimension \(d_i(n_i^2-h_i)\). Including the full orbit, the total
+is at most \(g+s/2-h+O(r)\) since \(\sum d_i n_i^2\le s/2\).
+This suffices as \(h\le s/2\).
+
+Otherwise the unique large primary of dimension \(n>r/2\) has degree
+one. Write \(v=r-n\). Split off a maximal common scalar summand of
+dimension \(u\) there. On the remaining \(b=n-u\) dimensions subtract
+the two scalars. Write \(R\) for the sum of images and \(S\) for
+the common kernel. Then \(S\subseteq R\), since a vector of \(S\)
+outside \(R\) splits off using a functional vanishing on \(R\).
+Set \(p=b-\dim R,\ q=\dim S,\ z=b-p-q\). A basis modulo \(R\)
+generates the module by nilpotence of the ideal of the two operators.
+Evaluation on these generators and the dual estimate bound its
+endomorphism dimension by \(b\min(p,q)\). Including both directions
+between the scalar summand and this module gives
+\begin{equation}
+ h\le u^2+u(p+q)+b(b-z)/2+v^2. \label{htop}
+\end{equation}
+
+We detail why the \(b\)-space costs only \(bz+O(b)\) for types.
+Both arrows factor from \(k^b/S\) to \(R\). Retain also the natural
+map \(R\to k^b/S\) of rank \(z\). A change of basis on these two spaces
+respecting that map lifts to the original space. Use its action on
+\(R\), and lift the images of a complementary basis from the quotient.
+Compatibility on \(R/S\) gives the asserted lift, invertible on the
+successive flag quotients. Thus one can count triples under the product
+of the two general linear groups, allowing all maps of rank \(z\) in
+the reverse direction. In Burnside's sum, two group elements of
+centralizer dimensions \(c,e\) admit at most \(3^{2\sqrt{ce}}\)
+choices for the forward arrows. This is absorbed by the class
+proportions of cost \(-c-e+O(b)\). The reverse map costs at most
+\(z((b-p)+(b-q)-z)+O(b)=bz+O(b)\) by choosing its image and the
+surjection to that image. Similarity types cost only \(O(b)\).
+
+On the complementary \(v\)-space put one matrix in canonical form
+to get \(v^2+O(v)\) for types. The full labelled cost is thus at most
+\(g+bz+v^2+O(r)\). By \eqref{htop},
+\[
+ 4g-2H\ge 4uz+2bz+4nv-2v^2\ge bz+v^2 .
+\]
+For each labelled pair we may now use just one splitting. Counting
+every possible choice of it would be unnecessary.
+\end{proof}
+
+
+\section{The weighted incidence calculation}
+Burnside's lemma and the orbit sizes for \(\mathcal G\) give
+\[
+ \sum_{[D]}3^{b_D}
+ =\frac1{|\mathcal G|}\sum_D
+  \#\{(x,y)\in E_D^\times\times E_D:[x,y]=0\}.
+\]
+Drop invertibility in the numerator. Write
+\(x=\sum_{j=0}^3t^j x_j,\ y=\sum_{j=0}^3t^j y_j\).
+We bound the numerator by \(3^{8s+O(r)}\).
+We suppress \(O(r)\) in the following costs, including choices of the
+bounded number of integer dimensions.
+
+\paragraph{Constants and first coefficients.}
+Take \(x_0,y_0\) by Lemma~\ref{tops} at cost \(5g-2H\).
+Call its chosen scalar summand \(W\) and use one invariant complement.
+The linear equation
+\([x_0,y_1]+[x_1,y_0]=0\) has rank \(g\),
+since the orthogonal complement of its image under the trace pairing is
+\(Z(x_0,y_0)\). It ignores the two \(W\)-to-\(W\) blocks.
+Fix all other blocks at cost \(2H-g\). On \(W\) the next commuting
+equation has the form \([P,Q]=R\) for the two remaining blocks.
+The right side is fixed by the off-diagonal blocks, because
+\([x_0,y_2]\) and \([x_2,y_0]\) have zero compression to \(W\).
+With the defects of Lemma~\ref{defect} the cost for the two first
+coefficients is therefore at most \(2s-g-u^2-k_0l_0\).
+
+\paragraph{The three adjacent blocks of \(D\).}
+Take \(A_1,A_3\) at cost \(2s-n_1-n_3\). The middle block belongs
+to \(Z(x_0,y_0)\). Its projection off the \(W\)-square costs \(h-u^2\)
+since all matrices supported in the square belong to that algebra.
+The distance-two equations for \(x\) are
+\begin{equation}
+ [x_0,B_i]+x_1 A_i-A_{i+1}x_1=0\qquad (i=1,2),\label{second}
+\end{equation}
+and the same applies to \(y\).
+On compressing to \(W\) the unknown \(B_i\) disappear.
+Thus differences of the remaining square of \(A_2\) kill the
+images of \(P,Q\) and land in their common kernel. This costs
+at most \(k_0l_0\), precisely the allowance made above.
+
+\paragraph{The order of the remaining choices.}
+Now \eqref{second} and its counterpart give affine fibres of
+dimension at most \(h\) for each \(B_i\).
+Pay all \(s\) digits for \(C\) before solving
+\begin{equation}
+ [x_0,C]+x_1B_1-B_2x_1+x_2A_1-A_3x_2=0\label{last}
+\end{equation}
+and the corresponding equation for \(y\).
+Thus \(x_2,y_2\) together cost at most \(n_1+n_3\) by the
+intertwiner bound. One cannot also deduct a rank for \(C\) from
+these same equations. For instance set \(r=2\),
+\(A_1=A_3=x_0=\operatorname{diag}(1,0)\), \(y_0=x_1=y_1=0\).
+The two conditions reduce to vanishing commutators of \(x_0\)
+with \(C-x_2\) and \(y_2\). The combined rank is four, whereas
+adding the three separate ranks would give six.
+Finally the degree-three equation of \([x,y]=0\) has rank \(g\)
+on \(x_3,y_3\), costing \(2s-g\).
+
+Collecting terms gives
+\[
+ (5g-2H)+(2s-g-u^2-k_0l_0)+2s+(h-u^2+k_0l_0)+2h+s+(2s-g)=8s .
+\]
+Division by \(|\mathcal G|=3^{4s+O(r)}\) proves the upper half of
+\eqref{joint}. Each type with \(b_D\ge T\) contributes at least
+\(3^T\), as required for the threshold bound.
+
+
+\section{A bound inside a nilpotent centralizer}
+For a linear space \(B\) of matrices write \(c(B)\) for the number
+of ordered commuting pairs in \(B\). If \(E\) acts faithfully in
+dimension \(n\) and \(B\) is an ideal containing \(\rad E\), then
+\begin{equation}
+ b(E)\le\cost c(B)-\dim B+O(n). \label{reduce}
+\end{equation}
+Indeed count conjugacy orbits on \(E\). The quotient \(E/B\) is
+semisimple with at most \(3^{O(n)}\) classes by invariant factors
+over its residue fields. All quotient units lift by the product
+description modulo the radical. Above one representative act only
+by \((1+B)\cap E^\times\), a group of size at least
+\(3^{\dim B-O(n)}\) by the same product argument. For \(1+x\)
+in that group, fixed points on a translate of \(B\) form an affine
+space of size at most that of the centralizer of \(x\) in \(B\).
+Sum over all \(x\in B\) to obtain \eqref{reduce}.
+
+\begin{lemma}\label{nil}
+Let \(L\in M\) be nilpotent, \(C_L=Z(L)\), \(h=\dim\ker L\) and
+\(\lambda=s-\dim C_L\). Then
+\[
+ b(C_L)\le h(r-h)+O(r\log(r+1))\le\lambda/2+O(r\log(r+1)).
+\]
+\end{lemma}
+\begin{proof}
+In this section suppress errors \(O(r\log(r+1))\). We recall the flag
+estimate underlying the proof. For a matrix acting on an \(n\)-space,
+with centralizer dimension \(c\), the log count of invariant composition
+flags is \((c-n)/2+O(n\log(n+1))\). A composition flag has simple
+successive quotients for the action of the matrix. For a nilpotent
+matrix with column lengths \(h_j\), select the first line in
+\(\ker L\cap\im L^{j-1}\) outside \(\im L^j\).
+This costs at most \(h_j\) and at least \(h_j-1\) when
+\(h_j>h_{j+1}\), by subtracting the two line counts.
+The quotient loses one box in column \(j\), as is seen from the
+ranks of powers, and its centralizer dimension drops by \(2h_j-1\).
+Iterate, using any feasible path for the lower bound and at most
+\(n!\) paths for the upper bound. For general matrices do this in
+each primary over its residue field, weighting logarithms by the
+degree. Submodules are stable under the residue field lifted in the
+polynomial algebra as in Lemma~\ref{tops}. Interleaving the flags
+again costs at most \(\log_3(n!)\).
+
+Let \(a\) count length-one blocks of \(L\). For \(B\) in \eqref{reduce}
+use the ideal in \(C_L\) mapping onto the size-\(a\) factor alone
+in its semisimple quotient (the zero ideal there if \(a=0\)).
+Indeed on the head \(k^r/Lk^r\) the induced matrices are triangular by
+length, with all equal-length diagonal blocks free. Projection to these
+diagonals is onto the product of matrix rings. Its kernel acts strictly
+triangularly by lengths on the head. A sufficiently long product then
+sends the module into \(Lk^r\), and repetition shows that this kernel
+is nilpotent. This proves the claimed quotient description.
+
+For \(x\in B\) the induced head action preserves a fixed partial flag
+with one free block \(P\) of size \(a\) and all other diagonal
+blocks refined to zero singletons. On the socle \(\ker L\) the order
+is reversed, with the same \(P\). Write \(U,V,U_0\) for the similarity
+orbit dimensions of the head, socle and \(P\), respectively, meaning
+matrix-space dimension minus centralizer dimension. Both \(U,V\)
+are at least \(U_0\) by projecting the commutator map on block
+triangular inputs to the \(P\) block.
+
+
+With types fixed, the head matrices cost at most \((U+U_0)/2\).
+Indeed each compatible partial flag has at least as many refinements
+as the composition flag count for \(P\), and refinements for different
+partial flags are disjoint. Thus the cost of partial flags at a fixed
+head matrix is at most
+\[
+ ((h^2-U)-h-(a^2-U_0)+a)/2 .
+\]
+Add \(U\) for the class and subtract \((h^2-a^2)/2\), up to linear
+error, for all flags of the given dimensions. Transitivity justifies
+the division. With a fixed head action the remaining cost for \(x\)
+is at most \(h(r-h)\) by its images on \(h\) cyclic generators.
+
+All maps from head to socle belong to \(B\), since the only possibly
+nonzero equal-length diagonal on the head is the length-one block.
+Commutation with \(x\) on these maps has rank at least
+\(h^2-\sqrt{(h^2-U)(h^2-V)}\ge (U+V)/2\).
+This pays for the head count in \eqref{reduce}. Finally the sum of
+the squares of the Jordan column lengths is at most \(h^2+(r-h)^2\).
+\end{proof}
+
+\section{An individual orbit bound}
+Let \(J=\rad E_D\). Its constant image is a nilpotent algebra, contained
+in one fixed strict triangle by the filtration by its powers. Write
+\(\rho,d_1,d_2,d_3\) for the four successive filtration dimensions of
+\(J\) by divisibility by \(t\). At a fixed realizable prefix its
+next coefficient lies in an affine translate of the corresponding
+leading space. We bound \(c(J)\), continuing to allow
+\(O(r\log(r+1))\) errors.
+
+Fix the nilpotent type of \(x_0=L\) for \((x,y)\in J^2\) with
+\([x,y]=0\). Use \(C_L,\lambda\) as in Lemma~\ref{nil}. The cost
+of \(x_0\) in the fixed triangle is at most \(\lambda/2\), by
+multiplying its class size by the invariant flag count in that proof
+and dividing by the full flag count. Give \(y_0\) its full \(\rho\)
+digits. Put
+\[
+ K=\dim\{z\in C_L:[x_1,z]\in[L,M]\}.
+\]
+Restriction by trace \(M\to C_L^*\) is onto with kernel \([L,M]\).
+This uses the perfect trace pairing on \(M\), with no nondegeneracy
+requirement on \(C_L\). The displayed space is the stabilizer algebra
+of \(\ell=\tr(x_1\,\cdot\,)|_{C_L}\). Indeed its elements satisfy
+\(\ell(zw)=\ell(wz)\) for every \(w\in C_L\), a condition closed under
+products by moving the factors successively. Its units are exactly
+the stabilizer of \(\ell\) in \(C_L^\times\). They have log size
+\(K+O(r)\) by \eqref{units}. Using Lemma~\ref{nil} to count orbits of
+functionals, adding at most \(s-\lambda-K\) for each orbit and
+\(\lambda\) for the trace fibre, the cost of \(x_1\) is at most
+\[
+ \min(d_1,s-K+\lambda/2).
+\]
+The full set of functionals bounds any affine coefficient fibre.
+
+Fix \(x_2,x_3\) at full cost. For \(i=1,2\) compare two choices
+of \(y_i\) with the same earlier coefficients, each admitting a
+completion. The difference \(z\) commutes with \(L\) by the degree
+\(i\) equation. At degree \(i+1\) it satisfies
+\[
+ [x_1,z]+[L,y_{i+1}-y'_{i+1}]=0 .
+\]
+Thus \(y_i\) costs at most \(\min(d_i,K)\). At fixed prefix \(y_3\)
+costs at most \(s-\lambda\). At the penultimate step only the
+projection of the last equation modulo \([L,M]\) was used.
+All shape and dimension choices fit within the allowed error.
+Subtracting \(\rho+d_1+d_2+d_3\) in \eqref{reduce} leaves at most
+\[
+ s-\lambda/2+\min(d_1,s-K+\lambda/2)
+ +\min(d_1,K)-d_1+\min(d_2,K)\le 2s .
+\]
+This proves the upper part of \eqref{ind}.
+
+
+\section{A family on the boundary}
+Take \(r\ge2\), \(0\le a\le r\). Prescribe independently
+\[
+ A_1\sim 0_a\oplus J_{r-a}(1),\qquad A_2\sim C(f_r),\qquad
+ A_3\sim 0_a\oplus J_{r-a}(-1),
+\]
+where \(J_j(\alpha)\) is one Jordan block, \(0_a\) the zero matrix,
+and \(C(f_r)\) the companion of a fixed irreducible polynomial of degree
+\(r\). Omit blocks of size zero. All three deep blocks are free.
+The three centralizer dimensions are \(a^2+r-a,r,a^2+r-a\), hence
+the labelled log count is \(6s-2a^2+O(r)\).
+
+The constant image of \(E_D\) lies in the field \(k[A_2]\) and has
+dimension at most \(r\). If \(x_0=0\), then
+\(x_1A_1=A_2x_1\) forces \(x_1=0\) by disjoint spectra.
+The kernel of constant projection is exactly
+\[
+ U=t^2\{Z\in M:ZA_1=A_3 Z\}\oplus t^3M,\qquad \dim U=s+a^2 .
+\]
+Only the common zero eigenspaces contribute intertwiners. The ideal
+\(U\) has square zero, so conjugation by \(1+U\) fixes it pointwise.
+Every functional on \(U\) extends to \(E_D\), and any full dual orbit
+restricts to at most \(3^r\) functionals there. Consequently
+\[
+ s+a^2-r\le b_D\le \dim E_D\le s+a^2+r.
+\]
+The family is invariant under \(\mathcal G\), which conjugates the
+adjacent matrices by the same constant term. Each orbit has log size
+\(3s-a^2+O(r)\), uniformly. Dividing yields \(3s-a^2+O(r)\)
+for the log number of types. This proves both lower bounds and
+completes Theorem~\ref{main}.
+
+\paragraph{Finite checks and disclosure.}
+The companion program tests marked commutators of size two, computes
+all width-one orbits and their weighted sum, checks the rank discrepancy
+following \eqref{last}, and samples the displayed family at width two.
+The estimates for general width follow from the proofs. AI systems
+developed the arguments, wrote the manuscript and code, and performed
+internal checks. No independent human verification, formal proof
+verification or peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{pss} A. Prasad, P. Singla and S. Spallone,
+Similarity of matrices over local rings of length two,
+\emph{Indiana Univ. Math. J.} 64 (2015), 471--514.
+\href{https://arxiv.org/abs/1212.6157}{arXiv:1212.6157}.
+\bibitem{sharma} U. B. Sharma,
+Asymptotic of number of similarity classes of commuting tuples.
+\href{https://arxiv.org/abs/1506.07678}{arXiv:1506.07678}.
+\bibitem{soffer} A. Soffer,
+Upper bounds on the number of conjugacy classes in unitriangular groups.
+\href{https://arxiv.org/abs/1411.5389}{arXiv:1411.5389}.
+\end{thebibliography}
+\end{document}
+

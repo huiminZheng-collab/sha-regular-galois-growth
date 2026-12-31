@@ -1,0 +1,5 @@
+affine commutators of size two, pairs 6561 nonempty profiles 45
+homogeneous defects [((0, 0), 816), ((1, 1), 128), ((2, 2), 1)]
+width one orbit counts by algebra size [(9, 54), (27, 72), (81, 27)] sum 4617
+negative control: joint cubic and remaining quadratic constraints, actual rank 4 versus invalid additive rank 6
+width two family, counts by (a,f) [((0, 1), 729), ((1, 1), 729), ((2, 1), 684), ((2, 2), 45)]
