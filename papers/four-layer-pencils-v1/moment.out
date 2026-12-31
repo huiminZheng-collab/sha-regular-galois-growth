@@ -1,0 +1,8 @@
+interval 0 2/3 R2 5/8 margin 1/4000 minima 14 3499/250 802719401/81000000
+interval 2/3 9/11 R2 5/8 margin 1/4000 minima 1331/72 39269/2250 94070233481/234256000000
+interval 0 2/3 R2 9/16 margin 1/4000 minima 14 3499/250 294002467/27000000
+interval 2/3 5/6 R2 9/16 margin 1/4000 minima 1331/72 26221/1500 557046427/6912000000
+negative control at 21/25 -10574163/20000000
+non-product subspaces tested 15
+t-adic lift profiles, conjugacy representatives for coefficient zero 78732 [((2, 2), 78003), ((4, 2), 702), ((4, 4), 27)]
+nonzero affine shift [[1, 0, 0], [0, 2, 0], [0, 0, 0]] constant dimensions 5 5 3

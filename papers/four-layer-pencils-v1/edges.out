@@ -1,0 +1,7 @@
+normalized pencils of width 2 126 ordered pairs 15876
+u 1 control False ranks [1, 1, 1, 1] End dimension 21 target 21
+u 1 control True ranks [1, 1, 1, 1] End dimension 22 target 21
+u 2 control False ranks [2, 2, 2, 2] End dimension 81 target 81
+u 2 control True ranks [2, 2, 2, 2] End dimension 88 target 81
+u 3 control False ranks [3, 3, 3, 3] End dimension 181 target 181
+u 3 control True ranks [3, 3, 3, 3] End dimension 198 target 181

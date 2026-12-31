@@ -1,0 +1,12 @@
+direct 2 72 of 81
+direct 3 19656 of 19683
+integral orbit counts 2 digits [4, 4, 4]
+integral orbit counts 3 digits [9, 10, 10, 8]
+integral orbit counts 4 digits [18, 19, 18, 17, 14]
+integral orbit counts 5 digits [29, 30, 30, 28, 26, 22]
+integral orbit counts 6 digits [44, 44, 44, 43, 40, 37, 32]
+integral orbit counts 7 digits [61, 62, 61, 60, 57, 54, 50, 44]
+integral orbit counts 8 digits [81, 82, 81, 80, 77, 74, 70, 65, 58]
+integral orbit counts 9 digits [104, 105, 104, 103, 100, 97, 93, 88, 81, 74]
+integral orbit counts 10 digits [129, 130, 130, 129, 126, 123, 119, 113, 107, 100, 91]
+cubic rank 4 separate rank sum 6

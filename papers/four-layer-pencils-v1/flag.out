@@ -1,0 +1,6 @@
+residual target 3/16 largest certified bound 3/16
+octree leaves by depth [(1, 6), (2, 12), (3, 26), (4, 42), (5, 38), (6, 69), (7, 76), (8, 94), (9, 16)]
+R,B,threshold,margin 17/24 1/3 7/10 1/3000 minimum coefficients 14 5248/375 43745247889/22500000000
+R,B,threshold,margin 5/8 1/4 37/50 1/3000 minimum coefficients 14 5248/375 313042739401/1562500000000
+R,B,threshold,margin 9/16 1/4 3/4 1/3000 minimum coefficients 14 5248/375 934602409/9216000000
+failure of the numerical relaxation with z=19/25 verified
