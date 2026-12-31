@@ -1,0 +1,34 @@
+{
+  "key_spki_sha256": "c9d5500200f245ff82adc8f4bff8c88ff98a5ec50b95db3b05ea647f5c01280d",
+  "root_der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+  "signature_sha256": "6598db35f76acda01ecd16eeab7bc90e9c603c7304b985ef1f418179554048dc",
+  "timestamps": [
+    {
+      "bytes": 1222,
+      "input": "provenance/SHA256SUMS",
+      "nonce": "0xC9671ABF84C9C684",
+      "policy": "2.16.840.1.114412.7.1",
+      "query_sha256": "66f7d6dba8da5653adfd74be253dabb9ce30949f1525dd58b82d3eafcbf02558",
+      "reply_sha256": "7653daaeaaade95e4f00d883df3736d1e88efc0c4370ca50f97cb97cab95674a",
+      "serial": "0x243D2F3B7A102979B783F9EB64E8C101",
+      "sha256": "ee092dc43b503b2f6cfa2a83260591f4ae112dc2161866a2fbd173e2356413b8",
+      "tsa": "unspecified",
+      "utc": "2026-12-31T00:35:23+00:00",
+      "utc_plus_8": "2026-12-31T08:35:23+08:00"
+    },
+    {
+      "bytes": 425448,
+      "input": "actions.pdf",
+      "nonce": "0x26CB6D4BCE33B174",
+      "policy": "2.16.840.1.114412.7.1",
+      "query_sha256": "6a23da9df2b27a691595c0f5b4eac71fbf345a1396355c1631d759bcb7d7442a",
+      "reply_sha256": "165158a746a486f43f15890afeec85c09cc2e0a198ffd5dff9b9dfeb4e16cb44",
+      "serial": "0x0AD5F30A17326FAF7F042C0B86F2D7E2",
+      "sha256": "2760dc24517256c2a210f31c2d1d56815b589cd662e2e90e404f5b6bbb4da5fd",
+      "tsa": "unspecified",
+      "utc": "2026-12-31T00:35:50+00:00",
+      "utc_plus_8": "2026-12-31T08:35:50+08:00"
+    }
+  ],
+  "tsa_endpoint": "http://timestamp.digicert.com"
+}

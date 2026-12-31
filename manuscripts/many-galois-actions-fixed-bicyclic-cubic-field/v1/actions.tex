@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\Sha}{\operatorname{Sha}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\cor}{\operatorname{cor}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\mathsf t}
+\setlength{\emergencystretch}{2em}
+\title{Many Galois actions on the same finite Tate--Shafarevich torsion over a fixed bicyclic cubic field}
+\author{Anonymous}
+\date{Volume XIX, version 1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a Galois extension of the rationals with group \(C_3^2\).
+For every sufficiently large \(n\) we obtain at least \(3^{72n^2-O_K(n)}\)
+pairwise nonisomorphic Galois modules on the nine-torsion of Tate--Shafarevich groups of semistable rational elliptic curves of bounded rank over the extension.
+At each size one can fix the abstract 27-torsion, the top three-torsion module and the individual proper-field 27-torsion modules.
+We read a matrix of cubic residue symbols from the operation of taking a difference after division by three.
+A second construction varies the layer sizes while the proper-field profiles stay constant up to bounded errors.
+Restriction to fixed classes has bounded defects at every finite height.
+\end{abstract}
+
+\section{Statements}
+Fix \(K/\Q\) with \(G=\Gal(K/\Q)=C_3^2\) and put \(k=\F_3\).
+Label the four lines \(C_i=\langle c_i\rangle\), with \(M_i=K^{C_i}\).
+For an elliptic curve \(B/\Q\) write
+\[
+ S_F=\Sha(B/F)[3^\infty],\quad V_F=S_F[3],\quad Y_F=S_F[9],\quad
+ T_F=S_F[27],\quad d_j(F)=\dim_k 3^{j-1}S_F[3^j].
+\]
+Omit \(F\) at \(K\) and write \(\ell=\log_3|\cdot|\) for finite 3-groups. Bounded errors depend only on \(K\) and absolute constants. Neither generators nor pairings are part of a module type. Isomorphisms preserve the names of the elements of \(G\).
+\begin{theorem}\label{main}
+Choose \(b\in\{2,3,4\}\) lines, \(m\) sufficiently large, and \(d=2bm\).
+There exists a collection of rational semistable elliptic curves of distinct \(j\)-invariants with \(\rk B(K)=O_K(1)\) having at least
+\[
+                     3^{3b(b-1)m^2/2-O_K(m)}
+\]
+different \(G\)-module types of \(Y\), hence also of \(T\). At fixed \(m\) one can simultaneously fix the abstract group \(T\), the \(G\)-module \(V\), and the individual \(G/\Gal(K/F)\)-modules \(T_F\) at every proper intermediate field including \(\Q\).
+Put \(d_i=2m\) on selected lines and zero otherwise. Up to \(O_K(1)\) per entry the dimensions are
+\[
+\begin{array}{c|rrrr}
+ &d_1&d_2&d_3&d_4\\ \hline
+ \Q&d&0&0&0\\
+ M_i&d+2d_i&d-d_i&0&0\\
+ K&3d&2d&d&0 .
+\end{array}
+\]
+For every nontrivial \(H\le G\),
+\(\dim(9T)^H=d+O_K(1)\) and \(\dim9(T^H)=O_K(1)\).
+For \(F=K^H\) the kernel and cokernel of \(S_F[3^a]\to S[3^a]^H\) have bounded length uniformly in \(a\ge1\).
+\end{theorem}
+
+\begin{prop}\label{height}
+For any preassigned \(a\ge3\) we can additionally fix the abstract group \(S[3^a]\), the individual proper-field modules \(S_F[3^a]\), and the individual \(G/H\)-modules \(S[3^a]^H\) for \(H\ne1\). In this simultaneous selection the number of types is at least \(3^{3b(b-1)m^2/2-C_Km-D_K\log_3(1+a)}\) for constants independent of \(a,m\). All these choices then persist upon truncating at any smaller height. The collection may depend on a.
+\end{prop}
+
+The four-line case with \(m=2n\) uses \(16n\) designated primes and gives the exponent in the abstract. The ordered lists vary. We do not fix the arrows between fields or assert variation over one fixed \(Y\). Allowing automorphisms of \(G\) in the final comparison would lose at most a factor of 48.
+
+\begin{theorem}\label{profile}
+Take two lines with \(s\) pairs each, \(d=4s\). For each \(0\le r\le s\) there are infinitely many semistable curves of distinct \(j\) with the same rank and restriction bounds and the same proper-field table with \(d_i=2s\) on the two lines. At \(K\) the four entries are
+\[
+               3d,\qquad 3d-2(s+r),\qquad 2(s+r),\qquad 0
+\]
+up to bounded errors independent of \(s,r\). Thus there are at least a constant times \(s\) different abstract groups \(T\) across these designs.
+\end{theorem}
+
+\section{Primes and isogenies}
+A slot consists of a first prime \(u\) and a second prime \(v\) on the same line. Order the \(l=d/2\) slots by lines. Require distinct primes greater than 3, unramified in \(K\), all 1 modulo 3, with arithmetic Frobenius \(c_i\) on their assigned line. For a chosen primitive cube root \(\xi_v\) modulo \(v\) write \(q^{(v-1)/3}=\xi_v^{\log_v q}\bmod v\) for \(q\ne v\).
+Let \(M=1+X\) be an \(l\)-square matrix with identity diagonal line blocks and nullity at most a fixed absolute constant.
+\begin{lemma}
+We may prescribe \((\log_v u)_{u,v}=M\) and all \(\log_w v\) with \(v\) preceding \(w\) in the second list, with \(\log_v w=0\) in the reverse direction.
+\end{lemma}
+\begin{proof}
+Choose the first primes in \(K(\mu_3)\) with trivial action on \(\mu_3\) and the required Frobenius. At each second step work over \(\Q(\mu_3)\). All first and previous second primes are independent modulo cubes by valuations. Their Kummer group has conjugation action by inversion. The previous cyclic cubic conductor fields are independent of one another and of \(K\) by inertia. The compositum with \(K\) has trivial conjugation action over \(\Q(\mu_3)\). Thus these two extensions have trivial intersection there. Prescribe the Kummer column and the element \(c_i\), imposing splitting in all earlier second conductor fields. Chebotarev in the Galois compositum over \(\Q\) and choice of a prime over the new rational prime give the specified element and orientation. Splitting gives the reverse zeros. This works also when \(K\) contains the real cubic of conductor nine.
+\end{proof}
+
+Let \(U=\prod u\) and put
+\[
+ L=U^2w,\quad a_0=1+9L,\quad Q=1+9L+27L^2,\quad b_0=LQ.
+\]
+Use the flex \(P_0=(0,0)\) and dual isogenies
+\[
+ A:y^2+a_0xy+b_0y=x^3,\qquad
+ A\xrightarrow{\phi}B=A/\langle P_0\rangle\xrightarrow{\psi} A.
+\]
+Take positive \(w\) prime to 6 and all designated primes. At each \(v\) require \(a_0^{-1}=\xi_v\bmod v\) and \(\ord_v Q=1\). Since \(a_0^3-27b_0=1\), this gives a simple root of \(Q\) with one lift excluded modulo \(v^2\).
+
+\begin{lemma}
+For each fixed list infinitely many such \(w\) have at most 3000 further prime factors of \(b_0\), counted with multiplicity.
+\end{lemma}
+\begin{proof}
+Take one progression \(w=w_0+D t\) modulo \(D=6U\prod v^2\).
+Only the designated second primes dividing \(D\) occur in \(wQ\), each once.
+For \(q\nmid D\) the cubic \(wQ\) has \(\rho(q)\le3\) roots. Extend \(\rho\) multiplicatively to squarefree e prime to \(D\). For \(1\le t\le N\) the count of \(e\mid wQ\) is \(N\rho(e)/e+O(\rho(e))\).
+
+Put \(z=N^{1/1000}\). Group primes \(q\nmid D\) up to \(z\) in the nonempty intervals \((z^{2^{-j-1}},z^{2^{-j}}]\), \(j\ge0\).
+In each interval \(\sum\rho(q)/q\le12\) by \(\sum_{q\le x}\log q/q\le2\log x\) from \(\lfloor x\rfloor!\).
+Since \(q\ge5\), each block product of \(1-\rho(q)/q\) is at least \(e^{-30}\).
+Truncate inclusion-exclusion at even order \(100+2j\) in block \(j\), obtaining \(U_j\) with next unsigned term \(V_j\). The no-hit indicator satisfies \(0\le U_j-I_j\le V_j\), giving
+\[
+       \prod I_j\ge\prod U_j-\sum_j V_j\prod_{i\ne j} U_i .
+\]
+For independent probabilities \(\rho(q)/q\) the relative loss in this lower expression is at most
+\(e^{30}\sum_{j\ge0}12^{101+2j}/(101+2j)!<1/2\), by a geometric tail. All monomials have distinct supports of modulus at most \(z^{\sum_j(101+2j)2^{-j}}=z^{206}\). Thus the total counting error is \(O(N^{0.412})\) by \(\rho(e)\le e\). The lower main term is at least \(Ne^{-30 O(\log\log N)}/2\). For sufficiently large \(N\) depending on the list, \(wQ<z^{3001}\), as required.
+\end{proof}
+
+V\'elu's formula gives \(B\) with the same left side and right side \(x^3-5a_0b_0x-b_0(a_0^3+7b_0)\). The discriminants are \(b_0^3,b_0\) and the \(c_4\)-invariants are \(a_0(a_0^3-24b_0),a_0(a_0^3+216b_0)\). The curves are good at 2 and 3. At each prime dividing \(b_0\), the two equations reduce to the same cubic with split tangent cone \(y(y+a_0x)\), and both \(c_4\)-invariants are units. As \(j(B)\) is nonconstant in \(w\), repetitions can be avoided.
+
+\subsection{Sections and signs}
+Identify \(B[\psi]\) with \(\mu_3\) by \(\phi D\mapsto e_3(P_0,D)\). The sequence
+\[
+             0\to\langle P_0\rangle\to A[3]\xrightarrow{\phi}B[\psi]\to0
+\]
+has a global section \(s_0\). Indeed the nonzero abscissas of the three-division polynomial satisfy \((a_0+3b_0/x)^3=1\). The opposite points with \(x=-Q/3\) give the complementary subgroup for \(a_0+3b_0/x=1\).
+
+At a designated prime \(q\) let \(h_q=\ord_q b_0\), either 2 at \(u\) or 1 at \(v\).
+In split Tate coordinates \(P_0\) reduces to the node, so its component has order three. One of \(\pm P_0\) has a representative of valuation \(h_q\) whose cube is the period \(q_A\). Take this representative as the period \(q_B\) of \(B\). The map \(\phi\) is induced by the identity and \(\psi\) by cubing. Thus the \(\phi\)-condition is zero and the \(\psi\)-condition full in local Kummer cohomology. The toric section \(s_q\) gives admissible lifts for the middle multiplication-by-three condition since \(q_A\) is a cube. All this persists over the unramified designated completions.
+
+Write \(s_q-s_0=P_0\lambda_q\). At \(u\) the global section is toric by its unit abscissa, so \(\lambda_u=0\). At \(v\) it specializes to the node.
+In the residue field let \(t\) be the slope from the node to a nontrivial toric point \(D\) of order three and put \(z=t/(t+a_0)\).
+Its abscissa is \(x=t(t+a_0)=-a_0^2/3\) and \(z\) is a primitive cube root by the split nodal parametrization. The tangent slope is \(t'=t+x/(2t+a_0)\) and the denominators are units.
+The two tangent functions at \(P_0,D\) have the same leading coefficient at the origin. The normalized function formula for the Weil pairing (with the sign \((-1)^3\) at the common pole) therefore gives, on reduction,
+\[
+ e_3(P_0,D)=-\frac{y_D}{-y_D+t'x_D}=\frac{t}{t-t'}=z^2
+\]
+up to a common inversion convention. Before reduction the line through \(P_0,D\) gives \(x(D+P_0)=-b_0 t_D/x_D\), with \(t_D\) the unreduced slope. Cancel \(b_0\) before reducing. Then
+\[
+        (a_0+3b_0/x(D+P_0))/a_0\equiv1-3x/(a_0t)=z^2 .
+\]
+Take \(z^2=\xi_v\). The numerator in parentheses is a cube root reducing to 1 and so is 1. With the displayed convention \(s_0(\xi_v)=D+P_0,\ s_v(\xi_v)=D\), identifying roots with their unique lifts. In particular \(r_0=\lambda_v(\xi_v)=\pm1\) is common to all \(v\).
+
+\section{Finite descent and the rank bound}
+
+Use standard Kummer conditions and the Cassels--Tate form on \(B\). We record the pairing inputs precisely. A finite torsion layer of the primary group is finite by Selmer finiteness. Duality modulo the divisible subgroup gives
+\[
+  \rad(S_F[3^j])=3^j S_F[3^{2j}],\qquad
+  d_{j+1}(F)\le\ell\rad(S_F[3^j])\le j\, d_{j+1}(F).              \tag{1}
+\]
+Indeed on the finite perfect quotient the annihilator of the torsion layer is the subgroup of multiples. The divisible subgroup lifts every division. Equivalently one can apply the finite isogeny pairing and its kernel formula to the two multiplication maps \([3^j]\), using Kummer exactness \cite[\S6.1]{MS}. The pairing is alternating at 3. Oppositely directed restriction and transfer are adjoint by \cite[Corollary 4.9]{field}, since Kummer images restrict to point images and transfer to sums of point traces. We also use the usual transitivity, double coset and norm identities on cohomology.
+
+Let \(D_F=\Sel_\psi(B/F)\), \(f_F=\dim\Sel_\phi(A/F)\).
+Thus \(D_F\) consists of cube classes and its image in \(V_F\) has codimension at most \(f_F\), by applying \(\psi\) into \(\Sha(A/F)[\phi]\). Its point kernel is \(C_F^0=A(F)/\psi B(F)\). Outside the designated primes call the primes above \(3\), the ramified primes, the remaining bad primes and the infinite places exceptional. Their number is bounded independently of the design. We have
+\[
+           f_F=O_K(1),\qquad D_F\longrightarrow
+                  k^{\{\text{designated places of }F\}}
+        \quad\text{of bounded kernel and cokernel} .                 \tag{2}
+\]
+For the first assertion the characters are unramified off the exceptions and zero locally at the designated places, so use the fixed class group and the bounded local unit dimensions. For the second, take valuations modulo three. Classes unramified off the indicated support have only unit and class group ambiguities after recording valuations. Conversely a valuation vector supported on any designated subset is attainable up to the fixed class group modulo cubes. Require local zero at the exceptions at bounded cost. This gives \emph{strict} classes supported modulo cubes on that subset. At good places away from three the unramified condition suffices.
+
+The pullback of the form on \(V_F\) to \(D_F\) is the pairing for the split sequence of the preceding section, with global section \(s_0\) and middle local condition for \([3]\) on \(A\). Indeed in \cite[Proposition 6.1 and \S6.1]{MS} take the two isogenies in order \(\phi,\psi\); the dual of the first is the second. By \cite[Definition 6.2 and (6.3)]{MS} on strict inputs \(\alpha,\beta\) its summands are the invariants of the cup products of \((s_0-s_q)\alpha_q\) with \(\beta_q\) using the isogeny pairing. At good places the unramified lifts give zero. Hence only the second places contribute. Two units pair trivially, and a unit against one valuation reads the cubic logarithm times a nonzero local scalar. The scalar transports unchanged among conjugate split places. On rational strict inputs in first and second order the form is the restriction of
+\[
+     \begin{pmatrix}0&r_0 M\\-r_0 M^\tr&Z_0\end{pmatrix}
+           \quad\text{up to common sign},\qquad
+     (Z_0)_{vw}=r_0(\log_w v-\log_v w)\quad(v\ne w).                \tag{3}
+\]
+The diagonal is zero. This follows by evaluating the two uniformizer-unit terms of the alternating local symbol. Signs of the entire matrix do not affect any ranks. In particular the rational form has bounded radical on \(D_\Q\) since its rank before restricting is at least \(2\rk M\). Restricting a form by codimension \(c\) costs at most \(2c\) in rank.
+
+\begin{lemma}\label{own}
+For \(M_i\) let \(O_i\subset D_{M_i}\) be the classes with all designated valuations off line \(i\) zero. Then \(\dim\rad(O_i)=O_K(1)\).
+\end{lemma}
+\begin{proof}
+A designated prime on \(i\) splits into three places in \(M_i\), all other designated primes are inert. If \(i\) is inactive, use (2). Otherwise put \(R=k[\Gal(M_i/\Q)]\) and \(s=d_i/2\).
+On the first side intersect the attainable strict valuations with the position-zero vectors, choosing one place from each own triple. This gives \(D\subset k^s\) of bounded codimension. Lift its basis with only the indicated support and translate the lifts by all three elements. Their valuations give a free copy of \(R\otimes_k D\).
+The logarithms of their unit parts on all own second triples give an \(R\)-linear map into \(R^s\), after transporting the orientations and including the nonzero local factors. Here valuations divisible by three are removed locally by dividing by cubes. Reduction by augmentation sums each triple of logs. It reads the rational norm of the first class at the split place. This norm, modulo cubes, is exactly the product prescribed by the rational first valuations. Thus the reduced matrix is the own identity block up to units, restricted to \(D\). A maximal minor is a unit in \(R\simeq k[t]/(t^3)\), so the map is split injective. Testing against attainable strict second valuations costs bounded rank. Since the first side is isotropic, the full rank is at least \(6s-O_K(1)\), and (2) gives the result. No individual entry in a translated triple was prescribed.
+\end{proof}
+
+Let \(\sigma_i\) generate \(\Gal(M_i/\Q)\) and write \(u=\sigma_i-1\) locally. Then \(uD_{M_i}\subset O_i\). The point kernel lies in the radical on the whole Selmer space, so \(u C_{M_i}^0\subset\rad O_i\) and \(C_\Q^0\subset\rad D_\Q\).
+The map \(C_F^0\to B(F)/3B(F)\) via \(\phi\) has cokernel of dimension at most \(f_F\). It follows that the rational rank and the dimension of the \(u\)-image on the free cubic point lattice modulo three are bounded. On the latter lattice the integral norm kernel is saturated and its 3-adic completion is free over the discrete valuation ring \(\Z_3[\zeta_3]\). Each copy contributes one dimension to the \(u\)-image modulo three. Thus every cubic rank is bounded. The nontrivial rational constituents of \(G\) have exactly one kernel line, so
+\[
+ \rk B(K)-\rk B(\Q)=\sum_i(\rk B(M_i)-\rk B(\Q))=O_K(1).
+\]
+In particular all point kernels are now bounded.
+
+\section{All finite heights and a norm filtration}
+
+\begin{lemma}\label{loc}
+For \(F=K^H\), \(e=\log_3 |H|\), the restriction \(S_F[3^a]\to S[3^a]^H\) has kernel length at most
+\(\kappa_F=(\rk B(K)-\rk B(F))/2+2e\).
+Its cokernel length is at most
+\[
+             e|H|^2(\rk B(K)+2)+11e[F:\Q]u_*+\kappa_F ,
+\]
+where \(u_*\) counts exceptional finite rational primes.
+\end{lemma}
+\begin{proof}
+The restriction kernel on the full Weil--Ch\^atelet group is \(H^1(H,B(K))\).
+For a cubic step the norm kernel on the free lattice has difference determinant \(3^{\rho/2}\) for relative rank \(\rho\). The difference image on the whole lattice contains the one on that kernel. The torsion contributes a subquotient on at most two generators killed by three. The cyclic cohomology formula and a tower give the kernel bound.
+By inflation--restriction the obstruction to lifting a fixed class belongs to \(H^2(H,B(K))\), killed by \(|H|\) and a subquotient of two-cochains. This gives the first cokernel term. A lift of a 3-primary class is 3-primary because the kernel is killed by \(|H|\).
+
+Local obstructions lie in \(H^1(H_w,B(K_w))\) for the decomposition subgroup over a place of \(F\). At a good unramified prime away from three the formal kernel is uniquely divisible by the degree. On the residue curve Frobenius minus identity is a surjective isogeny over the algebraic closure and a preimage of a norm-zero point lies in the required finite extension by telescoping. The archimedean groups are trivial.
+At a designated prime any nontrivial local extension is unramified cubic. By the Tate sequence and Hilbert 90 the obstruction injects into
+\[
+       \ker\big(\Z/3\to F_v^\times/N K_w^\times,\quad1\mapsto q_B\big).
+\]
+The valuation of \(q_B\) is 1 or 2, whereas norm valuations are divisible by three. Compare \cite[Lemma 8 and Proposition 13]{VW}. The source curve A would fail this valuation test.
+
+At each exceptional finite place use at most e cubic steps. At residual characteristic different from three an open stable formal lattice has zero higher cohomology, and the 3-primary part of the finite quotient lifts to torsion by unique 3-division on the lattice. Its generator number is at most two. At three the preimage of the 3-part of the finite quotient by a sufficiently deep lattice is a finitely generated \(\Z_3\)-module of rank at most nine with at most two torsion generators. The prime-to-three quotient does not increase the bound. Cyclic \(H^1\) therefore costs at most eleven dimensions per step.
+Local obstructions for a global lift are well defined modulo the localizations of the global kernel. Vanishing in this quotient is equivalent to existence of a locally trivial lift. Finally, for any such lift \(y\) of a class killed by \(3^a\), the class of \(3^a y\) modulo \(3^a\) times the restriction kernel measures the obstruction to lifting at the same height. This costs at most \(\kappa_F\).
+\end{proof}
+
+Put \(L_j(F)=3^{j-1}S_F[3^j]\). By (1), (2) and the rational pairing, \(d_2(\Q)=O_K(1)\). At a cubic field the dimension \(\beta_i=\dim(u V_{M_i}\cap L_2(M_i))\) is bounded. Indeed up to bounded codimension the first space comes from \(O_i\), and its intersection with the radical of \(V_{M_i}\) lifts into \(\rad O_i\).
+
+For \(z\in S_{M_i}[27]\) put \(x=3z,\ y=3x\). Impose \(uy=0\) at cost at most \(\beta_i\). Now \(ux\in V_{M_i}\), and \(y=Nx-u^2x\) for the lower cyclic norm \(N=3+3u+u^2\).
+Modulo \(uV_{M_i}\) these \(y\) lie in the restricted image of \(3 S_\Q[27]\), whose generator number is \(d_2(\Q)\). The kernel on the retained \(y\) has dimension at most \(\beta_i\). Thus \(d_3(M_i)\le d_2(\Q)+2\beta_i\).
+Write \(N_i=N_{C_i}\) and \(N_G\) for the group norms. In \(\Z[G]\),
+\[
+                    3=\sum_i N_i-N_G.
+\]
+For \(x\in S[81]\) apply this identity to \(9x\). Each summand factors through \(9 S_{M_i}[81]\) by transfer and restriction, and the last term factors through one of the same four transfers, using \(N_G=N_jN_i\) for \(j\ne i\). Thus \(d_4(K)\le\sum_i d_3(M_i)=O_K(1)\). Here the 3-rank of a subgroup of a finite abelian 3-group is at most the generator number of the latter. Individual summands need not be killed by three.
+
+For any proper \(F\) write \(r_F,c_F\) for restriction to \(K\) and transfer to \(F\). The actual radical on \(T\) is bounded by (1). By adjunction the annihilator of \(c_F T\) in \(T_F\) maps into this radical. Its order is at least the index of \(c_F T\), by passing to the perfect quotient. By Lemma~\ref{loc},
+\[
+         \ell(T_F/c_F T)=O_K(1),\qquad
+             \ell(T^H/N_HT)=O_K(1),\quad H=\Gal(K/F).                \tag{4}
+\]
+
+\begin{lemma}[Integral norm filtration]\label{norm}
+For any finite abelian \(p\)-group \(D\) carrying an action of \(C_p^2\), write \(\ell_p=\log_p|\cdot|\).
+Order the lines arbitrarily and put
+\(\delta_i=\ell_p(D^{C_i}/N_iD)\), \(\delta=\ell_p(D^G/N_GD)\).
+Then
+\[
+ -\sum_{i>1}\delta_i\ \le\
+ \ell_p D-\sum_i\ell_p D^{C_i}+p\ell_p D^G\ \le\ p\delta .
+\]
+\end{lemma}
+\begin{proof}
+Set \(t_i=c_i-1\). In \(\Z_p[G]\) one has \(\prod_i t_i=0\) by evaluation at characters. For \(g\notin C_i\), \(\prod_{j\ne i}t_j\) is a unit times \((g-1)N_i\).
+Indeed the product is killed by \(t_i\), hence equals \(N_i z\). In the quotient group ring by \(C_i\), \(p\bar z\) is a unit times \((\bar g-1)^p\), thus a unit times \(p(\bar g-1)\) by the binomial expansion. Cancel \(p\) in the torsion-free lattice and lift the unit, since both group rings are local and have residue field \(\F_p\). Multiplication by \(N_i\) kills the kernel of this quotient.
+Put \(P_i=\prod_{j<i}t_j,\ A_i=\ker(P_i|_D)\).
+The successive quotients of \(P_iD\) are \(D/(t_iD+A_i)\), starting at \(D\) and ending at zero. The first loses nothing from \(A_1=0\). For \(i>1\),
+\[
+                        N_GD\subseteq N_i A_i\subseteq D^G.
+\]
+Indeed an earlier line norm has image in \(A_i\), and the unit identity gives the second inclusion. The map \(N_i:D/t_iD\to D^{C_i}\) has kernel and cokernel of equal length \(\delta_i\), since source and target have equal order. Thus the length subtracted from \(\ell_p D^{C_i}\) at step \(i\) is between \(\ell_p D^G-\delta\) and \(\ell_p D^G+\delta_i\). Sum the inequalities.
+\end{proof}
+
+\section{The layer computation}
+
+By (2) and the rank bound, \(d_1(F)\) counts designated places to bounded error. These counts are \(d,d+2d_i,3d\) respectively.
+In \(V_{M_i}\) the own pairing of Lemma~\ref{own} gives rank at least \(3d_i-O_K(1)\). Conversely the transfer to \(V_\Q\) has rank at most \(d_i+O_K(1)\), since the other designated primes are inert and valuations of norms there vanish modulo three. Kummer maps commute with transfer, and the missing dimensions in (2) are bounded. Restricting the annihilator of this transfer image gives \(d-d_i-O_K(1)\) dimensions in the radical by adjunction and Lemma~\ref{loc}. Thus
+\[
+           d_2(M_i)=d-d_i+O_K(1),\quad
+           L_2(M_i)\subseteq \res V_\Q\quad\text{up to bounded codimension}.
+\]
+By the fourth-layer argument, (4), Lemmas~\ref{loc} and \ref{norm},
+\[
+    \ell T=\sum_i\ell T^{C_i}-3\ell T^G+O_K(1)
+          =\sum_i(2d+d_i)-3d+O_K(1)=6d+O_K(1).                       \tag{5}
+\]
+
+Take strict own classes in each cubic field and restrict to \(K\). They supply an actual submodule
+\[
+              P=\bigoplus_i k[G/C_i]\otimes U_i'\ \subset V,\qquad
+              U_i'\subset k^{d_i},\quad\operatorname{codim} U_i'=O_K(1) .       \tag{6}
+\]
+Indeed choose position-zero valuation vectors of bounded codimension in the slot coordinates, separately on the two sides, lift their basis and take all translates. At \(K\) each such place has a unique unramified place above it, so the valuation vectors remain independent. Passing to point classes costs bounded dimension. To keep literal regular copies, avoid the span of the projections of the lost space to each coordinate row by taking complements in the slot spaces. The resulting \(P\) has bounded codimension in \(V\). In particular \(V^G\) has dimension \(d+O_K(1)\). The repeated rational valuations give the orbit sums on all but boundedly many dimensions, by (2) and the point bound.
+
+On \(P\) each diagonal line block of the form is zero by the degree. For two distinct lines restriction followed by the other transfer is transfer to \(\Q\) followed by restriction, by the double coset identity. Thus the off-diagonal blocks are exactly the rational pairings of the two norms. The norms sum each triple of valuations, filling the own rational coordinate spaces up to bounded codimension. One can impose strict rational support and use the same rational representatives as in (3) at bounded cost by (2). Hence the rank of the form on \(V\) differs by \(O_K(1)\) from
+\[
+               f=\rk\begin{pmatrix}0&X\\-X^\tr&Z_{\rm off}\end{pmatrix},       \tag{7}
+\]
+where \(Z_{\rm off}\) is the skew second block with all same-line blocks removed, up to invertible sign scaling. This gives both inequalities, since restricting a bilinear form to a subspace of codimension \(c\) changes rank by at most \(2c\), and pullback along a surjection preserves rank.
+Now (1) and (5) give
+\[
+                 d_2(K)=3d-f+O_K(1),\qquad d_3(K)=f+O_K(1).           \tag{8}
+\]
+For Theorem~\ref{profile} take \(X_{12}=1_s,\ X_{21}=-D_r\) with \(D_r=\diag(1_r,0)\). The Schur complement \(1_s+D_r\) is invertible. The off-diagonal line block in (7) is, after ordering and scaling,
+\(\left(\begin{smallmatrix}0&1_s\\D_r&Z'\end{smallmatrix}\right)\).
+Its kernel has dimension \(s-r\) for every \(Z'\). The opposite block is the negative transpose, so \(f=2(s+r)\). Taking \(r\) separated by a sufficiently large fixed integer proves the assertion about distinct abstract groups.
+
+For Theorem~\ref{main} we shall take \(X\) of bounded nullity, so \(f=d+O(1)\). Then \(9T\) has dimension \(d+O_K(1)\). It agrees up to bounded codimension with the restriction of \(V_\Q\), as follows. For \(z\in T\) put \(w_i=3c_{M_i}z\). Impose \(3w_i=0\), costing at most \(\sum_i d_3(M_i)=O_K(1)\) in logarithmic index. Now \(w_i\in L_2(M_i)\), so at bounded further cost all \(w_i\) are restricted rational classes. Apply \(3=\sum_i N_i-N_G\) to \(3z\). This puts \(9z\) in the rational restriction image. Projection cannot increase the index. The opposite codimension is bounded by dimensions. Thus \((9T)^H\) has dimension \(d+O_K(1)\). By Lemma~\ref{loc}, \(9(T^H)\) has bounded dimension for \(H\ne1\), since the proper third layers are bounded.
+
+\section{An intrinsic operator at height two}
+
+We now pass from dimension estimates to unmarked module types. The input and output of the following map will be compared in the \emph{same} rational valuation coordinates. Set \(t_i=c_i-1\) and
+\[
+ E=V^G,\quad E_*=E\cap3Y,\quad E_i=N_j\ker(t_i|V)\quad(j\ne i).
+\]
+All nontrivial generators of \(G/C_i\) give the same quotient norm here. Define
+\[
+       \partial_i:E_*\longrightarrow V/t_iV,\qquad
+                 z\longmapsto t_i x\bmod t_iV,\quad 3x=z.              \tag{9}
+\]
+This is well defined and linear. No choice of a linear division map is required. We use \(A\doteq B\) for matrices whose difference has bounded rank.
+
+\begin{lemma}\label{intrinsic}
+Denote the orbit-sum coordinates in (6) by \(W_i=P_i^G\). Then \(W_i\subset E_i\) with bounded codimension, and \(E_i\to V/t_iV\) has bounded kernel. Up to bounded codimension the image of \(\partial_i\) is represented on \(W_i\) in the sense that its composite modulo the image of \(W_i\) has bounded rank. Moreover \(E_*\) has bounded codimension in E.
+\end{lemma}
+\begin{proof}
+The norm formula for \(E_i\) on \(P\) gives exactly \(W_i\), since on each other summand the kernel of \(t_i\) consists of constants killed by \(N_j\). The projection of \(t_iP\) onto the own line is zero. Both statements persist up to bounded errors when \(P\) is enlarged to \(V\). The rational restriction image fills E up to bounded dimension. Transfer of \(V\) to \(\Q\) has bounded rank by (2), since every designated prime has residue degree three at \(K\). Adjunction puts all but boundedly many dimensions of this restriction in \(\rad V=3Y\).
+For \(3x=z\in E_*\) all \(t_j x\) lie in \(V\). In the group of such pairs impose \(t_jx\in P\) for all \(j\), at bounded index. As \(N_i t_i x=0\), its other-line components are in the augmentation subspaces, hence in \(t_iP\). On the own line \(t_jt_i x=t_i t_j x\) has zero projection for \(j\ne i\), so the own component is constant. This proves the claims.
+\end{proof}
+
+\subsection{Reading the map at the designated primes}
+Write \(\kappa_b\) for the Kummer class of a number \(b\). For a rational input vector \(\alpha=(\alpha_q)\) let \(\kappa=\kappa_{\prod q^{\alpha_q}}\).
+For a second prime \(v\) take the rational cyclic character \(\eta_v\) of conductor \(v\) agreeing on local units at \(v\) with \(\lambda_v\kappa_v\) via reciprocity. This exists by the cyclotomic ray quotient. Both vanish on the local uniformizer \(v\), by global reciprocity and alternation of the local cubic symbol, respectively. Take the global lift
+\[
+             Z_\alpha=s_0\kappa+P_0\sum_{v\ {\rm second}}\alpha_v\eta_v
+                         \quad\text{in }H^1(\Q,A[3]).
+\]
+Use reciprocity sending a uniformizer to arithmetic Frobenius on the unramified quotient. At \(q\) the difference \(Z_\alpha-s_q\kappa=P_0\delta_q\) is unramified. At \(q\ne v\),
+\[
+  \eta_v(\operatorname{Frob}_q)=-\lambda_v\kappa_v(\operatorname{rec}_v q)
+                        =\lambda_v\kappa_q(\operatorname{Frob}_v).
+\]
+The Frobenius values of \((\delta_q)_q\) are therefore given by the matrix in (3), in the displayed sign. At all exceptional places impose local zero on both rational inputs and lifts, a bounded number of linear conditions. Over \(K\) the unramified defects die by local degree three, toric lifts give local point classes, and the unramified good conditions elsewhere suffice. Thus \(Z_\alpha|_K\) gives a class of \(\Sha(A/K)\).
+
+Take \(z\in E_*\) represented by the restricted rational class of \(\kappa\), and \(x\in Y\) as in (9). The difference \(\psi x-[Z_\alpha|_K]\) lies in \(\Sha(A/K)[\phi]\), of bounded order by (2). Require its vanishing at bounded index in the group of input and lift tuples. Such a cut loses at most that logarithmic index on the input projection. Choose a cocycle \(X_0\) for \(x\) with \(\psi X_0=Z_\alpha|_{\Gamma_K}\) as cocycles, lifting the correcting geometric coboundary through \(\psi\). For \(\tau\in\Gamma_\Q\) lifting \(c_i\) and \(\psi b_\tau=Z_\alpha(\tau)\),
+\[
+         {}^\tau X_0-X_0-d b_\tau\in Z^1(\Gamma_K,B[\psi])             \tag{10}
+\]
+represents \(t_i x\) in point cohomology. Here \(d b(\gamma)=\gamma b-b\). Changing \(\tau\) to \(h\tau\) with \(h\in\Gamma_K\), take \(b_{h\tau}=X_0(h)+h b_\tau\). The new cocycle is the \(h\)-conjugate of (10), hence the same Kummer class by inner conjugation. Changing \(b_\tau\) by a kernel point changes only a coboundary. Thus for a fixed line we may evaluate this \emph{one class} at each designated position using that position'\(s\) local Frobenius.
+
+Locally \(X_0=d b_1\) since \(x\) is locally trivial. The point of \(A\) giving (10) by the Kummer map is
+\[
+             (\tau-1)\psi b_1-Z_\alpha(\tau).
+\]
+It is fixed by the local subgroup over \(K\) by (10). In the Tate uniformization its valuation modulo \(3h_q\) is minus that of \(Z_\alpha(\tau)\), since the first difference has valuation zero. The toric summand has valuation zero and the \(P_0\)-coordinate contributes \(j_q h_q\delta_q\) with \(P_0=q_B^{j_q}\) modulo periods, \(j_q=\pm1\). Locally \(\psi\) cubes the torus parameter. On a toric cube root of unity the identification by \(e_3(P_0,-)\) has exponent \(\pm j_q\) by the Tate Weil pairing with basis a root of unity and a cube root of the period. The convention sign is global. The two factors \(j_q\) cancel. Consequently the valuation in cubic Kummer coordinates is a fixed sign times \(h_q\delta_q\).
+
+There is only bounded ambiguity in the \emph{whole vector} at each line. Indeed the representative (10) belongs to \(D_K\) since it maps to the locally trivial \(t_i x\). When \(t_i x\in P\), subtract its chosen valuation lift from (6). The difference belongs to the one bounded point quotient \(C_K^0\). This can be imposed on the input using the linear equality of the actual and computed vectors modulo the valuation image of \(C_K^0\), without ever requiring additive choices of the cochains. Projecting one position of each own triple reads its constant value. Likewise the input coordinates of \(z\) are the repetitions of the rational valuations up to a single bounded point ambiguity. After restricting to bounded-codimension slot subspaces these identifications are simultaneous.
+
+Since the widths are \(2=-1,1\) in \(k\), we have proved the following. Up to a single overall sign the \(i\)-th output of (9), in the own coordinates, is the \(i\)-th line block row of
+\[
+       \mathcal B=\begin{pmatrix}0&M\\ M^\tr&Z\end{pmatrix},
+       \qquad Z^\tr=-Z,\qquad
+       \mathcal B_{ij}=\begin{pmatrix}0&M_{ij}\\M_{ji}^\tr&Z_{ij}\end{pmatrix}.
+                                                                         \tag{11}
+\]
+Indeed the first two blocks of (3) acquire the same sign, leaving \(Z=-Z_0/r_0\). Every alternating \(Z\) is available by the one-way prescriptions in the prime lemma. In particular no auxiliary prime in the sieve contributes an unbounded-rank term.
+
+\begin{prop}\label{similar}
+If two realized \(Y\) are isomorphic, then with the same global conventions there are \(U_i\in\GL_{2m}(k)\) on the \(b\) active lines satisfying
+\[
+                     U_i\mathcal B_{ij}\doteq\mathcal B'_{ij}U_j
+                                   \qquad(1\le i,j\le b).            \tag{12}
+\]
+The rank bounds are independent of \(m\) and of the two curves.
+\end{prop}
+\begin{proof}
+An isomorphism takes the intrinsic spaces \(E_i\) to \(E'_i\). On a bounded-codimension subspace of each full slot space it therefore gives a map \(W_i\to W'_i\) in the chosen coordinates, by intersection. Extend this partial injection to \(U_i\). Intersect the retained input spaces for the two curves under these extensions. Impose the bounded-codimension conditions for (9)--(11) and require the outputs to lie where the \(U_i\) coincide with the actual maps. Each preimage condition costs at most the target codimension. Functoriality of (9) now gives (12) since the projections of \(E'_i\) have bounded kernel. These intersections are only for a single pair of curves.
+\end{proof}
+
+\section{Counting despite the changes of coordinates}
+
+This section proves a finite matrix estimate for (12). The error bound is fixed first. Notation \(\doteq\) permits increasing it by constants depending only on that bound and \(b\), always independent of \(m\). This convention is valid under a bounded number of sums and products. Matrices of rank at most a fixed \(t\) cost at most \(3^{2tm}\) choices in size \(m\) by factorization.
+
+\begin{lemma}\label{count}
+For \(2\le b\le4\) and any fixed rank tolerance in (12), one can choose
+\[
+              3^{\,b(b-1)m^2+b^2m^2/2-O(m)}
+\]
+distinct pairs \(M,Z\) of the form in (11) such that \(X\) and \(M\) have bounded nullity, and for every pair on the list at most \(3^{bm^2/2+O(m)}\) other pairs on the list satisfy (12) with it. The nullity bound can be fixed before specifying the rank tolerance.
+\end{lemma}
+
+\begin{proof}
+First require every off-diagonal \(M_{ij}\) invertible. Require \(C=M_{12}M_{21}\) cyclic, meaning that one vector and its iterates span the space. These conditions cost a constant proportion of the unrestricted \(X\). Indeed invertibility has probability bounded away from zero, and an invertible matrix is cyclic with probability at least \(2/3\) by the companion classes of all monic degree \(m\) polynomials of nonzero constant term. Each such centralizer has size at most \(3^m\) since the centralizing algebra consists of polynomials.
+For uniform unrestricted \(X\) the expected kernel sizes of both \(X\) and \(M\) are bounded. A vector supported on at least two lines has independent uniform images on all \(b\) block rows after adding any fixed diagonal blocks. For a vector on one line use the other \(b-1\) rows, giving a total expected contribution at most \(b3^{(2-b)m}\). Hence a sufficiently large absolute bound on both nullities leaves a constant proportion by Markov'\(s\) inequality.
+
+Independently require every \(Z_{ii}\) cyclic skew-symmetric. The skew tridiagonal matrix with superdiagonal 1 and subdiagonal \(-1\) is cyclic on the first vector. Its orthogonal orbit has at least \(3^{m(m-1)/2-O(m)}\) members. Indeed the orthogonal group has size at least \(|\GL_m(k)|/3^{m(m+1)/2}\) by acting on forms, and the centralizer costs at most \(3^m\). We shall also use the upper bound \(3^{m(m-1)/2+O(m)}\) on the orthogonal group, obtained by successively choosing orthogonal unit vectors. The cross blocks \(Z_{ij}\) for \(i<j\) remain arbitrary.
+
+Write the change of basis on line \(i\) in four blocks
+\(U_i=\left(\begin{smallmatrix}P_i&Q_i\\R_i&S_i\end{smallmatrix}\right)\).
+From the diagonal instances of (12), writing \(Z_i=Z_{ii}\), we get
+\[
+ R_i\doteq Q_i,\quad S_i\doteq P_i+Q_i Z_i,\quad
+ Q_i Z_i\doteq Z'_i Q_i,\quad S_i Z_i\doteq Z'_i S_i,\quad
+ P_i Z_i\doteq Z'_i P_i .                                             \tag{13}
+\]
+These letters are local to this section. The upper two blocks for \(i\ne j\) give
+\[
+ Q_i M_{ji}^\tr\doteq M'_{ij} Q_j,\qquad
+ P_i M_{ij}+Q_i Z_{ij}\doteq M'_{ij} S_j.                             \tag{14}
+\]
+Thus all \(Q_i\) have ranks differing by bounded amounts. In particular \(Q_1 C^\tr\doteq C' Q_1\). The kernel \(L\) of \(Q_1\) has the property that both \(C^\tr\) and \(Z_1\) carry \(L\) to the quotient \(k^m/L\) with rank at most a fixed \(t\).
+
+\paragraph{Excluding intermediate ranks.}
+For fixed \(L\) of dimension \(r\) put \(u=m-r\). The number of choices for \(L\) is at most a constant times \(3^{ru}\) by the Gaussian coefficient formula. Before restricting to cyclic matrices, \(C^\tr\) for independent uniform invertible off-diagonal blocks is uniform invertible. Its probability of passing this rank test is at most \(3^{-ru+O_t(m)}\), by dropping the invertibility constraint at constant cost. Independently, a uniform skew matrix has restriction from \(L\) to \(k^m/L\) ranging in a space of dimension
+\[
+              ru-\tfrac12 a(a+1),\qquad a=\dim(L\cap L^\perp)
+\]
+for the standard dot product. Indeed this reads an alternating form on \(L^\perp\times L\); the common square of size a must be alternating and every such restriction extends by a basis completion. This dimension is at least \(ru/2-O(m)\). Consequently the probability for the skew test is at most \(3^{-ru/2+O_t(m)}\). These estimates can be applied before cyclicity and nullity restrictions. The required restrictions above have total relative size at least \(3^{-O(m)}\). Summing over \(L\) and \(r\) shows that, for sufficiently large constant \(h\) depending on \(t\), the fraction with any such \(L\) of dimension between \(h\) and \(m-h\) is negligible even after the restrictions. Discard these sources. Thus either all \(Q_i\) have bounded rank or all have bounded nullity.
+
+\paragraph{Excluding large ranks.}
+In the latter case replace the \(Q_i\) by invertible matrices at bounded rank cost. Put \(W_i=Q_i^{-1}P_i\). By (13), \([W_i,Z_i]\doteq0\). For a fixed cyclic \(Z_i\) there are only \(3^{O(m)}\) such \(W_i\), since the errors cost \(3^{O(m)}\) and the commutator kernel has dimension \(m\). Eliminating \(M'_{ij}\) from (14) gives
+\[
+               Z_{ij}\doteq M_{ji}^\tr(W_j+Z_j)-W_i M_{ij}.            \tag{15}
+\]
+For fixed \(M\) and diagonal \(Z_i\), this allows only \(3^{O(m)}\) cross arrays. Their full number is \(3^{\binom b2 m^2}\). Remove all such sources. This exclusion uses the independent cross symbols. In particular one cannot deduce that \(Q_1\) has small rank from the two opposite arrows alone.
+
+\paragraph{The remaining identifications.}
+By (13), \(U_i\doteq\diag(P_i,P_i)\) and we may repair each \(P_i\) to a unit at bounded cost. Thus
+\[
+ P_i M_{ij}\doteq M'_{ij}P_j,\qquad
+ P_j M_{ij}^\tr\doteq (M'_{ij})^\tr P_i,\qquad P_i Z_{ij}\doteq Z'_{ij} P_j .
+\]
+It follows that \(A_i=P_i^\tr P_i\) satisfies \(A_i M_{ij}\doteq M_{ij} A_j\). In particular \(A_1 C\doteq C A_1\), giving \(3^{O(m)}\) possibilities by cyclicity. The other \(A_i\) are determined up to bounded rank using the invertible arrows. For each fixed \(A_i\) all possible \(P_i\) form an orthogonal coset if nonempty. The target parameters are then determined to bounded rank. This gives the claimed bound. Orthogonality here was derived from the two transpose equations. No isometry requirement was placed on the original module isomorphism.
+\end{proof}
+
+\section{Freezing the remaining types}
+
+By (2), (6) and (8) the \(G\)-module \(V\) has at most \(3^{O_K(m)}\) types. Indeed in (6) only bounded losses in each multiplicity occur. To extend \(P\) by bounded dimension specify a bounded number of extra vectors and their generator images in a space of dimension \(O(m)\). The abstract type of \(T\) has only boundedly many possibilities, since its three layer dimensions specify it exactly and each varies in a bounded interval. We check the additional proper-field assertion.
+
+\begin{lemma}\label{proper}
+Each \(T_{M_i}\) has at most \(3^{O_K(m)}\) types as a module for its cyclic quotient.
+\end{lemma}
+\begin{proof}
+Work over \(M_i\), and write \(\sigma\) for a generator, \(t=\sigma-1\). Inside \(V_{M_i}\) the own regular copies from strict valuations give a submodule \(P\) of dimension \(3d_i+O_K(1)\) with bounded pairing radical by Lemma~\ref{own}. In fact the copies are obtained by removing boundedly many positions in the multiplicity space, and have bounded codimension in the own image. Write \(J=3Y_{M_i}\). It meets \(P\) in bounded dimension, and contains a trivial submodule of bounded codimension by the rational annihilator argument preceding (5). Take a trivial \(J_0\subset J\) of bounded codimension disjoint from \(P\). Then \(P\oplus J_0\) has bounded codimension in \(V_{M_i}\).
+
+Take the inverse image of \(J_0\) under multiplication by three in \(Y_{M_i}\). For a lift \(x\) in this inverse image, \(tx\in V_{M_i}\). Impose \(tx\in P\oplus J_0\), losing bounded index. On \(P\) the \(P\)-component of \(tx\) lies in the augmentation since the norm kills \(tx\). Subtract an element of \(P\) from \(x\) to remove this component. Thus the subspace of \(J_0\) admitting lifts with \(tx\in J_0\) has bounded codimension in \(J_0\).
+Lift a basis of that subspace with this property. Together with \(P\) and all of \(J_0\) these lifts generate a stable subgroup of bounded colength. It embeds with bounded colength in
+\[
+              P\oplus(\Z/9)^{\dim J_0},\qquad
+              \sigma\text{ on the second factor }=1+3D
+\]
+for a matrix \(D\) over k. Indeed identify \(J_0\) with the multiples of three, send the selected lifts to the corresponding basis vectors, and extend the specified columns of \(D\) arbitrarily. Independence follows by multiplying a relation by three first. The displayed operator has cube one. Similarity of \(D\) suffices to give an isomorphism by lifting a change of basis. There are \(3^{O(m)}\) similarity classes by rational canonical form, counting compositions of the dimension and monic factors of the given degrees. Bounded-colength subgroups and bounded extensions cost \(3^{O_K(m)}\) choices at bounded exponent. For the former count maps to a bounded quotient; for the latter lift generators of the bounded quotient and specify their power relations and action corrections in the old group. Since \(\ell(T_{M_i}/Y_{M_i})=d_3(M_i)=O_K(1)\), the claim follows.
+\end{proof}
+
+To finish, choose the nullity bound from Lemma~\ref{count}, then the uniform arithmetic error bound in (12), and then select the matrix family with that tolerance. For each pair choose primes, then \(w\) with the bounded support condition, avoiding earlier \(j\)-invariants. By Proposition~\ref{similar} and Lemma~\ref{count} the number of types of \(Y\) is at least
+\[
+               3^{b(b-1)m^2+b^2m^2/2-bm^2/2-O_K(m)}.
+\]
+The preceding counts and the bounded number of rational types allow one simultaneous pigeonhole selection at cost \(3^{O_K(m)}\). Restriction to the characteristic subgroup \(T[9]\) preserves the distinction. This proves Theorem~\ref{main}. No selection over an infinite tower of markings was made.
+
+\subsection{Proof of Proposition~\ref{height}}
+
+Each proper fixed group \(T^H\) has at most \(3^{O_K(m)}\) possible types by Lemma~\ref{loc}, the proper-field count, and the same count for bounded quotients and extensions. In each group at height a the quotient by the 27-torsion is the image of multiplication by 27. Its abelian generator number is bounded by the fourth layer since
+\((27D)[3]=27D[81]\) for any finite abelian 3-group \(D\). For the abstract top group, elementary divisors of the bounded number of long factors cost \((1+a)^{O_K(1)}\).
+
+For completeness, consider a quotient \(W\) with at most \(h\) abelian generators and action of a cyclic group of order three. It has at most \((1+a)^{O_h(1)}O_h(1)\) possible module types. Write \(W=\Lambda^h/U\), \(\Lambda=\Z_3[C_3]\), and use
+\[
+       3\mathcal O\subset\Lambda\subset\mathcal O,\qquad
+       \mathcal O=\Z_3\times\Z_3[\zeta_3]
+\]
+by character evaluation and inversion. The map to \(\mathcal O^h/\mathcal O U\) has kernel and cokernel of bounded length by \(3\mathcal O U\subset U\) and \(3\mathcal O^h\subset\Lambda^h\). The latter module has at most \((a+1)^h(2a+1)^h\) types by elementary divisors over the two discrete valuation rings. Subgroups of bounded colength in a bounded-rank group are counted by maps to bounded quotients. Restoring a bounded kernel costs boundedly many choices by the power relations and action corrections on boundedly many lifted generators. This also handles trivial actions. Finally restoring the 27-torsion under \(W\) costs \(3^{O_K(m)}\) choices because only a bounded list of power relations and action corrections now takes values in a group of length \(O_K(m)\). A single pigeonhole selection on the original representatives of distinct \(Y\) proves the proposition. We do not refine an arbitrarily prescribed fiber.
+
+\section{Comparison and limitations}
+
+Rohrlich \cite{Roh} considered regular summands over fixed Galois fields at two. Aoki \cite[Theorem 1.1 and \S7]{Aoki} used the quotient by a rational three-torsion point and cubic residue pairing calculations over \(\Q\). Fixed cyclic extensions are central to Matsuno \cite[\S5]{Mat} and Ouyang--Xie \cite{OX}. Our comparison with the latter is limited to the publisher's abstract. For descent obstructions compare Paterson \cite{Pat}. Xu \cite[Corollary 7.2]{Xu} keeps a curve and varies cyclic fields, including examples in which the nine-torsion groups are abstractly isomorphic while the full finite Tate--Shafarevich groups have different exponents. Here the field and group are held fixed.
+
+The permutation estimates of \cite[\S5]{reg} already explain a weaker effect. Distributing a fixed number t of pairs over four lines gives order \(t^3\) choices distinguishable up to bounded errors by the four fixed dimensions in three-torsion. With first dimension fixed up to bounded errors there are \(O(t^2)\) possible underlying 27-groups. Thus a linear multiplicity by itself would not capture the point of Theorem~\ref{main}. Here the three-torsion action can be fixed and the new information is read on nine-torsion. The diameter problem of \cite[\S8]{rect} would instead require distinct 27-types with a common nine-torsion action in a specified design. We do not settle that problem. No claim of absolute priority is made.
+
+\paragraph{Verification status.}
+This manuscript and its verification code were AI-generated, including separate AI checks of the arithmetic, finite algebra and earlier literature. No human review or formal verification is claimed. The accompanying computations check finite identities and local examples. They do not compute the Tate--Shafarevich groups of the examples. The proof uses standard arithmetic results including finite Selmer duality. It does not require BSD, a general finiteness theorem for the full group, an analytic distribution theorem for higher labels or a previous module comparison hypothesis.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{99}
+\bibitem{Aoki} N. Aoki, \href{https://doi.org/10.4064/aa112-3-1}{On the Tate--Shafarevich group of semistable elliptic curves with a rational 3-torsion}, Acta Arith. 112 (2004), 209--227.
+\bibitem{Mat} K. Matsuno, Elliptic curves with large Tate--Shafarevich groups over a number field, Math. Res. Lett. 16 (2009), 449--461.
+\bibitem{MS} A. Morgan and A. Smith, \href{https://arxiv.org/pdf/2103.08530v3}{The Cassels--Tate pairing for finite Galois modules}, arXiv:2103.08530v3.
+\bibitem{field} A. Morgan and A. Smith, \href{https://arxiv.org/pdf/2206.13403v1}{Field change for the Cassels--Tate pairing and applications to class groups}, arXiv:2206.13403v1.
+\bibitem{OX} Y. Ouyang and J. Xie, \href{https://doi.org/10.1007/s00209-024-03527-3}{Unboundedness of Tate--Shafarevich groups in fixed cyclic extensions}, Math. Z. 307 (2024), article 61.
+\bibitem{Pat} R. Paterson, \href{https://arxiv.org/abs/2106.02486}{The failure of Galois descent for \(p\)-Selmer groups of elliptic curves}.
+\bibitem{Roh} D. E. Rohrlich, Galois representations in the Tate--Shafarevich group of an elliptic curve, Math. Res. Lett. 3 (1996), 103--107.
+\bibitem{VW} T. Vavasour and C. Wuthrich, \href{https://arxiv.org/pdf/2306.13365v2}{Mordell--Weil group as Galois modules}, arXiv:2306.13365v2.
+\bibitem{Xu} S. Xu, \href{https://arxiv.org/pdf/2612.32072v1}{Tate--Shafarevich groups in cyclic cubic extensions of equal discriminant}, arXiv:2612.32072v1.
+\bibitem{reg} Anonymous, \href{https://github.com/huiminZheng-collab/sha-regular-galois-growth/blob/2a93bc901015216949d627977d7c22fade4fd7b3/paper/regular.tex}{Regular Galois summands in odd torsion of Tate--Shafarevich groups}, project preprint.
+\bibitem{rect} Anonymous, \href{https://github.com/huiminZheng-collab/sha-regular-galois-growth/blob/2a93bc901015216949d627977d7c22fade4fd7b3/manuscripts/rectangular-projections-ternary/v1/paper.tex}{Project note on rectangular projections}, version 1, \S8.
+\end{thebibliography}\endgroup
+\end{document}
