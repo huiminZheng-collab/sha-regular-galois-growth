@@ -1,0 +1,997 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{xcolor,graphicx,enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{24,69,104}
+\hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,pdftitle={Two successive layers of Galois actions on Tate--Shafarevich groups}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\passthrough}[1]{#1}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\allowdisplaybreaks
+\newsavebox{\formulaBox}
+\newenvironment{fitformula}{\begin{lrbox}{\formulaBox}$\displaystyle}{\relax$\end{lrbox}\[\ifdim\wd\formulaBox>\linewidth \resizebox{.98\linewidth}{!}{\usebox{\formulaBox}}\else\usebox{\formulaBox}\fi\]}
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{ink} Two successive layers of Galois actions\\[3pt] on Tate--Shafarevich groups}\\[7pt]
+{\large A fixed bicyclic cubic extension and varying semistable curves}\\[7pt]
+{\small Local research draft \enspace $\cdot$ \enspace Volume XXIII \enspace $\cdot$ \enspace 31 December 2026}
+\end{center}
+\begin{abstract}
+Over any fixed bicyclic cubic extension of the rationals we construct bounded-rank families of semistable elliptic curves. For $m=2a+h$ with $a>0$ and $h=0$ or $h\ge 2$, the lower and upper layers are the subgroups killed by nine and twenty-seven. We obtain at least $3^{mh-O_K(m)}$ lower Galois types and at least $3^{a^2-O_K(m)}$ upper types above each selected lower type. The abstract upper group may be fixed throughout. We combine a cubic residue prescription, a transfer identity with a joint bound for the errors, and a weighted collision estimate. An orbit bound explains the range of optimality for rectangular tests.
+\end{abstract}
+\tableofcontents
+\clearpage
+\section{1. Counting two layers over one field}\label{counting-two-layers-over-one-field}
+
+Let \(K/\mathbf Q\) be any fixed Galois extension with group \(G=C_3\times C_3\), and fix two independent generators \(c_1,c_2\). For an elliptic curve E over the rationals put
+
+\begin{fitformula}
+ Y_E=\Sha(E/K)[9],\qquad T_E=\Sha(E/K)[27].
+\end{fitformula}
+
+We count isomorphism classes of finite modules, with isomorphisms intertwining each given element of G. No basis, polarization or identification of the subgroup killed by nine is included in the equivalence relation. All logarithms of cardinalities are to base three.
+
+\textbf{Theorem 1 (two successive counts).} Put \(m=2a+h\), where \(a\ge1\) and \(h=0\) or \(h\ge2\). There exist finite collections of semistable rational elliptic curves of distinct j-invariants and rank \(O_K(1)\) over K with the following properties.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The collection has at least \(3^{mh-O_K(m)}\) distinct types of \(Y_E\).
+\item
+  For each such type there are at least \(3^{a^2-O_K(m)}\) distinct types of \(T_E\) above it. The abelian group underlying \(T_E\) may be held fixed across both counts.
+\item
+  Each curve has \(4m\) designated bad primes. The table of all directed cubic symbols on the ordered rational primes is common. Within each nine-torsion type counted in (1), even the designated primes and the chosen places above them may be fixed. The remaining bad support has absolutely bounded size.
+\end{enumerate}
+
+The inequalities are lower bounds for a construction. A retained list may change between the different nine-torsion types. The theorem does not prescribe an arbitrary module at the lower level. The specialization \(h=0\) gives log-count at least \(a^2-O_K(a)\) above a single actual lower module, using \(8a\) designated primes. Taking \(h=a\ge2\) gives two simultaneous quadratic lower exponents \(3a^2\) and \(a^2\). The symbols in (3) concern distinct designated primes. They exclude the other bad primes and the values on individual conjugate prime ideals.
+
+\textbf{Theorem 2 (scope of optimality).} In the construction in Appendix F the two exponents agree with the upper exponents to linear error. The first upper bound also holds for any such paired two-matrix leading comparison on an m-dimensional channel whose two matrices commute in one basis with the whole rectangular corner of size \(p\times q\), \(p+q=m-h\), with traces tested on that corner. For this upper bound one may even delete \(O(m)\) dimensions of the corner if both sides are at least a fixed positive multiple of m. The constants then depend on these extra bounds. This assertion concerns the number of \emph{lower} types in that class. There is no claim that every source of many upper modules admits such a rectangular test.
+
+\textbf{Outline.} An initial split three-isogeny supplies an alternating pairing on valuation vectors. Its rational part controls the heights and its orbit derivatives control the lower action. The remaining change in the dual presentation is read by combining a descent and a transfer. We count the possible errors in this combination on a single space of tests chosen before constructing any curve parameters. A distribution estimate for three completely additive terms then gives the number of actual upper actions. We include separate proofs of the finite orbit calculation, the transfer calculation and the analytic estimate. Section 6 below records an alternative way of controlling all moving subspaces by matrices of bounded rank.
+
+The key distinction from changing the leading rational matrix is that the latter changes the earlier torsion data. \href{https://www.impan.pl/shop/en/publication/transaction/download/product/82298\#page=2}{Aoki, Theorem 1.1} studies a related quotient by a three-torsion point over the rationals, with a different division field. \href{https://doi.org/10.1007/s00209-024-03527-3}{Ouyang and Xie} study fixed cyclic extensions. Our comparison with that article is confined to the abstract. \href{https://arxiv.org/pdf/2612.32072v1\#page=33}{Xu, Corollary 7.2} fixes an abstract nine-torsion group while varying cyclic cubic fields. Here the higher distinction is in the action, even at fixed underlying abelian group and fixed field. See the accompanying literature note for the limits of the comparison.
+
+\section{2. Ordered places and local pairing}\label{ordered-places-and-local-pairing}
+
+Write \(k=\mathbf F_3\), \(M_i=K^{\langle c_i\rangle}\), \(F_i=M_i(\mu_3)\). The two generators label the active lines. Write \(t_i=c_i-1\), \(u_i=c_j-1\) for \(j\ne i\) in the group ring, with \(N_i=3+3t_i+t_i^2\). To avoid ambiguity the rational primes are called \(p_s,q_s\), first and second respectively, with m pairs per line. All are \(1\bmod3\), unramified with Frobenius the specified \(c_i\). There are \(d=4m\) individual primes. The ordered choice in Appendix F5 gives a cubic logarithm of \(p_s\) at \(q_t\) equal to \((1+X)_{st}\), where
+
+\begin{fitformula}
+ X=\begin{pmatrix}0&I_m\\-I_m&0\end{pmatrix}.
+\end{fitformula}
+
+Every remaining directed symbol is zero. We also fix the translated prime-ideal data in F5. The following calculations use the chosen Frobenius elements, including when K contains the real cyclotomic cubic.
+
+Put \(U_0=\prod_s p_s\). Choose coprime positive \(T_0,l\) both prime to \(6\prod_s p_sq_s\), and put
+
+\begin{fitformula}
+ L_c=U_0^2l,\quad A_c=T_0+9L_c,\quad Q_c=T_0^2+9T_0L_c+27L_c^2,\quad b=L_cQ_c .
+\end{fitformula}
+
+Use the two curves and isogenies
+
+\begin{fitformula}
+ A:\ y^2+A_cxy+by=x^3,\quad E=A/\langle P_0\rangle,\quad
+ P_0=(0,0),\qquad A\xrightarrow{\phi}E\xrightarrow{\psi}A .
+\end{fitformula}
+
+Here \(\psi\) is dual to \(\phi\). At every second prime prescribe \(T_0/A_c=\xi_s=p_s^{(q_s-1)/3}\bmod q_s\), with \(v_{q_s}(Q_c)=1\). The polynomial in \(L_c/T_0\) has two simple roots there, hence the selected root excludes just one lift modulo \(q_s^2\). At designated primes the orders of b are 2 and 1. The other bad support is assumed bounded for now. The analytic specialization is made only after the auxiliary fields have been fixed.
+
+Direct substitution gives \(A_c^3-27b=T_0^3\). The discriminants are \(b^3T_0^3,bT_0^9\), and the respective \(c_4\)\textquotesingle s are \(A_c(A_c^3-24b),A_c(A_c^3+216b)\) by the three-isogeny equations. Both are units at every bad prime. In particular 2 and 3 are good. At a designated prime of width \(h_s=2,1\) on E, the node on A is split with \(P_0\) reducing to it. In Tate coordinates the periods are \(\mathfrak b^3,\mathfrak b\), where \(\operatorname{ord}\mathfrak b=h_s\). The maps are the identity and cubing. Since \(P_0\) generates the kernel of the first map, its period coordinate is nonzero. Locally the \(\phi\)-Kummer condition is zero and the \(\psi\)-condition is the whole cube-class space.
+
+The complementary section \(s:\mu_3\to A[3]\) comes from the root \(x=-(T_0^2+A_cT_0+A_c^2)/9\) of the nonzero three-division factor, with \(A_c+3b/x=T_0\). Indeed that factor gives \((A_c+3b/x)^3=T_0^3\). Use \(e_3(P_0,-)\) to orient the section. At first primes x is a unit so the section is toric. At a second prime the toric section \(s_w\) satisfies \((s_w-s)(\xi_s)=-P_0\) with one choice of Weil convention. Here is the sign check. A smooth toric three-point D has reduced slope t, \(x=t(t+A_c)=-A_c^2/3\). The ratio \(z=t/(t+A_c)\) is a nontrivial cube root. Its tangent has slope \(t'=t+t(t+A_c)/(2t+A_c)\). The ratio of tangent functions for the pairing is \(t/(t-t')=z^2\). Also \(x(D+P_0)=-b\,t_D/x_D\) for the unreduced point. Thus \((A_c+3b/x(D+P_0))/A_c\) reduces to \(-2-3t/A_c=z^2\). This picks the required root. Changing convention changes the common orientation.
+
+Use torsion coordinates \(s(\zeta_3),P_0\) and compatible local embeddings. Write \(s_w-s=P_0\lambda_w^{\rm tor}\). Take the rational conductor-\(q_s\) character \(\eta_s\) agreeing with \(\lambda_w^{\rm tor}\kappa_{q_s}\) on local units, where \(\kappa\) denotes a cubic Kummer cocycle. On the uniformizer both vanish by rational reciprocity and alternation. The global cocycle on raw support coordinates b\textquotesingle{} is
+
+\begin{fitformula}
+ z(b')=s\kappa_{\prod p^{b'_p}}+P_0\sum_s b'_{q_s}\eta_s ,
+\end{fitformula}
+
+where p runs over all designated primes. The defect from the toric section is unramified there. Its coefficient along \(P_0\) on arithmetic Frobenius is \((H_0b'_{\rm second},-H_0^t b'_{\rm first})\), with \(H_0=(1+X)\operatorname{diag}(r_s)\) and \(r_s=\lambda_{q_s}^{\rm tor}\kappa_{p_s}(\mathrm{Frob}_{q_s})\ne0\). Indeed the first row follows from evaluating the conductor character at the first prime by reciprocity and interchanging the two arguments of the cubic symbol. The second row subtracts the toric lift. All distinct second symbols vanish. Scale each second input and output by \(r_s^{-1}=r_s\). Henceforth z includes these fixed input factors \(d_p\).
+
+We use the finite Selmer pairing of \href{https://arxiv.org/pdf/2103.08530v3\#page=40}{Morgan--Smith, §6.1 and (6.3)} and its \href{https://arxiv.org/pdf/2206.13403}{field-change adjunction, Corollary 4.9}. In
+
+\begin{fitformula}
+  0\longrightarrow A[\phi]\longrightarrow A[3]\longrightarrow E[\psi]\longrightarrow0
+\end{fitformula}
+
+the three-Kummer condition maps onto the last condition via the same A-point. If that class vanishes, taking a \(\psi\)-preimage gives the first condition. Local Tate duality identifies the other argument with the \(\psi\)-condition. Thus on classes supported modulo cubes at the designated places, locally zero at the bounded exceptional set, the pairing is the sum of cubic symbol pairings at the seconds, weighted by \(\lambda_w^{\rm tor}\), up to a common sign. It is obtained by pairing the global section minus a local lift with the second input. The unramified terms elsewhere vanish. Restriction and transfer respect the middle Kummer condition by restriction and trace of points. The rational alternating form is therefore, up to a common unit,
+
+\begin{fitformula}
+ \omega=\Delta+\Omega,\qquad
+ \Delta=\begin{pmatrix}0&I\\-I&0\end{pmatrix},\qquad
+ \Omega=\begin{pmatrix}0&X\\-X^t&0\end{pmatrix}.
+\end{fitformula}
+
+All three matrices are nonsingular. Each own restriction of \(\omega\) is nonsingular too.
+
+\section{3. Rank and the four finite layers}\label{rank-and-the-four-finite-layers}
+
+Put \(S_F=\Sha(E/F)[3^\infty]\), \(L_j(F)=3^{j-1}S_F[3^j]\). The finite pairing kernel theorem for the multiplication sequences gives left kernel \(3^b S_F[3^{a+b}]\) on \(S_F[3^a]\times S_F[3^b]\) by projecting the middle Selmer group to Sha. Thus the form on \(L_j(F)\) defined by \(3^{j-1}\langle x,y\rangle\) on lifts has radical \(L_{j+1}(F)\). In particular orthogonality to the entire three-layer gives divisibility by three with one extra layer allowed. We use neither BSD nor finiteness of the full group.
+
+Write \(D_F\) for the number of designated F-places. The \(\phi\)-Selmer group is bounded, since the characters are unramified off bounded support. Designated valuations identify the \(\psi\)-Selmer group with \(k^{D_F}\) up to bounded kernel and cokernel. Indeed the ideal class obstruction, units and local exceptions are bounded in these fixed fields, and one may impose local zero at all exceptions for the lower bound. Each additional place away from three costs bounded dimension regardless of its size. On the own positions of \(M_i\) the first-to-second block is a circulant matrix over \(k[u]/u^3\) whose augmentation is the identity after scaling, by Appendix F5. It is invertible by the finite geometric series. First-first entries vanish. Any alternating second-second block is allowed. Restricting an invertible form to codimension c loses rank at most \(2c\).
+
+The point group \(A(F)/\psi E(F)\) is radical. It is bounded over the rationals. In every cubic subfield its image under a generator minus one has zero inert valuations and hence bounded dimension by the own pairing. This also applies to either inactive cubic with no own slots. Its image in \(E(F)/3E(F)\) has bounded cokernel by \(\phi\)-Selmer. On the torsion-free cubic point lattice the norm kernel is saturated and free after completion over \(\mathbf Z_3[\zeta_3]\). Each free summand contributes one to the difference rank modulo three. Thus all cubic rank increments are bounded. Every nontrivial characteristic-zero character has a unique line kernel, giving bounded rank over K. It follows that all point quotients used here, as well as positive-degree finite group cohomology of the point modules in this tower, have bounded length. For the latter use the fixed number of cochains, bounded generator number and annihilation by the degree.
+
+We give details of the lifting argument since uniform control of the discarded directions matters below. A bounded cut is a condition of bounded log-index on an additive group of tuples including all witnesses. Its image in the original input group loses at most this log-index. Existence of lifts never supplies a linear section of division.
+
+Let \(U_1,U_2\) denote the coordinate spaces of the two active lines and \(U=U_1\oplus U_2\). Write \(d_i=\dim U_i\), zero for the other lines. Use \(r_i,n_i\) for restriction and transfer on \(M_i/\mathbf Q\), \(R_i,c_i^!\) on \(K/M_i\), and \(r,c\) on the total extension. The point bound and the isogeny exact sequence give \(\dim S_F[3]=D_F+O_K(1)\). In \(V=S_K[3]\) there is a submodule of bounded codimension
+
+\begin{fitformula}
+ P=P_1\oplus P_2,\qquad P_i=k[G/\langle c_i\rangle]\otimes U_i'
+            \subset S_K[\psi],
+\end{fitformula}
+
+with \(U_i'\subset U_i\) of bounded codimension. Indeed use the strict valuation image on the lower field, intersect with the position-zero subspace, then lift and translate. To discard a bounded kernel of the upper restriction choose a bounded number of coordinate linear functionals separating it and intersect their three component kernels on multiplicities. The same procedure handles point ambiguities. The lower three-layer is, up to bounded codimension, own free copies and restrictions of opposite rational supports, which are trivial copies. The latter are independent by valuations. Norms of own copies are augmentations by the norm of the supporting element, since the rational class number is one and a sign is a cube. Write \(e_i\) for position zero, \(\nu_i\) for its sum of translates, \(\nu\) for both, and \(\pi\) for augmentation on each line. Thus \(rv=\nu v\) on retained rational classes. We identify such classes with their support vectors in the formulas.
+
+In a cubic field the second layer agrees, up to bounded dimensions, with \(r_i U_i^{\perp_\omega}\). The lower bound is adjunction against the three-layer just described, and the upper follows from the own pairing of rank \(3d_i-O_K(1)\). For \(3w=r_i v\) write \(\beta=n_i w-v\), killed by three. With u the lower difference, \(r_i\beta=u^2w\in (u S_{M_i}[3])^{G}\), since \(3uw=0\). On the lower free-plus-trivial submodule H, \((uH)^G=NH\) for the lower cyclic norm N. The discrepancy costs at most the codimension of H and the restriction kernel. Cutting it out and subtracting a three-class from w gives \(n_iw=v\). The lower second form is then \(\omega\) on \(U_i^\perp\) by adjunction, with bounded defects. Hence the lower third layer is bounded.
+
+At K the pairing on P is \(\Omega(\pi-,\pi-)\). Indeed same-line terms have the degree factor and distinct ones use Mackey. Thus \(L_2(K)\) agrees with \(IP=\ker\pi\) to bounded dimension, I the augmentation ideal. Define
+
+\begin{fitformula}
+ H_*=J^{-1}=-\Delta^{-1}\Omega,\qquad
+ A_0=(J-1)^{-1}=-\omega^{-1}\Omega .
+\end{fitformula}
+
+For input \(\varepsilon\in U_i\) take \(v=A_0\varepsilon\in U_i^\perp\), \(v'=v+\varepsilon\). Use the w above and add the lower position-zero class of \(\varepsilon\) to w to obtain \(y_i\). Its restriction \(x_i=R_iw+e_i\varepsilon\) pairs with any \(p\in P\) by \(\omega(v,\pi p)+\Omega(\varepsilon,\pi p)=0\). For the own component of the first term both sides vanish by the degree and orthogonality. For the opposite component use the corrected norm of w. After cutting against \(V/P\) we therefore have tuples
+
+\[
+ 3h_i=x_i=R_i y_i,\qquad 3y_i=r_i v,\qquad n_i y_i=v',\qquad
+ 9h_i=\nu A_0\varepsilon .                                      \tag{1}
+\]
+
+Here are both upper checks. Set \(D_0=\nu(\oplus U_i')\). For \(b'\in S_K[9]\) with \(3b'\in D_0\), \(t_i b'\) belongs to \(P_{\ne i}+D_0\) up to a fixed bounded subspace. In fact the \(x_\ell\) cover these triples up to bounded codimension by invertibility of \(A_0\). A bounded list of additional lifts and V accounts for the rest. The i term has zero difference and each other lift has difference from the lower three-layer on its own line, whose restrictions lie in \(P_\ell+D_0\) up to bounded dimension. For \(b'=t_i(3h)\), \(h\in S_K[27]\), write \(v_0=9h\). Cut \(v_0\) into \(IP\), so \(N_i v_0=0\) and \(t_i v_0\in D_0\). A bounded restriction-kernel cut kills \(c_i^!v_0\). Thus \(3N_i h\in R_i L_2(M_i)\) and
+
+\begin{fitformula}
+ v_0=3N_i h-t_i v_0-t_i^2(3h)
+\end{fitformula}
+
+lies in \(P_{\ne i}+D_0\) to bounded error. Intersect for both lines. Consequently the third layer agrees with \(D_0\) to bounded dimension. On (1) cut \(t_i h_i\) into P. Then \(N_j t_i^2 h_i=0\) for the other line j and \(rc h_i=N_jN_i h_i=r(v+\varepsilon)\). Remove the bounded restriction kernel. Thus the third form pulled back by (1) has matrix \(A_0^t\omega(1+A_0)=-\Omega\omega^{-1}\Delta\), nonsingular before the bounded cuts. In summary the four dimensions at K are \(3d,2d,d,0\) up to \(O_K(1)\). In particular \(\ell(T_E)=6d+O_K(1)\) and the pairing radical \(27 S_K[729]\) is bounded, since its three-torsion is \(27S_K[81]\).
+
+\section{4. The dual relation in labelled coordinates}\label{the-dual-relation-in-labelled-coordinates}
+
+We use the flat dual \(g\lambda=\lambda\circ g\), which is a left action since G is abelian. Choose a row of character generators e of the dual of \(T_E\) up to a bounded quotient. On P take the coefficient at the position \(c_j^2\) on each orbit of line i. Thus \(u_i\) of position zero reads zero and \(u_i^2\) reads one, with entries in thirds. Extend from P to \(T_E\) by divisibility of \(\mathbf Q/\mathbf Z\). Modulo three these characters span with translates up to bounded defect, since the quotient of V by P is bounded. Lifting extra generators costs bounded length. In this section R is the signed interchange of first and second slots, in prime coordinates. Write
+
+\begin{fitformula}
+ B=(1+\operatorname{diag}(X,X^t))R,\quad O=B-R,\quad
+ \Phi=-BO,\qquad H_*=J^{-1}=-\operatorname{diag}(X^t,X).
+\end{fitformula}
+
+These are integral matrices with \(R^2=O^2=1,\ RO=-OR\). In particular \(\Phi=(J-1)^t\) and \(B^t A_0=R^t H_*\) is integrally off-line. We will prove
+
+\[
+ \mathcal T e=3eB+3(\mathcal Ue)L+9eC+\mathcal E,                  \tag{2}
+\]
+
+where the operators apply \(t_i,u_i\) by column, L is line diagonal and fixed on the retained list, and the entries of \(\mathcal E\) generate a group of bounded length even with translates. B denotes a matrix here. In the transfer appendix the elliptic curve E is also written \(B_{\rm ell}\).
+
+\textbf{Reading rule.} Suppose a class x upstairs is represented by a cocycle X with \(\psi X=R_i Z\) for a cocycle Z downstairs. At an own place take a Frobenius \(\tau\) above \(c_i\), let \(\psi b_\tau=Z(\tau)\) geometrically and use the cocycle \({}^\tau X-X-d b_\tau\). It is \(\psi\)-killed. Changing the lift of \(c_i\) only conjugates this Kummer representative on taking the corresponding adjusted lift of \(b_\tau\). Locally \(X=db_0\), so the valuation of the Kummer argument \((\tau-1)\psi b_0-Z(\tau)\) equals the negative valuation of \(Z(\tau)\) modulo periods. For \(A[3]\), represent \(P_0\) by \(\mathfrak b^{j_q}\) times a toric root. The valuation gives \(j_q h_q\), and identifying toric roots in \(\ker\psi\) via the pairing gives another factor \(\pm j_q\). Since \(j_q^2=1\bmod3\), the multiplier is one common sign times the width. Hence the rational defect in Section 2 gives \(B^t\) in the dual reading, using \(2=-1\bmod3\). Simultaneous lift ambiguity lies in the single point quotient \(A(K)/\psi E(K)\), giving bounded rank on the whole array. Whenever a division and a prescribed lift have the same image under \(\phi\), the remaining discrepancy of locally trivial classes lies in the bounded \(\Sha(A/K)[\phi]\) and can be cut out. This applies to the rational cocycle after restriction, since its residual unramified defect dies over the unramified cubic and we impose local zero at the exceptions.
+
+\textbf{Orbit derivative.} To read a lift of an own augmentation use supported Kummer classes \(\alpha\) over \(M_i\) and a character \(\beta_\alpha\) whose unit part at own second places equals \(\lambda_w^{\rm tor}\kappa_\alpha\), unramified elsewhere. The unit relations and ordinary class group modulo three and its three-torsion cost bounded codimension by the ray sequence. Require both classes trivial at exceptions including dummies. Intersect translates and lift position zero first, then translate. Against any similarly supported testing class \(\gamma\), reciprocity gives the unramified defects
+
+\begin{fitformula}
+ \sum_{w\ {\rm own}}(\beta_\alpha-\lambda_w^{\rm tor}\kappa_\alpha)
+       (\mathrm{Frob}_w)\operatorname{ord}_w\gamma
+    =-\sum_{w\ {\rm own\ second}}\lambda_w^{\rm tor}
+                   \kappa_\alpha(\operatorname{rec}_w\gamma).
+\end{fitformula}
+
+Here the normalized valuations and dual test coordinates are matched using the same slot scalings. Inert positions contribute no valuation. The right side is alternating. F5 gives the orbit matrix, in one common orientation,
+
+\begin{fitformula}
+ \begin{pmatrix}0&I\\-I&0\end{pmatrix}+
+ u\begin{pmatrix}0&F\\F^t&H'\end{pmatrix}\pmod {u^2},
+ \qquad H'^t=H'.
+\end{fitformula}
+
+Indeed reversing the orbit uses \(\bar u=-u\bmod u^2\). The full array can be specified before the bounded cuts, using the own first valuations in the Kummer prescriptions and the second generators with their dummy poles. Testing on retained subspaces on both sides determines it to bounded rank.
+
+Apply u to \(s\kappa_\alpha+P_0\beta_\alpha\) before upper restriction. At inert primes the unit cube classes are fixed since the residue characteristic prime is 1 modulo three, and valuations are zero modulo cubes. The unramified character is fixed too. At own positions the unramified defect dies upstairs. At other places use strict support or the good unramified condition. Thus the reading rule applies to divisions of the augmentation after a bounded cut. Multiplication by u followed by reading position two selects precisely the coefficient of u in the preceding display. Allowing for the two widths and transpose gives
+
+\begin{fitformula}
+ L_{\rm raw}=\epsilon\begin{pmatrix}0&-F\\F^t&-H'\end{pmatrix}
+\end{fitformula}
+
+on each line for the signed interchange convention. In particular the entire raw L can be fixed, up to bounded rank.
+
+\textbf{Completion to (2).} On V, \(\mathcal T e\) vanishes on P. Lift its bounded discrepancy on V through boundedly many character generators and subtract it. The result on \(T_E[9]\) factors through \(3T_E[9]\), equal to \(IP\) up to bounded dimensions. The rational and orbit calculations handle all socles and own augmentations. On the opposite augmentations replace \(e_i\) by \(e_i+3e_j V_{ji}\). Since \(t_i u_j\) sends position zero of the opposite orbit to its socle, this adjusts every missing entry without changing the previously read values. The discrepancy now has bounded rank on the entire nine-layer. Lifting it once more leaves a character in its annihilator, the nine multiples of the dual. These multiples are spanned to bounded defect by \(9e\), since \(9T_E\) agrees with \(D_0\) to bounded dimension. This proves (2). In each step the lift of a bounded group means lifting its bounded number of generators once and using their combinations. The exponent is bounded by 27.
+
+Quotienting by the extra generators and errors with their translates gives a common quotient with the exact module of Appendix F1. The two lengths are \(6d+O_K(1)\). In particular the actual group shares a bounded-colength submodule with the flat dual of the exact model. In the exact model let \(w=\mathcal Ue\),
+
+\begin{fitformula}
+ L'=(L+RLR)/2,\qquad D=R(L'-L)/2,\qquad e'=e+wD+3eDO .
+\end{fitformula}
+
+Substituting F1 gives the new coefficients \(L'\) and \(C'=C+BOD-DOB+\Phi(LD-DL')\). This direction of generator change matters. Its contribution to the last digit is constant on the list. Averaging and diagonalizing the signed swap gives the pair of transposed matrices in F3, since \(F^t-F\) is skew and \(H'\) symmetric. Transport to the second line by the inverse off-line arrow. The integral transport is fixed once for the list. Appendix F describes all further isomorphisms without requiring preservation of the labels.
+
+\section{5. One auxiliary field and one joint kernel}\label{one-auxiliary-field-and-one-joint-kernel}
+
+We now fix one retained list from Appendix F. The letter W denotes the prime-coordinate test in F3 with \(Q\in M_a(k)\). The active-line projections, R and B commute with W. In particular \(W^t\) commutes with \(J^{-1}\). The tests commute with normalized L. They need not commute with raw L. We start in the raw presentation (2).
+
+Normalize (1) to \(t_i h_i\in P_i\) and \(u_i x_i=u_i e_i\varepsilon+\nu_j Y_{ji}\varepsilon\) as follows. First \(u_i^2 x_i=\nu_i\varepsilon\) by the other norm and \(3x_i=\nu v\). Cut \(u_i x_i\) into P. The opposite component is a socle since \(t_i x_i=0\). Remove the extra own socle by subtracting an own augmentation from \(x_i\), adjusting \(y_i\) by the lower norm-zero class. A bounded cut ensures a three-division of that correction by the description of \(L_2(K)\). Cut \(t_i h_i\) into P. Its opposite part is in the augmentation by the norm identity, so subtract an opposite three-class from \(h_i\). Evaluating the j relation on \(x_i\) gives \(Y_{ji}=(R^t J^{-1})_{ji}\) up to bounded rank, since \(u_j\) kills the socle. These operations are imposed on tuples before fixing witnesses. They supply exactly the inputs in the transfer appendix.
+
+Take one selected place of \(F_i\) per own row s, above position \(c_j^2\) and the chosen root embedding. Let \(c_s^*\) be a Kummer character with valuation one modulo three there and zero at all other places outside a fixed background. Include class group generators, all places above three, the dummies, 2 and fixed ramification in the background. Choose representatives before varying the curve. We may enlarge this set by boundedly many fixed primes. For \(F_i\) the rational \(A[3]\) inputs \(z_j=z(A_0 e_j^{\rm std})\) have two character coordinates indexed by v. Here j indexes input columns on the indicated line, and \(e_j^{\rm std}\) is a coordinate vector. Let \(\lambda_s\) be the two-coordinate signed period row, the reduction of the scaled negative three times valuation on \(A[9]\). Its second component is the width times \(d_s\) times a common sign. Its kernel is the toric section. For line-diagonal Z define the test coefficients by
+
+\begin{fitformula}
+ \sum_{i,s,j} X^{\rm test}_{i,sj}(W) Z_{sj}
+             =\operatorname{tr}(W^t Z R^{-t}) .
+\end{fitformula}
+
+Keep the simultaneous kernel \(\mathcal W_0\) of the following eight maps in \(H^2(F_i,k)\), four per line,
+
+\begin{fitformula}
+ W\longmapsto
+ \sum_{s,j}X^{\rm test}_{i,sj}(W)\lambda_{su}[z_{jv}\smile c_s^*],
+          \qquad u,v=1,2 .
+\end{fitformula}
+
+The simultaneous kernel is fixed before any parameter-specific cuts. Two unramified characters cup to zero locally. There are \(2m\) own primes with six positions each and \(2m\) opposite primes with two each. The Brauer injection and one-dimensional finite local targets therefore give
+
+\begin{fitformula}
+        k_0=\dim\mathcal W_0\ \ge\ a^2-128m-O_K(1).
+\end{fitformula}
+
+For each map choose linear primitives f on this kernel, with differential the negative cup sum. They can be unramified off the indicated support. At each unwanted prime subtract the inertia of the difference from an unramified primitive, which exists locally by cohomological dimension one. This difference is a character. A Kummer element with those valuations modulo three and only additional support at the class group generators exists by the ideal sequence. Carry this out on a basis, then extend linearly.
+
+Let D be the compositum of the normal closures of these cochain fields with \(K(\mu_9)\). The fields are finite since continuous cochains have finite discrete target and factor through a finite quotient. The linear and primitive coordinates together on each \(F_i\) form a group of class at most two and exponent dividing three. The multiplication law has a bilinear cross term, repeated three times in a cube. This applies to each conjugate separately.
+
+\section{6. Counting the whole error}\label{counting-the-whole-error}
+
+The following is the comparison used below. Put \(V_*=\mathcal W_0^*\). For every admissible curve there exists a nearby normalized presentation, in the bounded-colength sense of Section 4, such that
+
+\[
+ f_{C'}|_{\mathcal W_0}=z_*+\epsilon_*\mathcal J(T_0,l)+e_E,\qquad
+                \#\{e_E\}\le3^{O_K(m)}.                            \tag{3}
+\]
+
+Here \(z_*,\epsilon_*\) are a fixed translation and a fixed nonzero scalar, the trace convention is F2, and the full additive label is given in Section 7.
+
+For clarity we separate the cochain proof in Appendix T from a linear-algebra check of its uniformity. Use \(H_*=J^{-1}\). The raw reading involves the own array \(Z_2\) from \(t_i h_i\) and the mixed array \(P'\) from \(N_j h_i-x_j J_{ji}\). In ninths let \(T_x=e(x)\), using one integral projection \(\mathcal P\) over \(\mathbf Z/27\) onto good columns on each line, and put
+
+\begin{fitformula}
+ T^\#=T_x+A_0(1-\mathcal P),\qquad
+ F^\#=(T^\#(J-1)-1)/3\pmod3 .
+\end{fitformula}
+
+The two terms in (2) involving raw L vanish in the readings because \(e_i(u_i x_i)=0\) and \(u_i t_i x_j=0\). Here \(e_i\) in the first expression is a reader. Appendix T obtains, modulo bounded-rank errors,
+
+\begin{fitformula}
+ Z_2=\operatorname{diag}(B^t F^\#A_0+C^t A_0),\qquad
+ F^\#_{\rm off}=H_*+Y_{\rm mix}-P',\quad Y_{\rm mix}=R^tH_* .
+\end{fitformula}
+
+The off-line correction uses \(-3t_i h_j\) in \(t_i^2h_j\). The two padding identities hold integrally before division. Cycling the trace uses \(A_0 R^{-t}W^t B^t=H_* W^t\). As \(H_*\) is off-line, the diagonal of \(F^\#\) disappears. We obtain the variable expression
+
+\begin{fitformula}
+                  \operatorname{tr}W^t(Z_2R^{-t}+P'H_*).
+\end{fitformula}
+
+The two changes in this expression under a rational substitution of the cochains by a matrix \(K_0\) sum to \(\operatorname{tr}W^t(K_0H_*-H_* K_0)=0\). This identity occurs on the full arrays before restricting W. It does not follow by asserting that each term separately descends. The substitution may destroy the original point lift. For that reason recover the actual inertia character of the conjugate difference first and retain only the identities specified in Appendix T thereafter. The fixed normalization from Section 4 can be restored at the end.
+
+\textbf{A direct description of the moving annihilator.} For a fixed field index i let \(n_i=2m\) now denote the number of own slots. Write \(X_i(W)\) for the matrix of test coefficients in Section 5. In the final cut let the common permitted row space of \(X_i(W)\) be \(\ker D_i\) in column notation, with \(D_i\) a \(b_i\times n_i\) matrix and \(b_i=O_K(1)\). The admissible tests on that curve are exactly the kernel on \(\mathcal W_0\) of
+
+\begin{fitformula}
+                  W\longmapsto (X_i(W)D_i^t)_i .
+\end{fitformula}
+
+Any lost scalar functional therefore factors through this map, by duality of finite vector spaces, even if the map has image much smaller than its target. Equivalently the functional on the original kernel has the form
+
+\begin{fitformula}
+      W\longmapsto\sum_i\operatorname{tr}\big((A_iD_i)^t X_i(W)\big)
+\end{fitformula}
+
+with \(A_i\) of size \(n_i\times b_i\). Thus \textbf{all} lost functionals, allowing the domains themselves to vary, have at most \(3^{2\sum n_i b_i}\) possibilities for fixed sizes. In particular the rank cost is independent of the choice of complement. Rows are the contractions transported in the dual coordinates of the same integral basis. Independent hyperplanes on different rows could hide every matrix.
+
+The other error factors in Appendix T are as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  The rank errors in the two completed arrays, the mixed inertia table and all evaluations of its residual character space have bounded rank. This costs \(O_K(m)\) digits by factorization.
+\item
+  Each integral projection is specified by boundedly many rows and columns over \(\mathbf Z/27\). Once chosen, one basis suffices. At selected slots there are boundedly many choices of ninth toric roots, lifted period rows and local ninth actions per slot. All translates use the same bounded-rank inertia discrepancy, fixed matrices and a bounded number of conjugating rows of length \(O(m)\). No independent unknown matrix of conjugate values remains.
+\item
+  At the bounded background, a cochain of given differential differs from another by a local character. The local dimensions are bounded, giving bounded cost per column. At the additional bad places the term with E in the reciprocity calculation has rank at most two per position. The other term with the primitive f is retained in full.
+\end{itemize}
+
+Each family of discrepancies may be extended to the original test space by a deterministic rule for each recorded domain and recorded value. The moving annihilator estimate then bounds all remaining choices. Equivalently one may use the domain count in Appendix T directly. This proves (3), with no intersection over the curves. The per-curve exceptional sets can include very large rational primes.
+
+\section{7. The additive input and the count}\label{the-additive-input-and-the-count}
+
+Choose representatives above each unramified prime outside a fixed modulus M, and choose Frobenius lifts in D. For each \(F_i\) use the powers on the residue cycles of the six embeddings. For the three kinds of moving factors contract the values \(f_{uv,i}(\mathrm{Frob}_w)\) at each place with the entries of the matrix
+
+\begin{fitformula}
+          -t(-t_2,t_1),\qquad
+           t=\binom01,\quad\binom10,\quad\binom1{\pm1}
+\end{fitformula}
+
+respectively, and sum over i and w. This defines functions \(F_1,F_2\) on rational primes and \(F_3\) on oriented Eisenstein prime ideals. Use zero on unused primes, including those in M, then extend completely additively. The prescribed value is
+
+\begin{fitformula}
+ \mathcal J(T_0,l)=F_1(T_0)+F_2(l)+F_3\big((A_c-\zeta_3T_0)\big).
+\end{fitformula}
+
+Indeed the moving prime factors of \(T_0,l,Q_c\) are disjoint by primitivity. At a divisor of \(T_0\) the toric direction is \(P_0\), smooth on the special fiber. At a divisor of l it is the complementary section. The norm of \(A_c-\zeta_3 T_0\) is \(3Q_c\). A moving divisor p of \(Q_c\) splits and the prime with \(\zeta_3=A_c/T_0\bmod p\) occurs with multiplicity \(v_p(Q_c)\). The sign on the third vector is negative when the coefficient root reduces to \(T_0/A_c\), positive for the inverse, by the local tangent calculation. A Tate transvection of width \(3v_p\) on A, divided by three, gives the indicated matrix times \(v_p\) up to a single orientation unit, by the alternating pairing in the two torsion coordinates. Unramified splitting does not change inertia. These are precisely the retained contributions in Appendix T. On the admissible test subspace the local primitive is an unramified character, so the fixed Frobenius representatives suffice. No Frobenius choice is made anew as a function of a parameter pair.
+
+\textbf{Derived conjugacy classes.} Normalize a tame inertia \(g_p\) at each designated prime by \(\kappa_p(g_p)=1\). Each fixes \(K(\mu_9)\). Comparing the two product orders in a primitive with differential minus a sum of cups gives its value on a commutator as the alternating contraction. On products of commutators these values add. The products have order dividing three by restriction to the conjugate cochain fields. All character coordinates vanish there. For the \(21\) term on \(F_i\) the evaluation on \([g_p,g_q]\) uses
+
+\begin{fitformula}
+ \sum_{s,j}X^{\rm test}_{i,sj}\lambda_{s2}
+       (z_{j1}(g_p)c_s^*(g_q)-z_{j1}(g_q)c_s^*(g_p)).
+\end{fitformula}
+
+When summing over the six embeddings, a selected place over q is hit exactly once because q splits in its own \(F_i\). For the contributing translate the cyclotomic sign of the rational Kummer coordinate and that of the valuation character cancel. The first coordinate is \(d_p(A_0)_{pj}\) before the sign. A conjugate of the whole word permutes the sum, because the primitive values on commutators are invariant under conjugation over their own field. Hence the \textbf{whole class} has this value. This uses one word in the common D and avoids an independence requirement on its subfields.
+
+The nonzero slot factors can be absorbed in the chosen alternating coefficients of the commutator product. With zero same-type coefficients and only the mixed block of F3, the contraction is the trace displayed there, with the width multiplier \(\operatorname{diag}(2I,I)\). Its value is \(\epsilon\operatorname{tr}(Q^t E')/4\) for arbitrary a-square \(E'\). This proves surjectivity before the cup cut and hence onto \(V_*\) after restriction. Every desired value for \(F_1\) is realized by a derived class of order one or three. A lift of the word to the absolute group fixes all cyclotomic fields, including any added CRT field.
+
+Take M divisible by all designated and background primes, all ramification of D and all primes through 101, with the squares of the second primes. Take \(T_0\equiv1,l\equiv l_*\bmod M\) as in Section 2. The unused places of M can all be kept good, since at most two unit residues are forbidden at each prime above three. Appendix A gives a sampling measure on admissible primitive pairs with at most 32000 extra factors and
+
+\begin{fitformula}
+           \Pr[\mathcal J=\mathcal J']\le 2\cdot 3^{-k_0}
+\end{fitformula}
+
+for independent draws. Its optional shorter sieve gives at most 211 extra factors with multiplicity. Fix the finite data first. No constant in the arithmetic losses depends on the eventual analytic threshold. Exclusion of a finite number of slopes is permitted. Since \(j(E)=A_c^3(A_c^3+216b)^3/(bT_0^9)\) is nonconstant in \(l/T_0\), the curves may have distinct j. More explicitly, the measure can make the mass of any one slope arbitrarily small by primitivity and the bound on tag weights in Appendix A. Each j has boundedly many slopes. There are only finitely many types for fixed m by the length bound, so one may take a large sample avoiding repeated j while retaining the stated number of types. Alternatively pass to a subsequence of boxes on which the masses on these finitely many types converge and choose representatives of positive limiting mass successively.
+
+Finally (3) costs \(3^{O_K(m)}\) in the collision probability. By F1--F3 and F6 a single unmarked actual top type has at most \(3^{O_K(m)}\) readings, even if the retained test kernel is not invariant under the changes of generators. The lower exact quotient by nine multiples is common on one list. Its flat dual compares to \(Y_E\) with bounded loss, giving at most \(3^{O_K(m)}\) possible Y on that list. Conditional collisions as in A.6 give at least \(3^{a^2-O_K(m)}\) distinct top types for some common actual Y. For each of the prepared mod-nine template types make this choice on one list. At most \(3^{O_K(m)}\) such templates can be close to one actual Y. F3 therefore supplies \(3^{mh-O_K(m)}\) different actual Y. The abelian group type of the top has only polynomially many possibilities by bounded exponent and linear length. Pigeonhole inside each fiber and once more among the fibers. This proves Theorem 1. Theorem 2 follows from F4 and F7 with the fourth-layer bound in Section 3. No pairing is included in the counted data.
+
+\section{8. Status and reproducibility}\label{status-and-reproducibility}
+
+This local review manuscript was generated by AI, including separate AI audits of the comparison, finite algebra and analytic arguments. No human review, formal verification or independent replication of the external theorems is claimed. The numbered project volumes are a provenance record. The relevant specializations are included here. The local accompanying notes distinguish the project inputs from external results.
+
+The original single-line calibration with 43, 97 and 601 illustrates an important limitation. Adjusting by norm-one units can force a reverse triple of zero, but the unit \(\theta=2\cos(2\pi/7)\) at 601 has translated logs \((2,0,1)\). The residue functional there cannot factor through the prescribed valuations. The replacement with 43, 3319 and 383767 tests the stronger ray condition. A separate two-line example uses first primes 43 and 1153 and second primes 104119 and 48907 in the compositum of the real cubics of conductors 7 and 9. The computations check local and finite identities. They do not calculate the full Tate--Shafarevich group of any example.
+
+\clearpage
+\section{Appendix F. Isomorphisms, simultaneous fibres and a sharp bound for rectangular tests}\label{appendix-f.-isomorphisms-simultaneous-fibres-and-a-sharp-bound-for-rectangular-tests}
+
+All logarithms of cardinalities in this appendix are to base three. The group \(G=\langle x,y\rangle=C_3^2\) is fixed pointwise by the equivalences. No form or basis is marked. Write \(k=\mathbf F_3\). The arguments in F1--F4 are finite algebra. Section F5 treats the prime prescription. Section F6 states exactly which arithmetic and distribution inputs are needed. The upper bound in F7 also needs a fourth-layer bound.
+
+\subsection{F1. A calculation with all generator images}\label{f1.-a-calculation-with-all-generator-images}
+
+Let \(m\ge1,\ d=4m\), order the coordinates by line and then by channel, and put
+
+\begin{fitformula}
+ R=\operatorname{diag}(I_m,-I_m,-I_m,I_m),\quad
+ O=\begin{pmatrix}0&I_{2m}\\I_{2m}&0\end{pmatrix},\qquad
+ B=R+O,\quad \Phi=-BO .
+\end{fitformula}
+
+Thus \(B^2=2I,\ O^2=R^2=I,\ RO=-OR\). On a row of generators let \(\mathcal T,\mathcal U\) apply the differences \(x-1,y-1\) respectively to each entry in the first line, in the opposite order on the second line. Their corresponding operators on line i are \(t_i,u_i\). Take
+
+\[
+ M(L,C)=\langle e\mid
+ \mathcal T e=3eB+3wL+9eC,\quad w=\mathcal Ue\rangle_{\mathbf Z_3[G]} .
+ \tag{F1}
+\]
+
+Here L is line diagonal, initially with no requirement on its channel blocks, and C is arbitrary. The lift of B is the indicated integral matrix. Lift L and C from k arbitrarily.
+
+The additive basis is \(e,w,z-3e\Phi\) of orders \(27,9,3\) respectively, where \(z=\mathcal U w\). To prove this, first construct the group on that additive basis with (F1) and
+
+\begin{fitformula}
+ \mathcal U z=-3w-9e\Phi,\quad
+ \mathcal T w=3wR+9e(BO+\Phi L),\quad
+ \mathcal T z=9e\Phi R .
+\end{fitformula}
+
+These preserve the relations \(3z=9e\Phi,\ 9w=27e=0\). For example \(3\mathcal T z=9\mathcal T(e\Phi)=0\), including the off-line contribution \(9w\Phi_{\rm off}\). On e, applying \(\mathcal U\) to (F1) yields the displayed \(\mathcal T w\), since \(\mathcal U(eO)=(\mathcal T e)O\). On w the two orders give \(9e\Phi R\), and on z both vanish. The cubic relations on e follow from \(\mathcal U^3e=-3w-3z,\ \mathcal T^2 e=9eBR+3wO,\ \mathcal T^3e=9e\Phi O=-9eB\). They propagate by commutation. This constructs a quotient of length \(6d\).
+
+For equality, compute the 3-adic determinant valuation of the presentation on the regular representation. The trivial character contributes d. For a conjugate pair with kernel H, let \(d_H\) be the size of the line block indexed by H, zero for an inactive line. Over \(\mathbf Z_3[\zeta_3]\), with uniformizer \(\zeta_3-1\), the block outside H is a unit matrix times the uniformizer. The two rectangular blocks are divisible by three, so the Schur complement on H divided by three reduces to the invertible negative of its R block. This pair contributes \(d+d_H\) to the rational valuation. Summing over four pairs gives total \(6d\) with the trivial contribution. The same proof works with a single channel and \(d=2m\).
+
+Now assume \([L,R]=0\). Consider a map from \(M(L_s,C_s)\) to \(M(L,C)\) and write v for the images of e. Modulo 3 each line is a free collection of regular modules of the quotient by that line. Opposite-line images must lie in the norm line modulo 3. Thus every such v has the form
+
+\[
+ e\widetilde P+wA+zD+N_i e_j K_{ji}+3eV+3wJ+9eH_0 ,
+ \qquad N_i=3+3t_i+t_i^2,\quad j\ne i .
+ \tag{F2}
+\]
+
+Here the norm notation is by column block i, P,A,D are line diagonal, K is off-line, and V,J,\(H_0\) are arbitrary. Indeed \(N_i e_j=z_j+3w_j+3e_j\), and all other corrections are covered because \(3z=9e\Phi\). Invertibility on the head, the quotient by \((3,x-1,y-1)\), means P is invertible. For a homomorphism this suffices by Nakayama and equal order.
+
+The same expansion applies modulo nine multiples of the modules. Comparing \(3e,3w\) in that quotient gives
+
+\[
+ BP=PB,\qquad [R,A]=P L_s-LP,\qquad V_{\rm off}=AO.
+ \tag{F3}
+\]
+
+The last equality uses the term \(3wV_{\rm off}\) arising from \(\mathcal T(3eV)\). As P is line diagonal, it is repeated on the two lines and preserves each channel. The second equality separates into \(P L_s=LP\) and \([R,A]=0\), since its sides are respectively off and on the diagonal of the R eigenspaces within each line. P lifts to commute with B by repeating identical lifts. No integral commutation with L is required because \(9w=0\). In particular an isomorphism modulo nine multiples requires simultaneous similarity on each channel, and conversely repeated common similarities suffice there.
+
+Suppose now \(L_s=L\). Substituting (F2) and (F3) into the relation gives the following remaining coefficient of \(9e\) over k.
+
+\[
+\begin{split}
+0={}&CP-PC_s+\Phi J_{\rm off}+\Phi(RD-DB)\\
+    &-(1+\Phi)KB+[B,V_{\rm diag}]+BOA-AOB+\Phi[L,A].
+\end{split} \tag{F4}
+\]
+
+In particular \(3N_i e_j=9e(1+\Phi)_{*j}\), and \(3\mathcal U(N_i e_j)=0\) in column i. The term \(3\mathcal U(wA)=9e\Phi A\) produces the negative \(-\Phi AL\) in the relation. This accounts for the corrections that can be lost by testing only diagonal changes or omitting norm terms.
+
+\subsection{F2. Exact trace test}\label{f2.-exact-trace-test}
+
+A permissible test H is repeated on both lines, commutes with R and L, and has no off-line block. Put
+
+\begin{fitformula}
+                 f_C(H)=\operatorname{tr}(H R\Phi^{-1}C).
+\end{fitformula}
+
+The annihilator of all translation terms of (F4) consists exactly of these tests in this trace convention. Indeed, writing a functional as \(\operatorname{tr}(Z\Phi^{-1}\,\cdot\,)\), the J and D terms force Z line diagonal and commuting with R. The K term forces \(BZR B^{-1}\) line diagonal, since \(1+\Phi^{-1}=RB^{-1}\). Its off-diagonal part is \((ZO+OZ)/2\). Hence \(H=ZR\) commutes with O and R. The V term now vanishes because the diagonal of \([R\Phi^{-1},B]\) is zero and H commutes with B. The two contributions \(BOA-AOB\) cancel exactly by
+
+\begin{fitformula}
+       R\Phi^{-1}BO=-R,\qquad OBR\Phi^{-1}=-R.
+\end{fitformula}
+
+Finally the A term remaining in the trace is \(\operatorname{tr}([H,L]R A)\). The allowed A run over the full product of the four diagonal channel blocks and the trace pairing there is perfect. This proves the assertion.
+
+For an isomorphism multiply (F4) on the right by \(P^{-1}\). Since P commutes with B, O, R and L, this preserves the space of translations. Thus \(f_C(H)= f_{C_s}(P^{-1}HP)\). Conversely the equality of all such traces suffices by the annihilator calculation, (F2) and Nakayama. In particular no pairing-preserving change is imposed. Erasing interchannel entries of C preserves all the traces, so the exact module is isomorphic to a direct sum of its two channel models. This is not a splitting assertion for any actual arithmetic group.
+
+\subsection{F3. A large family and a small head action}\label{f3.-a-large-family-and-a-small-head-action}
+
+Put \(m=2a+h,\ a\ge1,\ h=0\) or \(h\ge2\). Omit blocks of size zero. Let \(C_0\) be the cycle permutation of the h coordinates, \(J_a\) the nilpotent Jordan shift, and
+
+\begin{fitformula}
+ D_1=\begin{pmatrix}0&0&I_a\\0&C_0&0\\0&0&0\end{pmatrix},
+ \qquad D_2=\begin{pmatrix}0&A'&J_a\\0&C'&D'\\0&0&0\end{pmatrix}
+\end{fitformula}
+
+in sizes \(a,h,a\). The outer rectangles \(A',D'\) are arbitrary, and the h-square \(C'\) has zero diagonal. On line i use \(L_i=\operatorname{diag}(\alpha_i I+D_i,\alpha_i I+D_i^t)\). The two scalars may be fixed by pigeonholing, costing at most 9. There are \(3^{mh-h}\) triples before that loss.
+
+For common scalars the first-channel similarity matrix preserves the invertible and nilpotent primary parts of \(D_1\), hence has shape
+
+\begin{fitformula}
+       \begin{pmatrix}U&0&Z\\0&V&0\\0&0&U\end{pmatrix},
+        \qquad VC_0=C_0V .
+\end{fitformula}
+
+The Z block disappears from both products in the intertwining equation for \(D_2\). Its \(13\) block gives \(UJ_a=J_a U\). The two commuting algebras of U,V have dimensions a,h, since a cyclic vector determines the commuting map even when \(3\mid h\). At most \(3^{a+h}\) triples have one simultaneous type. Conversely an intertwiner on the first channel gives the inverse transpose on the second for similarity. Thus there are \(3^{mh+O(m)}\) mod-nine template types.
+
+For each triple, the first-channel simultaneous commutant has dimension between \(a^2\) and \(a^2+a+h\) by the same equations without requiring units. It contains the plane \(E_{13}(Q)\), with Q arbitrary of size a, extended by zero on the second channel and repeated on the lines. Under a permissible head the plane changes only by conjugation by U. There are at most \(3^a\) possible changes of the entire plane, regardless of the size of the head group. Consequently there are at most \(3^a\) full trace vectors for one unmarked template, and at most as many restrictions to a fixed subspace. The latter need not be stable.
+
+Here is the change to labelled prime coordinates. Write \(X=\left(\begin{smallmatrix}0&I_m\\-I_m&0\end{smallmatrix}\right)\), \(R_0\) the exchange of first and second types times \(\epsilon=\pm1\), \(B_0=(1+\operatorname{diag}(X,X^t))R_0\). On the first line take the eigenvectors \((v,\epsilon v),(v,-\epsilon v)\) and transport by the reverse off-line arrow of \(B_0\) to line two. The two arrows are inverse and anticommute with the signed exchange. This yields B and the first-channel plane in the original type ordering becomes
+
+\begin{fitformula}
+ W=\begin{pmatrix}P&U'\\U'&P\end{pmatrix},
+ \quad P=\tfrac12\operatorname{diag}(E_{13}(Q),E_{13}(Q)),
+ \quad U'=\tfrac\epsilon2\operatorname{diag}(E_{13}(Q),-E_{13}(Q)).
+\end{fitformula}
+
+With \(A_s=-(1+X)^{-1}X,\ A_0=\operatorname{diag}(A_s^t,A_s)\) and only \(B'_{12}=E_{13}(E)\) nonzero, multiplication yields
+
+\begin{fitformula}
+ \operatorname{tr}\left(W^t\operatorname{diag}(2I,I)
+ \begin{pmatrix}0&-B'\\ B'^t&0\end{pmatrix} A_0 R_0^{-t}\right)
+ =\epsilon\operatorname{tr}(A_s(P+P^t)B')
+ =\epsilon\operatorname{tr}(Q^t E)/4 .
+\end{fitformula}
+
+Indeed \((A_s)_{21}=I_m/2\), and only the transposed term survives on this variation. Replacing \(P+P^t\) by \(2P\) would give zero. The pairing is perfect on the whole plane, so its restrictions supply every functional on any prescribed subspace.
+
+\subsection{F4. Optimality for rectangular test spaces}\label{f4.-optimality-for-rectangular-test-spaces}
+
+\textbf{Theorem.} Put \(m=p+h+q\), \(p,q>0,\ h\ge0\). Among \emph{all} pairs of m-square matrices over k commuting, in some common basis, with every \(E_{13}(Q)\) of sizes \(p,h,q\), the number of simultaneous similarity classes is at most
+
+\[
+                                  3^{mh+O(m)} .
+ \tag{F5}
+\]
+
+The same bound holds if \(p,q\ge\delta m\) and commutation is required only on a subspace of the rectangular plane of codimension at most \(c m\), with implied constant depending on \(\delta,c\). Neither a small stabilizer hypothesis nor a cyclicity assumption on the matrices is needed. For \(p=q=a\) in the range of F3 the exponent is sharp up to \(O(m)\). The theorem concerns simultaneous head types. It bounds actual Y under the comparison in F6. It imposes no bound of this strength on pairs admitting unrelated test spaces.
+
+\textbf{Proof.} Let \(E=k^m\) and use the flag \(X_0\subset V\subset E\) of first block and first two blocks. Write \(U=E/X_0\), with dimensions \(v=\dim V=p+h,\ u=\dim U=h+q\), and let \(c_0:V\to U\) be the natural map of rank h. A matrix commuting with every test has the form
+
+\begin{fitformula}
+     \begin{pmatrix}
+      \lambda I_p&A&B\\ 0&C&D\\0&0&\lambda I_q
+     \end{pmatrix}.
+\end{fitformula}
+
+Indeed annihilation of the three lower blocks follows by testing each elementary rectangle, and the two end blocks must intertwine every \(p\times q\) map. After subtracting the scalar on the whole space, the result factors uniquely as \(E\to U\xrightarrow{a}V\to E\). The same holds for the second matrix with an independent scalar and a map b. The scalars cost at most nine choices.
+
+The invertible maps preserving the flag induce precisely
+
+\begin{fitformula}
+ (s,t)\in{\rm GL}(U)\times{\rm GL}(V),\qquad s c_0=c_0 t .
+\end{fitformula}
+
+To check surjectivity, in the chosen blocks this condition forces \(s=\left(\begin{smallmatrix}L&D_0\\0&N\end{smallmatrix}\right)\) and \(t=\left(\begin{smallmatrix}M&A_0\\0&L\end{smallmatrix}\right)\). Use the upper triangular lift with diagonal \(M,L,N\), adjacent blocks \(A_0,D_0\), and arbitrary corner. The corner does not enter either induced map. Thus orbits on the two maps \(a,b:U\to V\) under this stabilizer are exactly the orbits on triples \((a,b,c)\) under the product of the two general linear groups, with \(c:V\to U\) ranging over \emph{all} rank-h maps. Indeed this product acts transitively on the possible c. Forgetting the flag can only merge classes.
+
+Burnside\textquotesingle s formula, grouped by the conjugacy types of s and t, gives the orbit count as a sum of terms
+
+\begin{fitformula}
+       \frac{3^{2H(s,t)}\,R_h(t,s)}
+         {|Z_{\rm GL}(s)|\,|Z_{\rm GL}(t)|}.
+\end{fitformula}
+
+Here \(H(s,t)=\dim_k\operatorname{Hom}_{k[z]}(U_s,V_t)\), and \(R_h(t,s)\) counts commuting maps of rank h in the reverse direction. It is at most the total number of rank-h maps, at most \(C\,3^{h(u+v-h)}=C\,3^{mh}\) by rank factorization with \(C=\prod_{i\ge1}(1-3^{-i})^{-1}\). For each monic irreducible f, let \(b_{s,f,i}\) count the f-primary cyclic summands of U of length at least i. Counting homomorphisms between cyclic summands gives
+
+\begin{fitformula}
+ H(s,t)=\sum_{f,i}(\deg f)b_{s,f,i} b_{t,f,i},
+ \qquad 2H(s,t)\le H(s,s)+H(t,t).
+\end{fitformula}
+
+The unit centralizer of s has size at least \(3^{H(s,s)}(1-1/3)^u\). On each primary module reduce endomorphisms modulo f. Order the cyclic summands by length. Maps from shorter to longer vanish on this reduction, and the equal-length diagonal blocks reduce independently and uniformly to full matrices over \(k[z]/f\). Invertibility is equivalent to invertibility on those diagonal blocks by Nakayama. The elementary general linear group proportion yields the bound. Apply the same argument to t. Finally there are \(3^{O(u+v)}\) pairs of conjugacy types by counting lists of invariant factors of given total degree. Each summand is bounded by \(3^{mh+O(m)}\), proving (F5).
+
+For the subspace version let its codimension be b. For either matrix D the map \(Q\mapsto[D,E_{13}(Q)]\) has rank at most b. Its individual blocks include \(-QD_{31},-QD_{32}, D_{21}Q\). Thus \(\operatorname{rank}D_{31},\operatorname{rank}D_{32}\le b/p\) and \(\operatorname{rank}D_{21}\le b/q\). The block \(D_{11}Q-QD_{33}\) shows that the intertwiner dimension is at least \(pq-b\). Over the algebraic closure, the Jordan column formula above bounds that dimension by q times the largest eigenspace dimension of \(D_{11}\), and also by p times the corresponding dimension for \(D_{33}\). Each end therefore has an eigenspace of codimension at most \(b/q,b/p\), respectively. For sufficiently large m both exceed half their ambient dimensions and the eigenvalues lie in k by Frobenius symmetry. They coincide. Otherwise the intertwiners map the large eigenspace of \(D_{33}\) into an eigenspace of \(D_{11}\) of dimension at most \(b/q\), leaving total dimension at most \(2b\), contradicting \(pq>3b\). Replace both end blocks by this common scalar and erase the lower blocks. This costs rank \(O_{c,\delta}(1)\) on the entire matrix. Perform both repairs in the same basis. After bringing the repaired pair to a representative, each error is still of bounded rank and hence costs \(3^{O_{c,\delta}(m)}\) possibilities by factorization. The finitely many smaller m are included by increasing the constant. This proves the extension.
+
+In particular, among families carrying the full test plane or such a large subplane, demanding \(pq\ge a^2\) gives the upper exponent \(m(m-2a)+O(m)\) by \(p+q\ge2\sqrt{pq}\). This restricted optimality does not imply that many prolongations force a rectangular plane.
+
+\subsection{F5. The common rational symbols and the varying lists}\label{f5.-the-common-rational-symbols-and-the-varying-lists}
+
+Here \(K/\mathbf Q\) is fixed with group G. Let \(M_i=K^{\langle c_i\rangle}\), \(c_1=x,\ c_2=y\), \(\sigma_i=c_j|_{M_i}\) for \(j\ne i\). Each line has m first and m second designated rational primes. Use the rational symbol table with first radicands in the rows and second residue primes in the columns. In the selected orientations this block is \(1+X\) of F3 and every other off-diagonal directed symbol is zero. This table omits exceptional primes and individual places of the cubic fields.
+
+Here is the prime prescription producing the free orbit coefficients. Use primes \(1\bmod 3\) with arithmetic Frobenius exactly \(c_i\) on line i, outside the fixed exceptions and previously chosen primes. First choose a dummy prime \(d_i\) on each line. Choose all first primes with mutual rational symbols zero by imposing identity on previous rational cubic conductor fields and their radical extensions over \(\mathbf Q(\mu_3)\). The conductor fields are independent by inertia at their conductors, and the two sides are compatible by the involution argument below.
+
+For a new second slot t on line i work over \(M=M_i\), \(F=M(\mu_3)\). On the classes of \(M^\times/M^{\times3}\) supported modulo cubes at first primes, earlier seconds and dummies, prescribe a residue functional through the valuations. At an own first triple s use any coefficients with sum \(\delta_{st}\). At opposite first places use the corresponding X entry, since the inert valuation of a rational prime is one. At each earlier own second triple use an arbitrary triple of sum zero. Use zeros at opposite seconds and all dummies. In the orbit algebra \(k[\sigma_i]=k[u]/u^3,\ u=\sigma_i-1\), the constant and linear terms of a triple \((b_0,b_1,b_2)\) are \(b_0+b_1+b_2,\ b_1-b_2\). Thus fixing the first leaves the second free. Transport fixes the two other characters. These prescriptions are applied to actual classes, without assuming individual places principal. The entire valuation cokernel has bounded dimension by the fixed class group.
+
+On the ray side use the Frobenius of the chosen degree-one dummy position in the exponent-three ray field for the modulus of all earlier second places, including conjugates, K and the earlier second rational cubic conductor fields. Its action on the latter is trivial by the dummy prescriptions, and on K is \(c_i\). Impose identity additionally on all first conductor fields by their disjoint inertia. Before adjoining \(\mu_3\) the ray side has Galois closure of 3-power degree over \(\mathbf Q\), as the compositum of the conjugate abelian 3-extensions over M has 3-power degree. Complex conjugation acts trivially on its group relative to F. On the Kummer group of the supported M-classes it acts by inversion. The classes inject after quadratic extension by the norm argument, so the desired Kummer functional exists and the intersection over F is trivial. Chebotarev on the compositum, with a choice of place inducing the specified element, now realizes both prescriptions, including in the presence of the real ninth cyclotomic cubic.
+
+The ray equality gives a supported class \(b_t\) of valuations one at the new position, minus one at the dummy and zero elsewhere modulo cubes, represented by a local cube at every earlier second position. Indeed divide the ideal ratio by a cube in the ray group and use a generator congruent to one. Translate the entire datum. Later own seconds read the chosen triples since their dummy coefficients vanish. Thus one direction between earlier and later seconds vanishes at \emph{all} translated positions, whereas the other can have any first derivative with zero augmentation.
+
+For the link to the arithmetic comparison use the local split-section and valuation formulas of the main text. Their required input can be written as the orbit pairing
+
+\begin{fitformula}
+ \sum_{w\ {\rm own}}\delta_w(\mathrm{Frob}_w)\operatorname{ord}_w(b)
+     =-\sum_{w\ {\rm own\ second}}\lambda_w\kappa_a(\operatorname{rec}_w b),
+ \qquad \delta_w=\beta_a-\lambda_w\kappa_a .
+\end{fitformula}
+
+The equality follows by reciprocity on the testing class b, with \(\beta_a\) a character agreeing with the local term on units and unramified elsewhere. The obstructions to extending the unit characters lie in the fixed unit quotient and possible 3-torsion of the ordinary class group by the ray exact sequence modulo cubes. Imposing local zero on inputs and testing classes at the bounded set of exceptions, including the dummy, costs bounded dimension. One may retain all translates by restricting the position-zero spaces and translating basis lifts. No separate loss is charged for each output row.
+
+The alternating right side, transported to all three positions, has orbit matrix modulo \(u^2\)
+
+\begin{fitformula}
+ \begin{pmatrix}0&I\\-I&0\end{pmatrix}
+   +u\begin{pmatrix}0&F'\\ F'^t&H'\end{pmatrix}.
+\end{fitformula}
+
+The transpose sign changes since \(\bar u=-u\bmod u^2\). All entries of \(F'\) and all off-diagonal entries of the symmetric \(H'\) are independently available by the two prescriptions. The diagonal of \(H'\) is an unknown color per slot. Terms beyond first order vanish after multiplying the input by u. With the signed widths and the transpose of the flat dual, the raw L on one line is \(\epsilon\left(\begin{smallmatrix}0&-F'\\F'^t&-H'\end{smallmatrix}\right)\). Its part commuting with the swap has diagonal blocks \(-\epsilon H'/2\), off-diagonal blocks \(\epsilon(F'^t-F')/2\). Thus the two channels are transposes and the off-diagonal entries in one are free by symmetric and skew decomposition. Reverse the prescription on the second line to account for the channel exchange in F3. An internal generator change \(e'=e+wA+3eAO\) with \(A=R(L'-L)/2,\ L'=(L+RLR)/2\) gives this normalization by direct substitution in (F1). The change of C is \(BOA-AOB+\Phi(LA-AL')\), fixed on a list.
+
+The diagonal colors can be frozen simultaneously. First take n candidate slots per line with n sufficiently large after m. Independently label each within-line unordered edge by the two ordered desired off-diagonal values, and each cross edge by its two rational X entries. For any two subsets of size at least \(n/3\), there are \(\gg_m n^{2m}\) pairs of increasing m-tuples. A given pair excludes \(O_m(n^{2m-2})\) others sharing an edge. Thus one can choose \(\gg_m n^2\) edge-disjoint trials. For each target pattern the failure probability is at most \(\exp(-c_m n^2)\), and the union over all subset pairs and target patterns costs at most \(4^n3^{O(m^2)}\). Realize one successful deterministic table by the preceding ordered prime choice. Take the largest color class on each line and retain the pattern of interest inside these two subsets. Self-slot values are unchanged by removing other slots, because the representatives \(b_t\) use just their own slot and dummy modulo cubes. The full auxiliary table need not have invertible leading matrices. Only the retained patterns are used in the rank argument, and discarded primes have no exceptional status. Different patterns generally use different retained lists.
+
+A check limited to reverse triples after a unit adjustment cannot replace these ray requirements. For example with \(\theta^3+\theta^2-2\theta-1=0\), the prime 601 on the conductor-seven cubic has logs \((2,0,1)\) for the unit \(\theta\) and cyclic shifts for its conjugates. Their span is the whole sum-zero plane. Enforcing a zero reverse triple by multiplying the new generator by units does not certify a valuation-only functional at 601.
+
+\subsection{F6. From a collision estimate to many actual fibres}\label{f6.-from-a-collision-estimate-to-many-actual-fibres}
+
+Use the following inputs separately, with bounds uniform in the length, chosen entries and primes except for the threshold in the last input.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  On each list of F5 the actual top module \(T=\Sha(B_{\rm ell}/K)[27]\) is close to \(M(L,C)^\flat\) with the prescribed normalized L and some C. The flat dual has action by precomposition by g, well defined since G is abelian. Closeness means a submodule of the product projecting to bounded colength on each side with both kernels of bounded length. Here length means the logarithm of order.
+\item
+  On a fixed subspace \(W_0\) of the F3 plane of dimension at least \(a^2-O_K(m)\), the restricted trace, after a fixed translation and unit scaling, differs from a V-valued total label by an error belonging to a set of size \(3^{O_K(m)}\), where \(V=W_0^*\). This is a bound on the set of \emph{whole functionals}. The cup constraints cost at most \(128m+O_K(1)\) dimensions in the two line fields, since each has \(6(2m)+2(2m)\) designated positions and four components.
+\item
+  At fixed list and kernel there is a probability law on admissible parameters for which two independent total labels agree with probability at most \(3^{-a^2+O_K(m)}\). The threshold for selecting the sampling box can depend on every item already fixed. Only the number of extra bad places and the comparison bounds must stay uniform. Finite slope exclusions are allowed for choosing distinct j-invariants.
+\end{enumerate}
+
+Here is the bounded comparison count. For fixed exponent dividing 27 and modules of length \(O(m)\), each type has at most \(3^{O_K(m)}\) close types. In a correspondence first take the two projection images and quotient by their respective vertical or horizontal kernels to get one common quotient. A subgroup of bounded colength is specified by a map to a bounded group and a subgroup of bounded order by boundedly many elements. To restore a bounded kernel lift the cyclic generators of the quotient, then specify the power relations and the two generator-action corrections in the kernel. To restore bounded index lift boundedly many generators of the small quotient, recording their powers and action corrections in the known large subgroup. All the additive groups here are abelian, so each operation costs at most \(3^{O_K(m)}\). A common quotient is sufficient for counting even if no direct summand is present.
+
+Closeness passes to nine-torsion by this same sequence of inclusions and quotients. In a bounded-kernel surjection the cokernel after taking nine-torsion embeds in the kernel modulo nine multiples by taking nine times a lift. Hence the actual \(Y=T[9]\) is close to \((M(L,C)/9M(L,C))^\flat\), independently of C. In particular there are only \(3^{O_K(m)}\) possible Y on a single list.
+
+For any pair of random variables J and Z for which each Z is incident to at most b possible J, writing \(p_{jz}\) for the joint law gives
+
+\begin{fitformula}
+ \operatorname{Col}(Z)=\sum_z\left(\sum_j p_{jz}\right)^2
+      \le b\sum_{j,z}p_{jz}^2\le b\operatorname{Col}(J).
+\end{fitformula}
+
+Use this first from the total label to its arithmetic trace by input 2. Then use it from trace to actual unmarked T, since there are at most \(3^{O_K(m)}\) exact template types near each T and \(3^a\) full trace vectors per type by F3. Arbitrary choices among compatible comparisons are allowed. Thus \(\operatorname{Col}(T)\le 3^{-a^2+O_K(m)}\). A probability law of collision probability c has support at least \(1/c\) by Cauchy--Schwarz. Partition the resulting actual T types by their actual Y, which is determined by T. Some Y on this list has at least \(3^{a^2-O_K(m)}\) distinct T types. No specific Y was prescribed.
+
+Now choose a list for each of the \(3^{mh-O(m)}\) different mod-nine template types from F3. Choose one such rich Y for each list. A single actual Y can be close to at most \(3^{O_K(m)}\) of the template types by the same bounded comparison count in the reverse direction. This proves at least
+
+\begin{fitformula}
+      3^{mh-O_K(m)}\ \text{actual }Y,\qquad
+      3^{a^2-O_K(m)}\ \text{actual }T\ \text{over each chosen }Y .
+\end{fitformula}
+
+The rational symbol table is common. Every lower fibre just counted uses \textbf{one} retained list, while the lists are allowed to differ between fibres. An abelian group of exponent dividing 27 and length \(O(m)\) has only polynomially many possible abstract types by its three multiplicities. Pigeonhole first inside each fibre and then across fibres to fix the same abstract top group everywhere at logarithmic cost \(O(\log(m+1))\). For distinct j-invariants, process the lists successively and exclude the previously selected values by input 3. Within one list the j-invariant is a nonconstant rational function of the parameter slope of bounded degree, and a reduced positive slope fixes the primitive pair. Keeping just one type per j therefore costs at most a bounded factor before the fibre selection.
+
+The lower bound needs no pairing-preserving equivalence, no distribution estimate uniform in increasing test fields, and no fourth-layer bound beyond those needed for the arithmetic comparison itself.
+
+\subsection{F7. A matching upper estimate for the chosen construction}\label{f7.-a-matching-upper-estimate-for-the-chosen-construction}
+
+Assume also the fourth-layer bound \(\dim_k 27\Sha(B_{\rm ell}/K)[81]=O_K(1)\) and the finite Cassels--Tate kernel formula. Then T is close to its contragredient. Indeed the radical of the pairing on T is \(27\Sha(B_{\rm ell}/K)[729]\), killed by 27, and its three-torsion is \(27\Sha(B_{\rm ell}/K)[81]\). This bounds its whole length. Closeness composes by fibre products and passes to finite duals by reversing bounded-kernel and bounded-cokernel maps. It also passes through the common twist by inversion on G, which converts the flat dual convention to the contragredient convention. Thus the exact template M is close to \(M^*\), where star denotes the contragredient.
+
+Here are details ensuring the channel estimate survives this weak comparison. By F2 write \(M=P_+\oplus P_-\) with actual exact single-channel summands. The dual presentation transposes the relation and inverts the group elements. This follows by dualizing the square full-rank integral presentation, using the standard pairing of the group-ring basis with itself. Explicitly on a single channel the resulting matrices are
+
+\begin{fitformula}
+ B'=-B^t,\qquad L'=L^t,\qquad
+ C'=-C^t+(B^t)^2-\Phi' L^t,\qquad
+ \Phi'=-B'O',\quad O'=-O^t .
+\end{fitformula}
+
+To verify, multiply row i of the transposed inverted relation by \(-c_i\) to restore \(t_i\). In the claimed target the term \(-3c_i B^t\) contributes the correction \(9(B^t)^2\) by \(3t_i e_i=9eB'_{*i}\). Use \(u_i^\#=2u_i+u_i^2\) for the inverse difference. The term \(-3c_i u_i^\# L^t\) becomes \(3u_i L^t-9\Phi' L^t\), as \(3\mathcal T w=3\mathcal T z=0\). This gives a surjection onto the claimed model, hence equality by order. Swapping channels and negating line two returns \(B'\) to B with the first channel of the target now \(P_-^*\).
+
+Take a bounded correspondence between these two exact models. On each source channel replace its e columns by columns in the projection of the correspondence \textbf{in that same channel}, adding corrections whose G-span has bounded length. This is possible by choosing lifts in that channel of generators of its bounded quotient by the intersection. Lift the corrected columns to partners in the target. Their relation errors have bounded span, since the source errors are in the bounded correction span and the vertical kernel is bounded. Their images generate up to bounded colength by the reverse projection. Modulo 3, opposite-line components of the partner columns lie in the norm line up to bounded rank, by applying a linear right inverse to the bounded image of their \(t_i\)-errors. Lift each bounded-rank correction by a rank factorization, so the lifted errors still have bounded group span. Expanding as in (F2) now gives \(BP=PB\) up to bounded rank by the \(3e\) coefficient of (F3), with P of bounded head cokernel. No division by three of arbitrary entrywise lifts is required, since this comparison takes place modulo nine multiples.
+
+Consequently P preserves the channels up to bounded rank by the opposite signs on each line. Its first-channel block has bounded cokernel. Restrict the correspondence to the first source channel and project its target to the first target channel. This relation projects to bounded colength in \(P_+\) and has bounded kernel over that source. Its target projection in \(P_-^*\) has bounded head cokernel by the partner columns chosen entirely over \(P_+\). The quotient is then generated by boundedly many elements over the fixed finite local ring \((\mathbf Z/27)[G]\), so has bounded length. Equal lengths of the channel models give bounded kernel over the target too. This proves \(P_+\) close to \(P_-^*\).
+
+For fixed L the number of first-channel C types is at most \(3^{a^2+a+h}\) by F2 and the F3 commutant bound, already taking identity head. The second channel and the actual top object each cost at most \(3^{O_K(m)}\) more by the bounded comparison count. Across lists a fixed actual Y permits only \(3^{O_K(m)}\) mod-nine types. Each such type can be represented with one fixed L by (F3), since common similarities lift identically on both lines with the exact integral B. This gives the upper exponent \(a^2+O_K(m)\) for T over any one Y in this construction. The Y exponent is at most \(mh+O_K(m)\) by F4 and F6. These bounds concern the specified constructions and test space hypotheses only.
+
+\subsection{F8. Verification and boundaries}\label{f8.-verification-and-boundaries}
+
+The accompanying Python script \texttt{flag.py} checks (F5) by two independent orbit calculations. It enumerates the full product Burnside sum with the rank condition, then enumerates the pair orbits directly under the stabilizer of one fixed map of rank h. It verifies the lift of every stabilizer element, and for \(m\le3\) checks every invertible matrix preserving the flag. The direct orbit counts with the flag retained and scalars fixed are \(5,6,6,237,24\) for \((p,q,h)=(1,1,0),(1,2,0),(2,1,0),(1,1,1),(2,2,0)\), respectively. The count 237 has 32 possible gluing maps and 72 induced stabilizer elements. The corner multiplies the latter by three in the full flag group, with trivial action on both maps. These counts are for the enlarged finite problem and do not count arithmetic realizations.
+
+The dimension condition on omitted tests is substantive. Take equal end sizes n and only the rectangular test \(Q=I_n\). One may use the same nilpotent Jordan shift of size n on both end blocks, with all other blocks zero. It commutes with that test but its rank distance to any common scalar on a single end is at least \(n-1\). This failure of the bounded-rank repair occurs when quadratic codimension is allowed. No implication from a few individual tests to a whole rectangular subspace is used.
+
+\clearpage
+\section{Appendix T. Transfer and moving domains in the two-line calculation}\label{appendix-t.-transfer-and-moving-domains-in-the-two-line-calculation}
+
+We use ordinary differences and flat duals. This proves the implication described below, including the error estimate on the \emph{whole} fixed test kernel. Sections 2--5 supply the lower inputs, and Appendix A supplies the distribution estimate. No computation of a Tate--Shafarevich group is used.
+
+\subsection{Inputs}\label{inputs}
+
+Fix the two generators of \(G=\operatorname{Gal}(K/\mathbf Q)=C_3^2\), \(M_i=K^{\langle c_i\rangle}\), \(F_i=M_i(\mu_3)\), \(k=\mathbf F_3\), and \(d=4m\). Fix the entire list of designated primes and positions, the cubic logarithms, absolute Frobenius lifts and inertia coordinates. At q on line i the Frobenius is \(c_i\), \(q=1\bmod3\). The same list is used for all parameters in this comparison. The number of additional bad rational primes is absolutely bounded, irrespective of their sizes. The fields and the fixed number of extra places may enter implied constants. Neither the expansion of the test kernel nor the degree of its auxiliary cochain field is used to bound a local character dimension.
+
+Use \(A\xrightarrow{\phi} B_{\rm ell}\xrightarrow{\psi} A\), \(P_0\) generating \(A[\phi]\), and the section of \(A[3]\to B_{\rm ell}[\psi]\) of XIII labels §2. With these coordinates the rational support cocycles \(z(b)\) have fixed entries independent of the curve. At q the inertia of \(z(b)\) is toric, proportional to \(b_q\) by the prescribed unit. The period defect is unramified. The two widths of \(B_{\rm ell}\) are 2 and 1. Hence the rational Frobenius defect with signed slot and height multipliers is \(B^t b\), where \(B\) below denotes a matrix.
+
+The earlier project inputs recovered in Sections 2--5 are the bounded point ranks and \(\phi\)-kernels, the valuation copies \(P_i\subset\Sha(B_{\rm ell}/K)[\psi]\) with bounded quotient in the three-layer, the simultaneous lift tuples, and the dual relation with bounded log-image XIV relations §§1--5. Use XXI arithmetic §2 in place of the old line-scalar calculation. In particular the \emph{raw} within-line matrix L is fixed on the list modulo bounded rank. This last requirement is stronger than prescribing its commuting projection. The signed swap R, \(H=J^{-1}=-\operatorname{diag}(X^t,X)\), \(A_0=(J-I)^{-1}\), \(B^t=R^t(1-H)\), \(O=B-R\) have fixed integral lifts with \(B^tA_0=R^tH\), \(R^2=O^2=1\), \(RO=-OR\). All inverse matrices may be taken over \(\mathbf Z_3\). In particular \(B^t A_0\) is exactly off-line.
+
+\subsection{A. Cochains before changing any inertia data}\label{a.-cochains-before-changing-any-inertia-data}
+
+Use \(t_i=c_i-1,\ u_i=c_j-1,\ j\ne i\). For an input \(\varepsilon\) on i set \(v=A_0\varepsilon,\ v'=v+\varepsilon\). Write \(r_i,n_i\) for restriction and transfer on the lower extension and \(R_i,c_i^!\) on the upper one. The input tuples satisfy
+
+\begin{fitformula}
+ 3h_i=x_i=R_i y_i,\qquad 3 y_i=r_i[v],\qquad n_i y_i=[v'],\qquad
+ t_i h_i\in P_i,\quad u_i x_i=u_i e_i\varepsilon+\nu_j Y_{ji}\varepsilon ,
+\end{fitformula}
+
+where \([v]=[\phi z(v)]\), the \(e_i\) denote orbit position zero and \(\nu_j\) the orbit sum on j. Here \(Y_{ji}=(R^tH)_{ji}\) modulo bounded rank. Choose the witnesses before reading any particular scalar test.
+
+First descend \(\psi h_i\). It is invariant under \(c_i\) since \(P_i\) is \(\psi\)-killed. Its obstruction belongs to \(H^2(\langle c_i\rangle,A(K))\). Comparing the \(\phi\)-image of a descent with \(y_i\) costs \(H^1(\langle c_i\rangle,B_{\rm ell}(K))\). These are bounded by the rank input, since the cochain groups have bounded generator number and the positive cohomology is killed by three. Only a Weil--Châtelet descent is used. The point class of \(r_i z(v)\) is locally trivial, since the own period defect vanishes, the opposite defect dies in the unramified cubic extension, and good unramified conditions and bounded local zero cuts cover the rest. Thus its discrepancy from \(\psi y_i\) is in the bounded \(\Sha(A/M_i)[\phi]\). Kill this too. Multiplication by three of a representative of the descent can now be set equal to \(r_i z(v)\) by lifting the required geometric coboundary through multiplication by three. Use a geometric \(\psi\)-lift of a second coboundary to adjust a representative of \(h_i\). The resulting cocycles satisfy
+
+\begin{fitformula}
+   3Z_i=r_i z(v),\qquad \psi X_i=R_i Z_i,\qquad
+   Z_i\in Z^1(M_i,A[9]),\quad X_i\in Z^1(K,B_{\rm ell}[27]).
+\end{fitformula}
+
+The exponents follow from these equalities.
+
+Choose a lift \(\sigma\) of \(c_j\) fixing \(\mu_3\). It supplies the same three cosets on \(M_i/\mathbf Q\) and \(K/M_j\). The point discrepancy \(n_i Z_i-z(v')\) lifts through \(H^1(\mathbf Q,A[\phi])\). Its lift is unramified at the designated primes. Indeed on inertia both point classes vanish, by local triviality upstairs, unramifiedness of K and toricity of the rational term. A character into \(P_0\) with nonzero inertia cannot be a point coboundary there, since its period valuation is nonzero whereas an inertia coboundary has zero valuation. At good unramified places away from three use étaleness of the isogeny on the good models over the maximal unramified extension. The remaining character space has bounded dimension by the ray sequence. After killing this point discrepancy, note that \(n_i r_i z(v)=3z(v)+d\sum_{b=0}^2 z(v)(\sigma^b)=0\) as cocycles since \(\sigma\) acts trivially on \(A[3]\). The remaining discrepancy is a three-cocycle in degree one with trivial point class, costing at most \(\dim A(\mathbf Q)/3A(\mathbf Q)+2\). Impose \(n_i Z_i=z(v')\) exactly, and impose \(z(v)(\sigma)=0\). Each condition is taken on the tuple group. A homomorphism into a group of length b costs at most b on the input projection even in the absence of an additive lifting section.
+
+\subsection{B. Local checks and the sign of the coset change}\label{b.-local-checks-and-the-sign-of-the-coset-change}
+
+At an own position choose \(\tau\) lifting \(c_i\). The \(\psi\)-killed representative of \(t_i h_i\) is
+
+\begin{fitformula}
+ {}^\tau X_i-X_i-db_\tau,\qquad\psi b_\tau=Z_i(\tau).
+\end{fitformula}
+
+A replacement \(\tau\mapsto a\tau\), \(a\in\Gamma_K\), with \(b_{a\tau}=X_i(a)+a b_\tau\), gives the inner conjugate, hence the same Kummer class. At local Frobenius the reading has sign minus the valuation of \(Z_i(\tau)\), since the local coboundary point contributes a difference of equal valuations. Thus the discrepancy between all valuation readings and the actual chosen section of \(P\) uses one common point quotient \(A(K)/\psi B_{\rm ell}(K)\). It would not be enough to bound an independent point quotient at each position.
+
+At q on j, \(\tau\) lifts \(c_j\). Write \(g=\tau^{-1}\sigma\), \(p=Z_i(g)\), \(p'=Z_i(\tau^{-1}g\tau)\). Here g fixes \(K(\mu_3)\), and \(p'=p\bmod3\) by the rational triple identity. Use \(1+3U(a)\) for the actual action on ninth torsion over \(\mathbf Q(\mu_3)\). Use \(\delta_i={}^\sigma Z_i-Z_i\). On the second domains described below, \(Z_j\) includes the same combined \(J_{ji}\)-columns, so \(c_j^!X_i-\phi Z_j\) is \(\psi\)-killed. Its restriction reads the mixed three-class.
+
+In left-coset transfer, substituting \(\sigma^b=\tau^b(\tau^{-b}\sigma^b)\) adds the coboundary of \(C_B=\sum_{b=0}^2\tau^b X_i(\tau^{-b}\sigma^b)\) to local transfer. Directly modulo nine, using \(\tau^{-2}\sigma^2=\tau^{-1}g\tau g\),
+
+\begin{fitformula}
+ \psi C_B=\tau p+\tau^2(p'+(1+3U(g))p)
+   =3p+(p'-p)+3(2U(\tau)+U(g))p .
+\end{fitformula}
+
+On the other hand, \(\sigma^{-1}g\sigma=g^{-1}(\tau^{-1}g\tau)g\) gives \(\delta_i(g)=p'-p+3(U(\tau)+U(g))p\). Their difference is \(3p+3U(\tau)p\). Only \(3U(\tau)p\) has forced zero period because the actual period quotient is trivial. Subtracting the cyclotomic scalar here can spoil this. Local transfer on inertia returns \(3X_i(t)\), since each conjugate of a Tate point giving the coboundary has the same valuation and the inertia ratios are roots of unity detected by reduction. Therefore with the slot-scaled Kummer unit \(\kappa_q\), the mixed reading is
+
+\begin{fitformula}
+  \operatorname{read}_q\phi(Z_i-Z_j)(t)
+    +\kappa_q\operatorname{val}_A(3p+\delta_i(g)).
+\end{fitformula}
+
+The sign of the second term is positive. The two local formulas apply to the original \(Z_i\). A rational substitution below changes the reading formulas and need not preserve \(\psi X_i=R_i Z_i\).
+
+\subsection{C. A single integral completion and two domains}\label{c.-a-single-integral-completion-and-two-domains}
+
+The first input domains have bounded index by A. In the inverse image over \(\mathbf Z/27\), Smith form gives a free summand of bounded corank on each line. Choose idempotent projections \(\mathcal P_i\), choose tuple witnesses on a basis and always use the same integral combinations. For the mixed readings use a free summand in
+
+\begin{fitformula}
+ D_i=\operatorname{im}\mathcal P_i\cap J_{ji}^{-1}\operatorname{im}\mathcal P_j.
+\end{fitformula}
+
+Its corank is bounded by the sum of the two log-indices. The j-tuples for these columns are the already chosen tuples, combined by the integral \(J_{ji}\). Thus \(A_0 J\varepsilon=v'\) already before reducing modulo three. There is no stability assumption on a common subspace.
+
+Write M for the matrix of readers evaluated on x in ninths. Since \(M\bmod 3=A_0\mathcal P\), the matrix \(F=((M+A_0(1-\mathcal P))(J-I)-I)/3\) is well-defined modulo three on all columns. The padding gives zero in the own diagonal of \(B^t M\) and in the mixed evaluation of \(M(J-I)\) on \(D_i\) before division. Let Z read \(t_i h_i\) in thirds on its own line, P\textquotesingle{} the position-two reading of \(N_jh_i-x_jJ_{ji}\) on j. In the raw dual relation the L contribution vanishes in the own evaluation since the position-two reader kills \(u_i e_i\) and the opposite line. In the mixed evaluation it vanishes since \(u_i t_i x_j=0\). This does not require \([L,W]=0\). Expanding \(t_i^2h_j=N_i h_j-x_j-t_i x_j\), the two evaluations give, modulo bounded ranks,
+
+\begin{fitformula}
+ F_{\rm off}=H+Y-P',\qquad
+ Z=\operatorname{diag}(B^t F A_0+C^t A_0).
+\end{fitformula}
+
+The fixed trace identity \(A_0R^{-t} W^tB^t=HW^t\) removes the diagonal of F. Up to a fixed translation and bounded-rank traces the variable part is \(\operatorname{tr}W^t(ZR^{-t}+P'H)\). For the internal raw-to-normalized generator change put \(L'=(L+RLR)/2,\ D=R(L'-L)/2,\ e'=e+wD+3eDO\). Then \(L'=L+[R,D]\) and \(C'-C=BOD-DOB+\Phi(LD-DL')\), using \(3Uw=9e\Phi\) and \(Tw=3wR+9e(BO+\Phi L)\). This is a common translation because raw L was fixed. Bounded-rank changes in raw L can be absorbed first into the bounded relation group. The same L calculation with reversed generator convention would require opposite D.
+
+Now add \(r_i z(k_i)\) to \(Z_i\) inside the readings to force selected inertia at every q to be \(\xi_q(A_0\mathcal P)_{q,*}\) for a toric geometric root \(3\xi_q=z(e_q)(t_q)\). This is possible simultaneously because any residual difference at that position is toric and killed by three and the rational inertia coordinates are independent. The operation preserves the norm and triple and does not change \(\delta_i\) on \(\Gamma_{F_i}\). Let \(K_0\) be the whole matrix of these substitutions. The changes in Z and P\textquotesingle{} are
+
+\begin{fitformula}
+   \operatorname{diag}(B^t K_0),\qquad (K_0)_{\rm off}-(K_0)_{\rm diag}J .
+\end{fitformula}
+
+The second formula holds on the second domains. Extend the former P\textquotesingle{} arbitrarily and add the full displayed change. This avoids using an undefined mixed entry. Extend from the second domains only after the valid evaluations. On the entire test plane the total change is \(\operatorname{tr}W^t(K_0H-HK_0)=0\). Here W commutes with R and \(J^t\) because it preserves the lines and commutes with B. On the actual second domains \(A_0(1-J)=-1\) kills the first summand of the mixed formula at every opposite q. The extension discrepancy on missing inputs has bounded rank.
+
+\subsection{D. All inertia tables and reciprocity}\label{d.-all-inertia-tables-and-reciprocity}
+
+Before substitution the cut \(z(v)(\sigma)=0\) gives \(3\delta_i=0\) even on \(\Gamma_{M_i}\). On \(\Gamma_{F_i}\) this is a character into \(k^2\). On K the projection \(\phi\delta_i\) is a Kummer representative of \(u_i x_i\). At designated inertia the value of \(\delta_i\) is toric, and \(\phi\) is injective on this line. Thus the model for \(u_i x_i\) determines its whole designated inertia table up to bounded rank from the common point quotient, Y and the input projections. This remains true on \(\Gamma_{F_i}\) after substitution by the inner-coboundary observation.
+
+Use a fixed Kummer character with valuation one at each designated place in turn and zero at every other place outside a bounded class group background. Subtract this linear splitting applied to the inertia table. At good nonexceptional places the residual character is unramified since the restriction of \(Z_i\) upstairs comes from a point locally and K is unramified. The remaining ramification has bounded cardinality, so the space of these characters has bounded dimension by the ideal sequence of the fixed \(F_i\). Evaluation at all \(g=\tau^{-1}\sigma\), even when they are not Frobenii, has bounded rank. The splitting applied to a rank error preserves its bound by factoring on rows. This proves the fixed-plus-bounded-rank assertion for the mixed table.
+
+On \(\Gamma_{F_i}\) take fixed ninth Kummer lifts of the rational three-characters, using the same integral columns and a fixed background of class generators. Their action is scalar \(\chi_9 I\). The difference \(E=(Z_i-\widehat z)/3\) after substitution factors through the reduced integral summand and satisfies \(dE=-\mathcal A\smile z,\ \mathcal A=U-(\chi_9-1)I/3\). In the own reading the signed row \(\ell_q=-3\operatorname{val}_A\) with its slot unit has a fixed reduction \(\lambda_q\). Replacing it by a fixed lift costs at most nine choices per row. The reference reading after division is defined on every own column because \(B^t A_0\) is off-line.
+
+Take the fixed kernel and primitive data \(c_s,f_{uv},X_i(W)\) of XIII labels §4. Restrict W per curve by requiring each row of \(X_i(W)\) to lie in the reduction of the same retained summand for its line. In these coordinates the same primitives still satisfy \(df_{uv}=-\sum X_{sj}\lambda_{su}z_{jv}\smile c_s\), by linearity. The global 2-cocycle is
+
+\begin{fitformula}
+   \sum X_{sj}\lambda_{su} E_{ju}\smile c_s+\sum\mathcal A_{uv}\smile f_{uv}.
+\end{fitformula}
+
+Its differential cancels term by term. Use reciprocity for this sum only.
+
+\begin{itemize}
+\tightlist
+\item
+  At designated places subtract the unramified character whose Frobenius value is that of E. Its cup with each \(c_s\) extracts the selected value once. What remains of E is determined by the differential, inertia and zero Frobenius value. The local U tables have bounded possibilities per place. To count E on inertia use the exact norm on the modified Z. It gives \(({}^\sigma-1)\delta_i=z(\varepsilon)\) on \(\Gamma_{F_i}\), hence
+\end{itemize}
+
+\begin{fitformula}
+ {}^{\sigma^b}Z_i(t)=Z_i(t)+b\delta_i(t)+\tbinom b2 z(\varepsilon)(t),\qquad b=0,1,2 .
+\end{fitformula}
+
+Selected values use just one toric root per slot. For the conjugate positions above each real field, fix one complex conjugation \(\iota\) for that line. The identity \({}^\iota Z_i(g)=Z_i(g)+(\rho_A(g)-1)Z_i(\iota)\) uses a single additional row of ninth values on the chosen input basis. This suffices for all positions, using only the conjugation pair at inert slots. One tame generator suffices since the target affine group for inertia is a three-group. The tables being divided are now determined tables, and the number of possibilities is \(3^{O_K(m)}\). * At bounded background the character dimension is bounded, so E of given differential costs \(O_K(1)\) digits per column. Elsewhere good unramified data give zero. * At a moving bad place z vanishes on the retained columns. Now E and f are characters, with f and c unramified. The first term uses at most two outer products of the row \((\lambda_{su} c_s(\tau_w))_s\) and column data \((E_{ju}(t_w))_j\). Count these by rank over the full bounded support. The remaining term uses \(\mathcal A(t_w)=U(t_w)\) and the actual primitive value at the predetermined residue cycle. Keep the whole term. In Tate coordinates with width \(3h\), inertia on the ninth module gives \(\pm h\,t(-t_2,t_1)\) on division by three, where t is a toric generator expressed in the residual basis. A splitting extension if needed is unramified. The local section calculation of XIII labels §2 gives \(t=(0,1),(1,0),(1,\pm1)\) respectively at the divisors of \(T_0,l,Q_0\). In the last case the sign depends on the embedding and the chosen prime of the ideal \((A_c-\zeta_3 T_0)\). The three types are disjoint outside the modulus by primitivity, and h is the corresponding valuation. This is exactly the prescribed completely additive label on the surviving tests, with a common sign convention.
+
+A bounded number of rank-b matrices in sizes \(O(m)\) costs \(O_K(m)\) digits by rank factorization. The free summands used here are kernels of boundedly many integral rows. Each complement is specified by boundedly many additional columns. For each such choice take deterministic bases. There are \(3^{O_K(m)}\) allowable test domains because the same input summand is used on \textbf{all} rows of one line. Each domain loses \(O_K(m)\) scalar tests. Restore those coordinates freely on a fixed complement per domain. Thus on the original joint kernel there are at most \(3^{O_K(m)}\) error functionals altogether. This proves the transfer implication of XXI (14) with the inputs above, without requiring any common admissible subspace over all parameters.
+
+\subsection{E. Three attempted counterexamples}\label{e.-three-attempted-counterexamples}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  On \(M_m(k)\) let each row be restricted to a hyperplane. With one common hyperplane, a hidden error matrix must have all rows multiples of one covector. If the deleted covector can depend on the row, choose it equal to the corresponding row of an arbitrary error matrix, using any nonzero covector for a zero row. Every functional can then be hidden, giving \(3^{m^2}\) choices. The two integral cuts above forbid this dependence.
+\item
+  With a fixed coordinate functional on \(M_m(k)\), independent unrestricted basis changes in a large block can also have quadratic cost. For instance \(Q\mapsto\operatorname{tr}(PQ)\), \(P\in\operatorname{GL}_m(k)\), has distinct values as a linear functional for each P. One must transport the contraction coefficients contragrediently through an actual basis change and count only the choice of summand. This is why using a new unrecorded basis with the same numerical coefficients is invalid.
+\item
+  For \(m=2\bmod3\) the residual projection \(I+\mathbf 1\), with \(\mathbf 1\) the all-ones matrix, has corank one. The least lifts of \(2(I+\mathbf 1)\) differ from \(2I+2\mathbf 1\) by \(-3I\), producing full rank on division. Use the integral projection \(I-m^{-1}\mathbf 1\) instead.
+\end{enumerate}
+
+Run \texttt{python\ -B\ transfer23.py} from the manuscript directory. Exact output follows.
+
+\begin{verbatim}
+coset formula 59049 nonzero period 39366 wrong scalar subtraction 26244
+two-row annihilators, common and independent 33 81
+rank-one entrywise relift, carry rank 2
+rank-one entrywise relift, carry rank 5
+rank-one entrywise relift, carry rank 8
+rank-one entrywise relift, carry rank 11
+rank-one entrywise relift, carry rank 14
+\end{verbatim}
+
+The first check exhausts two toric row coordinates of \(U(\tau)\), all four entries of \(U(g)\), both entries of reduced p and of \((p'-p)/3\), and includes nonzero high digits. It compares direct left-coset expansion with conjugation and tests two unsafe deletions. These are algebraic controls and do not assert realization of each local tuple on a curve.
+
+\clearpage
+\section{Appendix A. Distribution of the complete additive label}\label{appendix-a.-distribution-of-the-complete-additive-label}
+
+This appendix proves the distribution statement separately from the arithmetic interpretation of the label. It includes the probability argument used for the type count. Section A.7 gives a smaller absolute support bound, independent of the main estimate.
+
+\subsection{A.1. Statement and order of choices}\label{a.1.-statement-and-order-of-choices}
+
+Let \(V\) be a fixed finite abelian group. Write \(\zeta^2+\zeta+1=0\), and let \(F,G\) on positive integers and \(H\) on nonzero integral ideals of \(\mathbf Z[\zeta]\) be completely additive, with values in V. Fix a finite Galois extension \(D/\mathbf Q\). Choose \(U\ge1\), a positive integer M divisible by every prime through 101, all primes dividing U and all ramified primes of D, and \(l_*\) a unit mod M. Further prime powers in M are allowed. For every \(x\in V\) suppose an element \(b_x\) of odd order in the derived subgroup of \(\operatorname{Gal}(D/\mathbf Q)\) satisfies
+
+\begin{fitformula}
+ F(p)=x\quad\text{for every }p\nmid M\text{ with }\mathrm{Frob}_p\in\mathrm{Cl}(b_x).
+\end{fitformula}
+
+The identity is allowed. Set
+
+\begin{fitformula}
+ z=(1-\zeta)T+9U^2l,\quad Q=N(z)/3=T^2+9U^2Tl+27U^4l^2,\quad
+ J=F(T)+G(l)+H((z)).
+\end{fitformula}
+
+\textbf{Proposition.} For all sufficiently large N there is a probability measure on positive coprime pairs \(T,l\) congruent to \(1,l_*\) modulo M, with fewer than 32000 prime factors of \(TlQ\) outside M counted with multiplicity, such that
+
+\begin{fitformula}
+  \max_{\eta\in\widehat V,\ \eta\ne1}|\mathbf E\,\eta(J)|\ll_{\rm data}(\log N)^{-9}.
+\end{fitformula}
+
+Any finite set of slopes \(l/T\) may be omitted. The constants and threshold can depend on all the fixed data. The measure is given by positive weights on representations and their pushforward to pairs. This makes no assertion for the uniform measure on curves of bounded height.
+
+In the application, choose the retained ordered list, embeddings, entire joint cup kernel, primitives and joint normal closure before applying this proposition. Outside M primitivity implies that a prime can divide at most one of \(T,l,Q\). At a divisor p of Q, the ratio \((T+9U^2l)/T\) is a primitive cube root mod p, so p splits in \(\mathbf Z[\zeta]\) and just the ideal with \(\zeta\) reducing to this ratio divides z, with multiplicity \(v_p(Q)\). This is why H is defined on ideals. The arithmetic comparison has to identify the total J on primitive pairs. The values on nonprimitive pairs in intermediate sums are formal extensions by additivity. No independence between these three contributions is assumed.
+
+\subsection{A.2. A centered prime weight on small progressions}\label{a.2.-a-centered-prime-weight-on-small-progressions}
+
+Adjoin \(\mu_M\) to D. Each \(b_x\) lifts trivially on the cyclotomic field by lifting a product of commutators. Its order is unchanged, and each new class maps into the required old class. In this paragraph D denotes this fixed enlarged field, \(\Gamma\) its Galois group and \(d_b=|\Gamma|1_{\mathrm{Cl}(b)}/|\mathrm{Cl}(b)|\). Write \(a_\eta(p)=\sum_x\eta(x)d_{b_x}(\mathrm{Frob}_p)\) on unramified primes, setting the weight to zero at the others.
+
+Call a cost small if at most \(S=\exp((\log\log X)^C)\), increasing C a bounded number of times. Suppose \(P\asymp\sqrt X\), with comparison constants fixed. On every subinterval of \((P,2P]\) and progression of small step h,
+
+\[
+ \sum_p a_\eta(p)\ll_{\rm data} P\exp(-c\sqrt{\log P})\qquad(\eta\ne1).
+ \tag{A1}
+\]
+
+Indeed the weight is a linear combination of \(d_b-d_1\). This difference is induced from the class function \(|\langle b\rangle|(1_b-1_1)\) on \(\langle b\rangle\) by counting conjugators. In its character expansion the trivial coefficient vanishes. The fixed-coset formula for each induced character sums the contributions from degree-one primes of \(L=D^{\langle b\rangle}\). Imposing a progression by Dirichlet orthogonality twists its finite Hecke character \(\psi\) by \(\chi\circ N_{L/\mathbf Q}\), with modulus norm \(O_D(h^{[L:\mathbf Q]})\). For large X a prime of the tag interval cannot divide h. Each twist remains nonreal since a lift of b to the absolute group as a product of commutators fixes L and every abelian extension of the rationals, and \(\psi(b)\) is nonreal. Higher residue degrees and prime powers cost \(O_D(\sqrt P\log^2 P)\) with logarithmic weights. The finite-character estimate below, partial summation and orthogonality prove (A1). For positive mass, the fixed-field prime ideal theorem in D gives the ordinary asymptotic for \(d_1\) on this interval. The same holds for \(d_b\) by subtracting the centered difference.
+
+\textbf{The exact Hecke estimate used.} Only finite-order nonreal characters with small finite modulus over a fixed field occur. This is the range of \href{https://arxiv.org/pdf/2209.11816v3\#page=9}{Kai, v3, Theorem 2.3.2} that is relevant here. We give a direct argument, since the unqualified statement for all unitary characters as defined in §2.1 would allow norm twists \((N\mathfrak a)^{it}\), \(t\ne0\), whose prime sums have a main term. We need no such statement.
+
+For a primitive finite character \(\xi\), put \(L_\xi(s)=L(s,\xi)\), \(B(t)=\log(3N\mathfrak q(3+|t|)^{[L:\mathbf Q]})\) for a modulus divisible by the conductor. From the completed logarithmic derivative and real part of its Hadamard constant in \href{https://arxiv.org/pdf/1502.05679\#page=7}{Zaman, §2, Lemma 2.2}, for \(1<\sigma\le2\) and nonprincipal \(\xi\),
+
+\begin{fitformula}
+ -\Re L'_\xi/L_\xi(\sigma+it)
+ \le O_L(B(t))-\sum_\rho\Re(\sigma+it-\rho)^{-1}.
+\end{fitformula}
+
+Use the primitive character associated with \(\xi^2\) as well. Missing Euler factors cost \(O_L(B(t))\). If \(\xi\) is nonreal both characters are nonprincipal. Apply \(3+4\cos u+\cos(2u)\ge0\) to the Euler sums for \(\zeta_L(\sigma), L_\xi(\sigma+it), L_{\xi^2}(\sigma+2it)\). At a zero \(\beta+it\) of \(L_\xi\) this gives
+
+\begin{fitformula}
+  4/(\sigma-\beta)\le 3/(\sigma-1)+O_L(B(t)).
+\end{fitformula}
+
+Taking \(\sigma=1+c_0/B(t)\) with \(c_0\) sufficiently small gives \(1-\beta\gg_L1/B(t)\). At \(2+it\) the derivative identity bounds \(\sum_\rho(1+(t-\Im\rho)^2)^{-1}\ll_L B(t)\). Subtract the identities at \(s=\sigma+it\) and \(2+it\). The far zeros with \(|t-\Im\rho|>1\) cost \(O_L(B(t))\) in absolute value after subtraction. The remaining \(O_L(B(t))\) zeros each cost \(O_L(B(t))\) in the half-width zero-free region. Hence the logarithmic derivative there is \(O_L(B(t)^2)\), including the imprimitive case.
+
+For completeness use truncated Perron at \(1+1/\log y\), height \(H_0=\exp(\sqrt{\log y})\), \(y\asymp P\) a half-integer. Grouped by norm the coefficients of the logarithmic derivative are bounded by \([L:\mathbf Q]\Lambda(n)\), since at a rational prime the sum of residue degrees is at most the degree. The truncation error is \(O_L(y\log^2 y/H_0)\) by summing the kernel bound \((y/n)^{1+1/\log y}\min(1,(H_0|\log(y/n)|)^{-1})\), using a harmonic sum near y. Since \(\log N\mathfrak q=o(\sqrt{\log y})\), shift to \(1-c_1/\sqrt{\log y}\) in the indicated region. Integrating the derivative bound against \(y^s/s\) gives \(O_L(y\exp(-c_2\sqrt{\log y}))\) after absorbing powers of \(\log y\). This proves the estimate required for (A1).
+
+\subsection{A.3. Small correlations with ordinary quadratics}\label{a.3.-small-correlations-with-ordinary-quadratics}
+
+On \(I=(X,2X]\) take
+
+\begin{fitformula}
+ f(t)=\sum_{pm=t,\ P<p\le2P} a_\eta(p)b(m),\qquad |b(m)|\le1,\quad \eta\ne1.
+\end{fitformula}
+
+This is bounded by a data-dependent constant since there are boundedly many possible tags dividing t. All ensuing estimates are uniform in b. Fixing m in a sum over any small-step subprogression of I leaves p in an interval and at most one class of small modulus. Thus (A1) yields
+
+\[
+ \left|\sum_{t\in\mathcal P} f(t)\right|\ll X\exp(-c\sqrt{\log X}).
+ \tag{A2}
+\]
+
+For each small S, for sufficiently large X, no sum on such a progression against \(e(\alpha t^2+\beta t)\), \(e(x)=\exp(2\pi i x)\), reaches \(X/S\). To see this remove the congruence by Fourier expansion of total absolute coefficient mass one, changing \(\beta\) and leaving an interval. Apply Cauchy--Schwarz to remove b and expand the square. With \(Y'=X/P\asymp P\), at least \(P^2/S\) pairs \(p,p'\) then give a quadratic sum of length \(O(Y')\) on an interval in \(m\asymp Y'\), of magnitude at least \(Y'/S\), enlarging S here and below. Its coefficients are \(A=\alpha(p^2-p'^2), B=\beta(p-p')\).
+
+Squaring again and summing each linear difference by the geometric progression bound produces \(Y'/S\) distinct shifts h with \(\|2Ah\|\le S/Y'\). Two close shifts give a positive small u with centered residue \(\gamma=2uA\bmod1\) of size at most \(S/Y'\). At all good shifts \(\|\gamma h\|\le S^2/Y'\). There are \(O(S)\) possible nearest integers, so two shifts with the same nearest integer are separated by \(\gg Y'/S^2\). Hence \(\|2uA\|\le S/(Y')^2\) after enlargement. Splitting modulo \(q=2u\), the remaining quadratic factor has small total variation. Partial summation and the geometric bound give \(\|q B\|\le S/Y'\).
+
+Fix \(q,p'\) by pigeonhole. At least \(P/S\) integers p satisfy \(\|c_j(p^j-p'^j)\|\le S/(Y')^j\) for \(j=1,2\), \(c_1=q\beta,\ c_2=q\alpha\). In one cluster of length \(P/S^3\) retain \(\gg P/S^4\) such p. Subtract the equations for a base point \(p_0\) from the others. For each j the fractions with numerators the corresponding differences of nearest integers and denominators \(p^j-p_0^j\) all coincide, since their cross-product error is \(O(S^{-2}(P/Y')^j)<1\). This clustering is essential at the balanced length. Three cluster members \(p_1,p_1+h,p_1+k\) exist with \(0<h<k\ll S\) by density. The reduced denominators divide h for \(j=1\) and \(hk(k-h)\) for \(j=2\), by taking differences and eliminating \(2p_1\). A member at distance \(\gg P/S^4\) from the base therefore gives approximations to \(c_j\) with small denominators and error at most \(S/X^j\) after enlargement. Splitting by a small common denominator and partial summation contradict (A2).
+
+\subsection{A.4. From the four-variable theorem to a quadratic}\label{a.4.-from-the-four-variable-theorem-to-a-quadratic}
+
+We prove \(\|f\|_{U^3(I)}\ll_A(\log X)^{-A}\) for each fixed A. We use \href{https://arxiv.org/pdf/2402.17994v3\#page=1}{Leng--Sah--Sawhney v3, Definition 1.1 and Theorem 1.2} for \(s=2\), in the interval formulation spelling out the polynomial sequence in \href{https://arxiv.org/pdf/2610.03707v2\#page=8}{Teräväinen v2, Lemma 3.9}. The other quantitative input is \href{https://arxiv.org/pdf/2312.10772v5\#page=5}{Leng v5, Theorem 4} for a box of four variables, filtration degree four and nilpotency step two. We use the binomial coefficient convention in Definitions 2.2 and 2.5, and sizes in Definition 2.12. In Definition 2.2 the printed display uses an inequality sign in defining the smoothness norm. We use the weighted supremum itself, as in the application of this theorem to the horizontal system in \href{https://arxiv.org/pdf/2610.03707v2\#page=13}{Teräväinen v2, proof of Theorem 3.13}.
+
+Failure of the claim, after scaling f by a fixed constant, gives correlation at least \(X/S\) with a bounded nilsequence \(F_0(g(t)\Lambda)\) on a nilmanifold \(G/\Lambda\) of degree at most two. The dimension is \((\log\log X)^{O_A(1)}\), and complexity and Lipschitz costs are small. All costs below involving products of small factors over polynomially many coordinates in the dimension stay small. Translate the interval back to its actual location. The second filtration group \(G_2\) is central and contains all commutators. In adapted exponential coordinates
+
+\begin{fitformula}
+ \log g(t)=v_0+t v_1+t^2v_2,\qquad v_2\in\log G_2
+\end{fitformula}
+
+by the degree-two Taylor expansion and the two-step group law. Right multiplication by a constant lattice element allows bounded \(g(0)\).
+
+Use product Fejér approximation on the central torus \(G_2/(G_2\cap\Lambda)\) to select one frequency \(\xi\) retaining correlation \(X/S\). Indeed a cutoff L gives uniform error at most \(S\dim(G)\log(2L)/L\) by the Lipschitz bound, with at most \((2L+1)^{\dim G}\) terms. Taking L sufficiently large but still small suffices. Each component is bounded and has small Lipschitz norm by centrality and right invariance. Write \(F_1\) for the selected component. Its restriction frequency on the commutator has small Lipschitz size also in the ambient quotient metric of Leng\textquotesingle s Definition 2.12. Choose a bounded fundamental representative u with \(|F_1(u\Lambda)|\ge1/S\) and compare \(F_1(uz\Lambda)\) at two central points z. Left multiplication by u has small Lipschitz constant by conjugating short right-invariant increments with the two-step group law.
+
+If \(\xi\) is zero on commutators put \(H_*=G\) and use the empty system below. Otherwise open the convolution. Tile \(p\asymp P,m\asymp Y'\) by squares of side \(\lfloor P/L\rfloor\) with another sufficiently large small L. Cells meeting the hyperbolic or range boundaries cost \(O_{\rm data}(X/L+\sqrt X)\) by monotonicity. One full square has inverse-small normalized correlation. Extend the prime coefficients by zero on nonprimes. Cauchy--Schwarz twice removes the two bounded coefficients and gives a box average of inverse-small magnitude for
+
+\begin{fitformula}
+ F_1(g(pm))\overline{F_1(g(p'm))}\,
+ \overline{F_1(g(pm'))}F_1(g(p'm')) .
+\end{fitformula}
+
+Cosets are suppressed. These are now four full integer intervals. On \(G^4\) give layer j the subgroup \((G_{\lceil j/2\rceil})^4\), for \(1\le j\le4\). This is a degree-four filtration, with adapted product basis reordered by layers. The log polynomials have degree at most two in the first layer and four in the central layer, hence are polynomial in this filtration by the two-step group law. The lower-central frequency is \((\xi,-\xi,-\xi,\xi)\) on \([G,G]^4\) and is nonzero there.
+
+Leng\textquotesingle s short-side alternative is impossible because the side grows by a power whereas theorem losses are small. Restrict the horizontal rows given by the theorem to the first factor, obtaining integral linear rows \(A_i\) in Lie coordinates. They kill brackets. Let \(H_*\) have Lie algebra their common real kernel. Embedding this subgroup in the first factor shows \(\xi([H_*,H_*])=0\). This uses the \textbf{whole} horizontal system. Further,
+
+\[
+ \|24 A_i(v_j)\|_{\mathbf R/\mathbf Z}\le S/X^j,\qquad j=1,2.
+ \tag{A3}
+\]
+
+Indeed multiply by \(4!\) to clear the denominators of the multi-binomial coefficients of total degree at most four. Undo the translations of the box, whose sizes relative to the side are small. Each degree-j-in-each-axis coefficient of the mixed monomials \(pm,p^2m^2\) then has the stated bound. Only the first factor contributes to those monomials.
+
+For each j, use independent rows of \(24A_i\) on \(\log G_j\) and invert a nonsingular column minor. Applying this inverse to the nearest integers in (A3) and to the errors gives \(w_j,r_j\in\log G_j\) with small common denominator for \(w_j\), size \(\le S/X^j\) for \(r_j\), and \(v_j-w_j-r_j\in\log H_*\). This last condition follows for dependent rows by real linearity. Determinant costs are small by the dimension bound. Set
+
+\begin{fitformula}
+ \epsilon(t)=\exp(v_0+t r_1+t^2r_2),\quad
+ \gamma(t)=\exp(tw_1+t^2w_2),\qquad
+ h(t)=\epsilon(t)^{-1}g(t)\gamma(t)^{-1}.
+\end{fitformula}
+
+Then \(h(t)\in H_*\) and its logarithm is quadratic, because all degree-two terms are central and all brackets are killed by the rows. The left factor has small-size coordinates and increments \(O(S/X)\). The right coset \(\gamma(t)\Lambda\) has small integer period, by clearing denominators in second-kind coordinates of \(\gamma(t)^{-1}\gamma(t+q)\), whose polynomial terms all contain q. The numerators need no size bound. On each residue choose a bounded representative \(\gamma_0\) with small denominators by reducing noncentral coordinates first. Freeze the left factor on sufficiently short intervals, at small relative loss by right invariance. Some subprogression retains correlation \(X/S\) with \(F_1(\epsilon_0 h(t)\gamma_0\Lambda)\).
+
+Choose a small-height integral basis \(b_i\) of the real subspace \(\log H_*\) by minors. Choose a small positive integer q with \(\gamma_0^{-1}\exp(qb_i)\gamma_0\in\Lambda\) for all i by clearing the two-step denominators. The function
+
+\begin{fitformula}
+  u\longmapsto F_1\bigl(\epsilon_0\exp(\textstyle\sum_i u_i q b_i)\gamma_0\Lambda\bigr)
+\end{fitformula}
+
+is periodic of period one in each variable. Moving an increment to the right costs only a half-bracket in \(\log[H_*,H_*]\), invisible to the real frequency there. The conjugation by \(\gamma_0\) is required. On the unit cube the Lipschitz bound is small by the group law. A second product Fejér approximation therefore gives an ordinary quadratic phase with inverse-small correlation on the selected subprogression, contradicting A.3.
+
+\subsection{A.5. The positive measure}\label{a.5.-the-positive-measure}
+
+Set \(R=\lfloor(\log N)^{100}\rfloor,\ Y=NR,\ P=\lfloor\sqrt Y\rfloor\), and \(\delta=1/4000\). For \(R<j\le2R\) choose
+
+\begin{fitformula}
+ D_j=3U^2 Mj,\quad C_j=1+100D_j,\quad\theta_j=C_j-D_j\zeta .
+\end{fitformula}
+
+Multiplication by \(\theta_j\) on \(z_0=(1-\zeta)T_0+9U^2l_0\) transforms integer pairs \((T_0,l_0)\in(N,2N]^2\) by the two respective rows
+
+\begin{fitformula}
+ (C_j+2D_j,9U^2D_j),\qquad (-D_j/(3U^2),C_j-D_j).
+\end{fitformula}
+
+These give \(T_j,l_j\asymp_{\rm data}Y\) and preserve the pair modulo M. Their determinant is \(h_j=N(\theta_j)\) and \(Q_j=h_jQ_0\). Within either row family slopes are strictly monotone, and the two families have opposite signs. Thus for two different j all four rows are pairwise independent.
+
+Sieve \(h_j\) to avoid primes through \(R^\delta\) outside M. Let L be the number of survivors. For each survivor and prime \(P<p\le 2P\) with weight \(\sum_x d_{b_x}(\mathrm{Frob}_p)>0\), require \(p\mid T_j\), the two prescribed congruences on \((T_0,l_0)\), and avoidance of primes through \(N^\delta\) outside M by \(T_jl_jQ_0\). Count with this weight, once per representation including its choice of p. The tag line has density \(1/p\) since \(p>h_j\). This condition is independent under CRT of all sieve conditions. The tag may divide the cofactor.
+
+The fraction \(\nu_t\) forbidden by one sieving prime t is at most \(2/t\) for j since \(h_j\) is quadratic with constant one. For the box it is at most \(4/t\). Both rows are nonzero modulo t even when \(t\mid h_j\), by the off-diagonal coefficients or reduction to identity. \(Q_0\) is monic in \(T_0\). At scale \(Z=R,N\) take bands \((\sqrt y,y]\) with \(y=Z^{\delta/2^i},\ i\ge0\). The sum of the forbidden fractions in a band is at most 54 by partial summation from the elementary bound \(\pi(x)\le10x/\log x\) for \(x\ge10\), since \(40(1/\log y+\log2)<54\) for \(y>101\).
+
+In band i use Bonferroni upper and lower polynomials \(U_i,L_i\) of lengths \(400+2i,401+2i\). A pointwise minorant for avoidance is
+
+\begin{fitformula}
+ \prod_i U_i-\sum_i(U_i-L_i)\prod_{k\ne i}U_k
+\end{fitformula}
+
+by telescoping with nonnegative upper polynomials. In the independent density model each no-hit probability is at least \(e^{-108}\). The relative deficiency from the product of upper expectations is at most \(\sum_{i\ge0}e^{108}54^{401+2i}/(401+2i)!<1/2\), by the factorial lower bound and successive ratios below 0.019. The main density is thus \(\gg(\log Z)^{-4}\) by Mertens. Each term of the minorant has squarefree modulus \(d\le Z^{806/4000}\), since \(\sum_i(401+2i)2^{-i}=806\), with multiplicity \(O(1+\log\log Z)\).
+
+The integer counting error for j is \(O(d)\) per term. The box has period \(Mpd<N\) eventually. Counting full residue pairs gives per-term error relative to \(N^2/(M^2p)\) at most \(O(Mpd/N)\), even on replacing the hit density by one. Summing costs \(O_M((1+\log\log N)P N^{1612/4000-1})=N^{-0.097+o(1)}\). Using lengths \(500+2i,501+2i\) with this tag would instead give \(N^{0.003+o(1)}\), insufficient by this calculation. No prime theorem at the sieve moduli is being invoked.
+
+Thus \(L\gg R/\log^4R\), and A.2 gives total positive mass \(\gg_{\rm data} LN^2/\log^5 N\). Delete nonprimitive output pairs and finitely many excluded slopes. A common prime divisor exceeds \(N^\delta\), each output determines the input at fixed j, and the total tag weight of an output per j is bounded. These deletions cost \(O_{\rm data}(L Y^2 N^{-\delta}+LY)\). Since \(T_jl_jQ_0<N^5,\ h_j<R^3\) eventually, the surviving support has fewer than \(8/\delta\) prime factors counted with multiplicity outside M.
+
+\subsection{A.6. Cancellation and collisions}\label{a.6.-cancellation-and-collisions}
+
+Let \(\rho\) be the single-integer avoidance indicator for the box sieve. Before the negligible deletions the nontrivial signed mass equals
+
+\begin{fitformula}
+ \sum_{(T_0,l_0)\in (N,2N]^2}
+  1_{\rm CRT}\rho(Q_0)\eta(H((z_0)))
+  \sum_{j\ {\rm surviving}}
+     \eta(H((\theta_j))) f(T_j)\rho(l_j)\eta(G(l_j)),
+ \qquad b(m)=\rho(m)\eta(F(m)).
+\end{fitformula}
+
+Here \((z_j)=(\theta_j)(z_0)\) as ideals, and \(p>N^\delta\) so \(\rho(pm)=\rho(m)\). Complete additivity suffices even for repeated primes. The CRT and \(Q_0\) weights are common to all rotations and removed together by Cauchy--Schwarz. In the resulting square the diagonal costs \(O_{\rm data}(LN^2)\).
+
+For each off-diagonal sum, split the first row range into boundedly many dyadic pieces \(I=(X,2X]\) with \(X\asymp_{\rm data}Y\). Embed in a prime cyclic group of order between \(C Y\) and \(2C Y\), with C fixed large enough to contain the integer ranges without reduction and to exceed eight times every interval length in units of Y. All determinants are nonzero modulo this prime since they are \(O_{\rm data}(R^2)\). Extend functions by zero on the remaining residues. The cyclic \(U^3\) norm of the first function is bounded by its interval norm by the definition in A.4. Fourier expansion of the two box cutoffs costs \(O(\log^2 N)\) in absolute coefficient mass. Absorb each linear phase into two of the other forms by linear independence. Three Cauchy--Schwarz steps, shifting successively along the kernels of the other three forms, bound the normalized average by a fixed constant times the first \(U^3\) norm. Indeed each shift induces an independent uniform shift on the first form, while eliminating the factors of the corresponding other form. Restoring volume costs \(O_{\rm data}(R^2N^2)\). Taking \(A=230\) in A.4 yields \(O_{\rm data}(N^2\log^{-28}N)\) per off-diagonal sum.
+
+After taking square roots and dividing by the positive mass the normalized bound is
+
+\begin{fitformula}
+ \ll_{\rm data} \log^5 N/\sqrt L+\log^{-9}N+
+                 \log^5 N(R^2N^{-\delta}+R/N)
+       \ll_{\rm data}\log^{-9}N .
+\end{fitformula}
+
+This proves the proposition. Independent draws from this measure give by character orthogonality
+
+\begin{fitformula}
+ \Pr[J=J']=|V|^{-1}\sum_{\eta\in\widehat V}|\mathbf E\eta(J)|^2
+           =|V|^{-1}+O_{\rm data}(\log^{-18}N).
+\end{fitformula}
+
+Take N last to obtain at most \(2/|V|\). For a finite number of lists at a fixed size one can take the maximum of their thresholds. No uniformity in a growing test field is used.
+
+For any two variables \(J,Z\) on this measure, suppose at most D values of J are possible for each value of Z. By Cauchy--Schwarz on each column of the joint mass matrix,
+
+\begin{fitformula}
+ \operatorname{Col}(Z)\le D\sum_{j,z}\Pr[J=j,Z=z]^2\le D\operatorname{Col}(J).
+\end{fitformula}
+
+Apply this once for the whole trace via its error set and once more for the possible traces of a single unmarked top type. Each upper bound enters to the first power. For a further mark taking at most H values with probabilities \(p_i\), the conditional top collision rates \(c_i\) satisfy \(\sum_i p_i^2c_i\le\operatorname{Col}(\mathrm{top})\), \(\sum_i p_i^2\ge1/H\). Some fiber thus contains at least \(1/(H\operatorname{Col}(\mathrm{top}))\) types. This deduction requires a joint error bound for the whole functional.
+
+\subsection{A.7. Optional strengthening to at most 211 extra factors}\label{a.7.-optional-strengthening-to-at-most-211-extra-factors}
+
+Here one may enlarge M to include all primes below a sufficiently large \textbf{absolute} constant, keeping the original congruences and choosing unit residues of l for which Q is also a unit at the added primes. There are at most two excluded residues at each such prime. Thus no new outside prime is being hidden in M. The modified support bound applies to the original count outside the original M as well. All newly included primes may be fixed before the parameters vary.
+
+Use cutoff exponents \(\delta_1=20/281\) for j and \(\delta_2=10/521\) for the box. Choose the constant above sufficiently large that every nonempty band of sieving primes has \(\sum\nu_t\le 3/2\) on j and \(\le3\) on the box, and each \(\nu_t\le 0.005\). This follows from Mertens\textquotesingle{} formula \(\sum_{\sqrt y<t\le y,\ t\ {\rm prime}}1/t=\log2+o(1)\). For each sieve use upper and lower lengths \(b+2i,b+1+2i\), with \(b=4,10\) respectively. With \(\lambda=3/2,3\) the respective bounds for a band, the relative deficiency is at most
+
+\begin{fitformula}
+ \sum_{i\ge0} e^{1.01\lambda}\lambda^{b+1+2i}/(b+1+2i)!
+ \le \frac{e^{1.01\lambda}\lambda^{b+1}}{(b+1)!}
+      \left(1-\frac{\lambda^2}{(b+2)(b+3)}\right)^{-1}.
+\end{fitformula}
+
+These two bounds are below 0.32 and 0.11 respectively. The largest moduli are \(R^{14\delta_1}\) and \(N^{26\delta_2}\).
+
+Keep the number of hit residues in the CRT errors. In one variable a squarefree d imposes at most \(2^{\omega(d)}\) residues, so the summed absolute error is \(R^{14\delta_1+o(1)}=o(R/\log^4 R)\). In two variables a term has at most \(4^{\omega(d)}d\) hit pairs modulo d and exactly p pairs on the tag line. Modulo M the input pair is fixed. The period \(Mpd\) is less than N since \(1/2+26\delta_2<1\). Each allowed pair has error \(O(N/(Mpd))\) in the box. This costs \(O_M(4^{\omega(d)}N)\) per term in absolute value, or \(N^{-1/2+26\delta_2+o(1)}\) in total relative to \(N^2/(M^2p)\). Here \(c^{\omega(d)}\ll_{\varepsilon,c}d^\varepsilon\) by separating finitely many small primes. The multiplicities of the sieve polynomials are still subpower. Thus the same mass and Fourier arguments hold, with \(N^{-\delta_2}\) in the deletion bound.
+
+Finally remove the chosen tag once. The remaining \(T_jl_jQ_0/p\) is \(O_{\rm data}(N^{7/2}R^{3/2})\) and all its prime factors outside M exceed \(N^{\delta_2}\), giving at most 182 of them since \(3.5/\delta_2=182.35\). The factor \(h_j=O_{\rm data}(R^2)\) contributes at most 28 since \(2/\delta_1=28.1\). Restoring the one tag gives \(1+182+28=211\), counting all multiplicities. No claim of optimality is made.
+
+\end{document}

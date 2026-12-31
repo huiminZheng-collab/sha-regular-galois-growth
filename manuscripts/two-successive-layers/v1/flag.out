@@ -1,0 +1,7 @@
+(p,q,h) rank_h_count stabilizer_size flag_pair_orbits
+(1, 1, 0) 1 4 5
+(1, 2, 0) 1 96 6
+(2, 1, 0) 1 96 6
+(1, 1, 1) 32 72 237
+(2, 2, 0) 1 2304 24
+negative control: shift commutes with the identity only test, commuting dimension 2 of 4

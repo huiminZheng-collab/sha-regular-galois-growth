@@ -1,0 +1,9 @@
+rational primes U,V [43, 1153] [104119, 48907]
+field 0 unit witness 43 (6, 1, 36)
+dummy 421 (3, 2, 4) first generator (1, 0, 2) own vector (2, 2, 0) selected root 94898 xi 83576
+field 1 unit witness 19 (11, 7, 1)
+dummy 8839 (6, 8, 9) first generator (2, 1, 6) own vector (0, 1, 0) selected root 22407 xi 47017
+first by second [[1,1],[2,1]], all reverse, first-first and distinct second-second zero
+T0=1 l= 10059148909 a= 222535484973385920622 b= 408163394423726636989426311049439029563556486831188794832661 Q= 16507347357446690292169129348703956929169
+bound on extra prime factors with multiplicity 134
+both curves semistable by discriminant and c4. No top label or Sha calculation.
