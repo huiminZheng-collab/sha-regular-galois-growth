@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in,a4paper]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Recovering generators and polynomial labels from finite group actions},pdfauthor={Anonymous review draft}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbf F}
+\newcommand{\zz}{\mathbf Z}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\wt}{\widetilde}
+\newcommand{\Qmod}{Q}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\cok}{\operatorname{coker}}
+\newcommand{\dist}{\partial}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks
+\title{Recovering generators and polynomial labels\\from finite group actions under length errors}
+\author{Anonymous review draft}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a family of actions of $C_3^2$ on finite abelian groups of exponent nine and their lifts to exponent 27. An observation can differ from a model by a zigzag of equivariant maps of total kernel and cokernel length at most $D$. The acting group comes without an ordered basis. A scalar summand of width $q>6D$ determines the original basis and two scalar shifts. Multiplicity $b>8D$ then determines three ordered irreducible polynomials of arbitrary common degree. The tests use the image lengths of matrices with at most eight columns. We construct a single quotient of loss $b$ that admits every polynomial of the given degree on the first edge, and a quotient of loss $q$ on which the basis can be ambiguous. At exponent 27 we give corresponding estimates and quotient constructions with fixed last coefficient zero. The linear orders in $b$ and $q$ are sharp. The numerical constants need not be optimal.
+\end{abstract}
+
+\section{Models and statements}
+Write $k=\F_3$ and $G=C_3^2$. An ordered generating pair will be called a frame. A finite module here means a finite abelian group killed by $9$ or $27$, with a $G$-action by additive automorphisms. We use length $\ell A=\log_3|A|$. For a fixed identification of the acting groups set
+\[
+ \cost(f)=\ell\ker f+\ell\cok f,\qquad
+ \dist(A,B)=\min_{\text{equivariant zigzags }A\leadsto B}\sum_f\cost(f).
+\]
+The maps can point either way. At a given exponent we use modules killed by that exponent. We minimize also over identifications for the distance $\dist_{\rm un}$ between actions with unnamed generators. An explanation of an observation $Z$ consists of a model built in some frame of its acting group and a path of cost at most $D$ to $Z$. This is a \emph{one-sided} error budget. Two explanations of the same observation need only give a path of cost at most $2D$ between the exact models. The observation includes the action. No form, splitting, or system of generators on the additive group is supplied.
+
+\subsection{The four grades}
+Take $e\ge2$, $b,q\ge1$, $r=be+q$ and $m=4r$. A pair of matrices $A_1,A_2$ on $k^m$ sends each grade $i$ to the sum of the grades strictly above $i$ in the order $0,1,2,3$, each grade having dimension $r$. Thus the matrices are strictly block lower triangular on columns. On each adjacent edge $i\to i+1$ require the two arrows to be simultaneously equivalent, by invertible changes on the source and target, to
+\begin{equation}\label{edge}
+ (I_r,\ C(f_i)^{\oplus b}\oplus\gamma_i I_q),\qquad
+ (\gamma_0,\gamma_1,\gamma_2)=(0,1,1).
+\end{equation}
+These equivalences are required separately on each edge. The $f_i$ are monic irreducibles of degree $e$ over $k$, with repetitions allowed. We take $C(f)$ to represent multiplication by $z$ in ascending powers modulo $f$. The jumps over one or more intermediate grades are arbitrary.
+
+A color $\beta=(\beta_1,\beta_2)\in k^2$ specifies two scalar shifts. Define
+\[
+ L_i=\diag(\beta_i I+A_i,\beta_i I+A_i^t),\qquad L=\diag(L_1,L_2).
+\]
+Use positions $1+,1-,2+,2-$ of dimension $m$. Call the first and second pairs of positions the two lines. Put
+\[
+ R=\diag(I,-I,-I,I),\quad O=\begin{pmatrix}0&I_{2m}\\I_{2m}&0\end{pmatrix},
+ \quad B=R+O,\quad \Phi=-BO.
+\]
+Thus $RO=-OR$, $B^2=2I$ and $\Phi^{-1}=(-I+RO)/2$. In the construction frame $(x,y)$ let $t_1=x-1$, $t_2=y-1$, $u_i=t_{3-i}$. On generator rows $\T,\U$ apply $t_i,u_i$ respectively to columns indexed by line $i$. They are columnwise conventions. For instance $\T(EO)=(\U E)O$.
+
+\subsection{The two presentations}
+The exponent-nine module $Q(L)$ has independent additive generator rows $E,W,Z_0$, each of width $4m$, of respective orders $9,9,3$. Set
+\begin{equation}\label{low}
+\begin{array}{lll}
+ \T E=3EB+3WL,&\T W=3WR,&\T Z_0=0,\\
+ \U E=W,&\U W=Z_0,&\U Z_0=-3W .
+\end{array}
+\end{equation}
+At exponent 27 take an arbitrary $4m$ by $4m$ matrix $C$ over $k$. The independent rows for $M(L,C)$ are $E,W,Z_0-3E\Phi$, of orders $27,9,3$. Use
+\begin{equation}\label{high}
+\begin{aligned}
+ \T E&=3EB+3WL+9EC,&\U E&=W,\\
+ \T W&=3WR+9E(BO+\Phi L),&\U W&=Z_0,\\
+ \T Z_0&=9E\Phi R,&\U Z_0&=-3W-9E\Phi .
+\end{aligned}
+\end{equation}
+A matrix over $k$ in these formulas acts on a row killed by three. The relation $3Z_0=9E\Phi$ is essential. We have $M(L,C)/9M(L,C)=Q(L)$.
+
+To check \eqref{high}, the differences preserve the additive relations, including $3Z_0=9E\Phi$. The mixed products in either order on $E,W,Z_0$ are $3WR+9E(BO+\Phi L)$, $9E\Phi R$, and zero. On $E$ the square and cube of the own difference are $9EBR+3WO$ and $-9EB$. The opposite square and cube are given by the second column of \eqref{high}. Hence each difference $t$ satisfies $t^3+3t^2+3t=0$ on $E$ and therefore on all its translates, which span. This also verifies \eqref{low} by reduction. The first relation of \eqref{low}, with $W=\U E$, presents $Q(L)$ over $(\zz/9)[G]$. Indeed $t_i E_i$ is a triple, so $t_i^3E_i=0$ by the cubic identity. Applying $t_i^2$ to that first relation gives $3Z_{0,3-i}=0$ for $Z_0=\U^2 E$. Applying $u_i$ once and twice and using the opposite cubic gives all the displayed rules. Thus the relations span at most the asserted length, attained by the independent additive generators.
+
+\begin{theorem}\label{main}
+For the families above, the following table gives sufficient conditions on the one-sided error and examples of ambiguity. The spectral test takes the correct frame and color as input. Combining both tests recovers everything.
+\[
+\begin{array}{lcc}
+\toprule
+ \text{data} &\text{sufficient}&\text{examples of failure}\\
+\midrule
+ Q\text{ frame and color}&q>6D&D=q\\
+ Q\text{ ordered polynomial triple}&b>8D&D=b\\
+ M\text{ frame and color}&q>12D&D=3q\\
+ M\text{ ordered polynomial triple}&b>15D&D=2b\\
+\bottomrule
+\end{array}
+\]
+The recovery rules commute with isomorphisms of actions and require no prior values of the size parameters or the error. In the first and third rows the action is then faithful and its normalizer in the additive automorphism group equals its centralizer. In the spectral failure examples the last two labels are fixed and all monic irreducibles of degree $e$ work as first label for a single quotient. In the frame failure examples one can arrange a noncentral normalizer for every even $e$. The examples at exponent 27 have $C=0$.
+\end{theorem}
+
+\section{Length and simultaneous comparisons}
+The path convention is a special case of the weighted path metrics in \cite[Definition 3.7 and Lemma 3.8]{bss}. A useful normalization for finite modules is
+\begin{equation}\label{distance}
+ \dist(A,B)=\ell A+\ell B-2\max\{\ell U: U\text{ is a subquotient of both }A,B\}.
+\end{equation}
+A common subquotient gives the corresponding path through two submodules. For the converse, represent each arrow by its graph with projections to the endpoints. Compose spans by fiber products over each successive middle module. For spans $A\leftarrow S\to B\leftarrow T\to C$, the map $S\times_B T\to S$ has kernel equal to that of $T\to B$ and cokernel embedding in the cokernel of $T\to B$. By subadditivity for composition the two new projection costs sum to at most the old total. Passing to the image in $A\oplus C$ can only lower it. A final relation $H\subset A\oplus B$ identifies the quotients of its two projection images by $H\cap A$ and $H\cap B$ respectively. For this common quotient $U$, the sum of the projection costs is $\ell A+\ell B-2\ell U$, proving \eqref{distance}. In particular the distance between modules of equal length is even. Dualizing by $\operatorname{Hom}(-,\mathbf Q/\zz)$ with $g$ acting by precomposition with $g$ preserves distance by exactness and commutativity of $G$.
+
+\begin{lemma}\label{scores}
+For any $l$ by $n$ matrix over $(\zz/9)[G]$, score its evaluation on a module by the length of the image. Along a path of cost $D$ between exponent-nine modules the difference of two scores of this shape changes by at most $\max(l,n)D$. The same holds for differences of maxima or minima over fixed nonempty collections of scores. On exponent-27 modules first reduced modulo nine multiples the corresponding bound is $(l+n)D$.
+\end{lemma}
+\begin{proof}
+A quotient by length $p$ changes every score by an amount in $[-lp,0]$, since projection is surjective on images. Inclusion of colength $c$ changes every score by an amount in $[0,nc]$, by adding inputs. The interval width controls the change of a difference. These intervals persist for maxima and minima. Factor each map through its image and reverse the intervals for backwards steps. Under reduction modulo nine multiples, quotients still cost at most $p$, while an inclusion induces a map with kernel and cokernel of lengths at most $c$ each, by the multiplication-by-nine exact sequence. Its interval is therefore $[-lc,nc]$.
+\end{proof}
+
+We allow coefficients at algebraic spectral points. For each finite residue extension use the ring obtained from $\zz/9$ by a monic lift of a defining irreducible. It is finite free, and each simple factor after base change is one simple factor over the new ring. Thus lengths over that ring have no degree factor. Compare any two points in a common extension. The variable coefficients only occur multiplied by three, so the lifts of their residues do not matter.
+
+\section{Finding the frame}
+\subsection{The eight possibilities}
+The rank of $g-1$ on $Q/3Q$ is $4m$ for the four nonidentity elements in $\langle x\rangle\cup\langle y\rangle$ and $8m$ for the other four. Indeed each line consists modulo three of $2m$ copies of the regular representation of the opposite cyclic group. On any path before reduction, an elementary quotient of length $p$ drops the rank by at most $p$. For an inclusion of colength $c$ both kernel and cokernel after reduction have dimension at most $c$, so the rank changes by at most $c$ in either direction. This applies directly also at exponent 27. Under the frame bounds of Theorem~\ref{main} the action remains faithful and the two lines of least nonidentity rank are recognizable. Of the 48 possible frames, eight remain.
+
+Reorder the model lines according to a trial frame and let $h_i\in\{1,-1\}$ be the chosen powers. Let $d_1=1,d_2=-1$. In the new generators \eqref{low} retains its form with
+\begin{equation}\label{sign}
+ t_i E_i=3E_i R_i+3s_i E_{3-i}+3W_i L_i,\qquad t_i W_i=3W_i R_i.
+\end{equation}
+Here $R_i$ is the reordered sign matrix multiplied by $h_i$, $s_i=h_i$, and the reordered $L_i$ is multiplied by $h_1 h_2$. To verify this, inversion replaces $t_i$ by $2t_i+t_i^2$. When $h_i=-1$ change $E_i$ to $E_i+3E_{3-i}$. Its added term cancels $t_i^2 E_i=3W_{3-i}$, and the new $W_i,Z_{0,i}$ are obtained by applying the new opposite difference once and twice. In particular $3W_i$ acquires the factor $h_{3-i}$. These changes are invertible on the quotient by $(3,t_1,t_2)$, hence invertible on the generated module.
+
+For unequal powers $R_1=R_2$. For equal powers rescale the second line if necessary so that $s_1=s_2=1$, and interchange the two positions on both lines if necessary to restore $R_i=d_i\diag(I,-I)$. The remaining rules are $t_iZ_{0,i}=0$, $u_i Z_{0,i}=-3W_i$ and the definitions of $W_i,Z_{0,i}$. Indeed $t_i W_i=u_i t_i E_i=3W_i R_i$, since $3u_i E_j=3u_i W_i=0$ for $j=3-i$ in these coordinates. After removing the scalar shifts the first positions then read
+\begin{equation}\label{frames}
+\begin{array}{c|c|c}
+\text{frame}&\text{pair}&\text{color}\\ \hline
+(x,y)&A_1,A_2&\beta_1,\beta_2\\
+(x^{-1},y^{-1})&A_1^t,A_2^t&\beta_1,\beta_2\\
+(y,x)&A_2^t,A_1^t&\beta_2,\beta_1\\
+(y^{-1},x^{-1})&A_2,A_1&\beta_2,\beta_1
+\end{array}
+\end{equation}
+For a transpose, reverse the order of grades in reading the edges. All these changes of coordinates are made on exact models only.
+
+\subsection{Three linked pairs of equations}
+For each candidate frame and each of the nine trial colors $\alpha\in k^2$ take three consecutive pairs of variables $X=(X_1,X_2)$ in the observed exponent-nine module, with a fresh pair at each step. Write $P_i$ for the corresponding variable in the next pair, or zero at the terminal step. For $j=3-i$ put $F_i(X)=(t_i-3d_i)X_i-3X_j$. A step using letter $i$ has equations
+\begin{equation}\label{pure}
+ F_i(X)=3u_i(\alpha_i X_i+P_i),\qquad (t_j+u_j)F_j(X)=0 .
+\end{equation}
+For a single chosen step, one may instead use the pencil equations with two additional variables $Q_1,Q_2$ and parameter $\lambda$,
+\begin{equation}\label{pencil}
+\begin{aligned}
+ (t_1+3)Q_1+t_2Q_2&=0,\\
+ F_1(X)&=3u_1(\alpha_1 X_1+Q_1),\\
+ F_2(X)&=3u_2(\alpha_2 X_2+P_2+\lambda Q_2).
+\end{aligned}
+\end{equation}
+Only the four surviving equal-power frames will need the pencil. Score the full matrix of equations with all terms on the left. Its shape is $6$ by $6$ in the pure case and $7$ by $8$ for a pencil.
+
+\begin{lemma}\label{offset}
+On an equal-power frame put $D_i=L_i^+-\alpha_i I$, with $L_i^+$ the first position of the shifted matrix in that frame. Let $s$ be the rank of the three-step product in execution order, using $D_i$ at a pure step and $D_2-\lambda D_1$ at the pencil. The pure score equals $44m+s$, and the pencil score equals $63m+s$. On an unequal-power frame the pure score is $45m$.
+\end{lemma}
+\begin{proof}
+The head of a variable is its vector of $E$ coefficients modulo three. In the pair $X$ write the coefficients of $X_i$ on $(E_i,W_i,Z_{0,i},E_j,W_j,Z_{0,j})$ as $(p_i,w_i,z_i,a_i,b_i,c_i)$, expressing coefficient conditions below modulo three. Reduction of the active row of \eqref{pure} gives $a_i=b_i=0$. The $3E$ components give
+\[
+ (R_i-d_i I)p_i=0,\qquad p_j=s_i p_i.
+\]
+The inactive row has $Z_{0,i}$ coefficient $a_j$, and its $3W_j,3W_i$ coefficients are respectively
+\[
+ (R_j-d_j I)p_j,\qquad s_jp_j-p_i+(R_i-d_j I)a_j-b_j .
+\]
+Thus $a_j=b_j=0$ and the heads vanish for unequal powers. For equal powers we get a single repeated head in the first position. The remaining active $3W_i$ equation reads
+\[
+ (L_i-\alpha_i I)p_i+(R_i-d_i I)w_i
+      =\text{the $E_i$ coefficient of $P_i$ modulo three}.
+\]
+Hence the first position propagates by $D_i$. Bare $E$ lifts attain every compatible path of heads, since the inactive sum of differences kills the unused $3W_j$ term.
+
+For \eqref{pencil}, reduction of the first row forces the opposite $E,W$ residues of both $Q_i$ to vanish. Their own heads satisfy $(R_1+I)q_1+q_2=q_1+R_2q_2=0$. These are exactly repeated first-position vectors $v$. They lift by $Q_i=E_i v+Z_{0,j}L_j v$, since $t_i Z_{0,j}=-3W_j$. The two active rows likewise force the same first-position head $p$ on the two $X_i$. They give $v=D_1p$ and next head $(D_2-\lambda D_1)p$. These lifts work together. Consequently the image of the full solution space on all heads has length $m-s$, being determined by the initial vector in the product kernel.
+
+For the kernel of this projection set all heads to zero. The nodes decouple because $3u_i$ kills every variable of zero head. A pair of variables has length $40m$. The losses and remaining lengths, in units of $m$, are
+\[
+\begin{array}{lrrrrr}
+\toprule
+ &E\text{ residues}&\text{opposite }W&\text{own }3W&\text{opposite }3W&\text{free}\\
+\midrule
+ \text{pure pair}&8&4&1&2&25\\
+ X\text{ in pencil}&8&4&2&4&22\\
+ Q\text{ in pencil}&8&4&0&4&24\\
+\bottomrule
+\end{array}
+\]
+The own $3W$ constraints have rank $m$ per active letter from $R_i-d_i I$. Each active opposite $3W_j$ is set independently by $c_i$ through $t_i Z_{0,j}=-3W_j$. In the branch row both full $3W$ terms are set this way. The inactive row has no further constraint. These counts retain all allowed triples in the $E,W$ coefficients. Subtracting $75m+(m-s)$ from $120m$, or $96m+(m-s)$ from $160m$, gives the asserted scores. For unequal powers all pure heads are zero.
+\end{proof}
+
+\subsection{Decision rules and pairwise separation}
+On the eight candidate frames and nine colors take the maximum score of the two pure cubes. On the exact model it is $44m+r$ for exactly the four entries of \eqref{frames} with the indicated colors. Indeed the cube of a strictly lowering letter has rank at most $r$, and one of the two letters is invertible on all adjacent edges. A nonzero shift of a nilpotent is invertible. Thus every other score is $45m$. Select the four smallest. The gap $m-r=3r$ survives Lemma~\ref{scores} under the indicated frame bounds.
+
+For these four entries take words beginning with letter 2 and continuing twice with a single letter $i$, and maximize over $i=1,2$. Each three-letter product uses only the three adjacent arrows, since any jump of length at least two makes the total length at least four. A letter invertible on the remaining edges exists in each frame. Hence this maximum, minus $44m$, reads the rank of the first arrow of letter 2. The values in the order of \eqref{frames} are
+\[
+                 r-q,\qquad r,\qquad r,\qquad r.
+\]
+The gap $q$ exceeds the comparison cost $6D$ or $12D$. Selecting the minimum returns the original frame and color. The rule is intrinsic, so an additive automorphism normalizing the faithful image must induce an automorphism fixing that ordered pair pointwise. It centralizes the image.
+
+In the correct frame and color place the pencil on any of the three edges and use a common letter on the other two steps, maximizing over the two choices. By \eqref{edge}, for $\lambda\in\bar k\setminus k$ the resulting score minus $63m$ is $r-b$ at the roots of that edge's polynomial and $r$ elsewhere. Indeed the companion is separable and the scalar block makes no drop on this domain. Lemma~\ref{scores} preserves the strict separation from all nonroots when $b>8D$ at exponent nine or $b>15D$ at exponent 27. The roots still have equal scores by residue field conjugacy. Take the monic product of the distinct minimizing linear factors. When frame and color are given the calculation starts directly with this step.
+
+The minimization has a finite implementation even for unknown $e$. Modulo three, the system matrix is independent of $\lambda$. The length of its image is the rank of that reduction plus the dimension of the image intersected with three times the codomain. The latter space is spanned by images of lifts of a basis of the reduced kernel and by images of generators of three times the domain. In residue coordinates these columns depend affinely on $\lambda$. They have constant rank away from the zeros of a nonzero minor of maximal generic rank, using the empty minor for rank zero. Take the union of these finite exceptional sets for both choices of the other letters and compare with a generic value. The strict minima are in that union. This proves the positive assertions of Theorem~\ref{main}.
+
+\begin{corollary}\label{sep}
+For exact exponent-nine models with the same size parameters, distinct construction frames in a common $G$ have distance at least $q/3$. Distinct ordered polynomial triples in the same frame and color have distance at least $b/4$. For distinct ordered triples the distance $\dist_{\rm un}$ is at least $\min(q/3,b/4)$.
+\end{corollary}
+\begin{proof}
+If the two pairs of cyclic subgroups differ, a rank modulo three changes by $4m$. Otherwise compare the two four-element sets picked by the cube test. If they differ, choose one entry in each set difference. The difference of those two scores changes by $2(m-r)$ along any path. If the sets agree and the winning frames differ, the difference of their direction scores changes by $2q$. The costs per unit length are at most six. For a changed label at a fixed edge with matching frame and color, compare the scores at a root of each polynomial. Their difference changes by $2b$ at cost at most eight per unit. This exhausts all identifications, including color mismatches.
+\end{proof}
+
+\section{Common quotients at exponent nine}
+An efficient comparison can identify the errors in all four positions in a single kernel. We make the change of generators explicit, since using the original generators throughout can give a larger cost.
+
+\begin{lemma}\label{join}
+Allow arbitrary $L_s,L_t$ diagonal by the four positions. Let $P$ be invertible over $k$, diagonal by position and repeated on the two lines. Set $\Delta=L_tP-PL_s$. Suppose $K\subset k^{4m}$ projects in each position onto a space containing the image of the corresponding diagonal block of $\Delta$. Then
+\begin{equation}\label{quotient}
+ Q(L_s)/(3W_sP^{-1}K)\ \simeq\ Q(L_t)/(3W_t K).
+\end{equation}
+One can take $\dim K$ equal to the maximum rank of the four blocks.
+\end{lemma}
+\begin{proof}
+Every $3W$ subspace is fixed pointwise in \eqref{low}. By lifting each diagonal block through the corresponding projection of $K$, choose $H$ with those diagonal blocks and image in $K$. Use subscripts $\mathrm d,\mathrm o$ for parts within and across lines. Choose $A$ within lines with zero diagonal blocks by position such that
+\[
+ [R,A]=H_{\mathrm d}-\Delta,\qquad V=H_{\mathrm o}+AO .
+\]
+Such $A$ exists since the signs on a line differ by a unit. Lift $P$ identically on the two lines, so $BP=PB$ integrally. Send $E_s$ to $v_0=EP+WA+3EV$ using the target rows. Substitution gives
+\begin{equation}\label{err}
+ \T v_0-3v_0 B-3(\U v_0)L_s
+     =3W(\Delta+[R,A]+V-AO)=3WH .
+\end{equation}
+Here the own difference on $3EV$ acts across lines, and $3\U v_0=3WP$ by $3Z_0=0$. The presentation therefore gives a map onto the target quotient, surjective since its head $P$ is invertible and the ideal $(3,t_1,t_2)$ is nilpotent. On $3W_s$ it acts by $P$. Equality of the quotient lengths proves \eqref{quotient}. To obtain the dimension assertion, stack bases of the four images as columns, padding shorter lists by zeros. The longest list ensures independence.
+\end{proof}
+
+\subsection{One observation for every polynomial of given degree}
+Take zero deeper entries and the arrows in \eqref{edge} literally. Fix a monic irreducible $g$ of degree $e$. Use $(f,g,g)$ for the source and $(g,g,g)$ for the target, in the same frame and color. Write $C_g=C(g)$. When $f\ne g$,
+\[
+ C(f)-C_g=u_f e_{\rm last}^t,\qquad u_f\ne0.
+\]
+Choose $P_f\in k[C_g]^\times$ sending $u_f$ to $e_{\rm first}$. This is possible because $k^e$ is one-dimensional over that field. Use $P_f$ on every nonrational copy in all grades of both positive positions and identities elsewhere, taking the full identity for $f=g$. It commutes with the common companion and with the first letter. On line two the positive discrepancy has image in the $b$ first coordinates of grade 1. The transpose discrepancy has image in the $b$ last coordinates of grade 0. Use the same diagonal $K$ joining these two spaces in every comparison. Lemma~\ref{join} gives a single quotient of loss $b$ for all
+\[
+                \frac1e\sum_{d\mid e}\mu(d)3^{e/d}
+\]
+choices of $f$, counted by inversion on subfields. They are distinct as exact actions even with unnamed generators by Corollary~\ref{sep}. Aligning the positive and negative positions independently is allowed here. The quotient maps have no prescribed compatibility with a bilinear form.
+
+\subsection{Exchange of the generators}
+Choose equal color coordinates, zero deeper jumps, and a common label $f$ on all three edges of the source. In the target take the reciprocal $f^*(z)=z^e f(1/z)/f(0)$ on every edge and exchange the frame entries. The permutation exchanging both lines and signs preserves $R,O$. Under this reindexing the pair on the positive positions is the reversed pair of transposes. After reversal of the four grades its nonrational edges are $(C'^t,I)$ for $C'=C(f^*)$.
+
+Write $C_f=C(f)$. There is an invertible $P_0$ with $C'^t P_0 C_f=P_0$ because $C'^t$ and $C_f^{-1}$ have the same irreducible minimal polynomial of full degree. At grade $i$ take $P_i=(C'^t)^i P_0$, so $C'^tP_i=P_{i+1}$ and $P_i=P_{i+1}C_f$. Use the inverse transpose changes on negative positions. This matches the nonrational part exactly. On the scalar part use just the grade reversal.
+
+With $J=E_{10}+E_{21}+E_{32}$ in matrix-unit notation, the two scalar pairs, tensored with $I_q$, are now
+\[
+          (J,J-E_{10}),\qquad (J-E_{32},J).
+\]
+The four discrepancy images lie in the scalar coordinates of grades $3,2,1,0$, respectively. With identity head take $K$ diagonal across these four $q$-spaces. Both losses are $q$. For $f=f^*$ the models before the exchange are identical, and returning to original coordinates exchanges $1+\leftrightarrow2-$ and $1-\leftrightarrow2+$ while reversing grades on the scalar part. This preserves the specified diagonal. The corrections in \eqref{err} act trivially on $3W$ when $P=I$. The quotient therefore has an automorphism exchanging the two generators. Its action is faithful by reduction modulo three.
+
+For every even $e=2a$ one can choose a root of order $3^a+1$ in $\F_{3^e}^\times$. Raising to $3^a$ inverts it. Its degree is $e$, since no proper divisor of $e$ exceeds $a$ and $3^a+1>3^a-1$. This supplies a self-reciprocal label. The smallest example is $z^2+1$. For arbitrary $e$ the exchange still supplies two frame explanations. The zero deeper entries are deliberate. Under reversed transpose, a jump of full rank from grade $0$ to $2$ can become one from $1$ to $3$, with difference of rank $2r$.
+
+\subsection{Named and unnamed distances can separate}
+Take distinct labels at the two ends, no deep jumps and a fixed color. Keep the scalar part as in \eqref{edge} in both models. On the nonrational summands take the second pair to be the reversed-grade transpose of the first, letter by letter. With the same construction frame, Corollary~\ref{sep} gives distance at least $b/4$. Inverting both generators on the second model and reversing grades aligns the nonrational parts. The scalar patterns of letter 2 are now $(0,1,1)$ and $(1,1,0)$, giving discrepancy rank $2q$ on each affected position. Lemma~\ref{join} gives $\dist_{\rm un}\le4q$. With fixed $q$ this bounds the unnamed distance as the named distance tends to infinity, even when both exact normalizers centralize $G$.
+
+\section{Lifting the quotient with the last coefficient fixed}
+Simply applying \eqref{err} to \eqref{high} omits terms involving $3Z_0$. We describe the correction without changing $C$.
+\begin{lemma}\label{upper}
+In the setting of Lemma~\ref{join} let $C_t P=P C_s$ over $k$, and let $U=U_1\oplus U_2$ be the direct sum of the two line projections of $K$. In target coordinates put
+\begin{equation}\label{stable}
+ \mathcal K=3WK\oplus9E\Phi U.
+\end{equation}
+Then $M(L_t,C_t)/\mathcal K$ is a quotient of both exponent-27 modules. Each loss is $\dim K+\dim U\le3\dim K$.
+\end{lemma}
+\begin{proof}
+Applying the two differences to $3WK$ gives exactly the two independent parts of $9E\Phi U$, fixed pointwise. Thus \eqref{stable} is the smallest stable subgroup containing this chosen $3WK$.
+
+Use $P,A,V,H,v_0$ as in Lemma~\ref{join}, put $\Psi=\Phi^{-1}$ and define
+\[
+ {\cal R}(v)=\T v-3vB-3(\U v)L_s-9vC_s.
+\]
+A direct expansion gives
+\begin{equation}\label{toperr}
+ {\cal R}(v_0)=3WH+9E\Phi F,\qquad
+ F=\Psi(BOA-VB)+L_t A-A L_s .
+\end{equation}
+In particular $3\U v_0=3WP+9E\Phi A$, which forces the term $-A L_s$. The last coefficient cancels by hypothesis. Over $k$ we seek $V_0,D_0$ within lines and $J_0$ across lines with
+\begin{equation}\label{solve}
+ F+\Psi[B,V_0]+RD_0-D_0B+J_0=Y,\qquad \im Y\subset U .
+\end{equation}
+Indeed the corrected generator image
+\begin{equation}\label{correct}
+          v=v_0+3EV_0+Z_0D_0+3WJ_0
+\end{equation}
+contributes the three correction terms in that order, after extracting $9E\Phi$. The last one comes from applying the opposite difference to $3W$.
+
+To solve \eqref{solve}, for the position $j\in\{+,-\}$ identify the two copies on the two lines. Denote the diagonal block of $F$ there by $F_{ij}$ and the projection of $U_i$ by $U_{ij}$. Then
+\[
+                 \im(F_{1j}-F_{2j})\subset U_{1j}+U_{2j}.
+\]
+Indeed $A$ changes sign position, whereas $B,O,\Psi,L_s,L_t$ preserve it. Since $V=H_{\mathrm o}+AO$, only $-\Psi H_{\mathrm o}B$ can contribute on the diagonal. The image of $H_{\mathrm o}$ lies in $U$ and the blocks of $\Psi$ at a given sign position are scalars. Split the displayed difference linearly as the difference of maps into $U_{1j},U_{2j}$ and lift each through its projection from $U_i$. This defines $Y$ independently on the four column blocks. Thus $F-Y$ has equal diagonal blocks across lines at each position.
+
+Take $V_0$ diagonal by position. On both copies of position $j$ the diagonal correction $\Psi[B,V_0]$ is $R_{1j}(V_{0,1j}-V_{0,2j})/2$, with $R_{1j}=\pm I$ the corresponding sign on line one. Cancel the common blocks this way. The remaining within-line entries switch sign and are canceled by $[R,D_0]$. The term $-D_0O$ is across lines, so $J_0$ can cancel all remaining entries. This proves \eqref{solve}.
+
+Send the source rows $E_s,W_s,Z_{0,s}$ to $v,\U v,\U^2v$ modulo $\mathcal K$. For \eqref{correct} one has $9\U v=0$ and $3\U^2v=9v\Phi$. In the second equality only the $EP$ term contributes and $P$ commutes with $\Phi$. The remaining additive order relations follow. The own relation on $E_s$ holds by \eqref{solve}. Applying the opposite difference once and twice gives the other own relations by commutativity, using $9t_i v_j=0$ and $3\U^2v=9v\Phi$. The opposite cubic gives the last opposite relation. The head $P$ gives surjectivity. Both original modules have equal length.
+\end{proof}
+
+For the spectral comparison above take $C_t=C_s=0$. Its $K$ is supported on line two, so $\dim U=b$ and all losses are $2b$. For generator exchange in any degree use the same transformation as at exponent nine. The combined permutation commutes with $R,O$, and the repeated changes of coordinates can be lifted identically on the two lines. Intertwining $L$ modulo three suffices for the term $3WL$, and $C$ remains zero. Lemma~\ref{upper} gives loss $3q$.
+
+To exhibit an automorphism of one observed quotient in even degree, take a self-reciprocal $f$ and equal color coordinates. Use the designed source and an auxiliary target with scalar pattern $(1,1,1)$, both with $C=0$. On the target take the same diagonal $K$ in grades $3,2,1,0$. With $P=I$ the discrepancy uses just the last two positions, and \eqref{stable} gives cost $3q$. On the auxiliary target the exchange combined with grade reversal and the companion changes preserves the action up to exchange of generators. It preserves $K$ and its line closure $U$, hence descends to the quotient. Faithfulness survives modulo three. This completes Theorem~\ref{main}.
+
+For the dual convention, $(M/9M)^\vee=M^\vee[9]$ under the precomposition duality. One must use the quotient or the corresponding dual subgroup consistently. In particular, the factor of two in passing a general inclusion through reduction in Lemma~\ref{scores} is separate from the factor of two for a path through a common observation.
+
+\section{Relation to representation embeddings}
+Bongartz \cite[\S2.1 and \S3.1, Corollary 1]{bongartz} treats the Gelfand--Ponomarev embedding of matrix pairs into modules over a commutative two-variable algebra truncated in degree three, under a standing algebraically closed field convention. Gregory and Prest \cite[Theorem 4.3]{gp} give recovery by interpretation functors for finitely controlled representation embeddings of finite-dimensional algebras. These provide precedents for encoding matrix pairs and reading data by linear equations.
+
+For clarity, the elementary equal-characteristic comparison works directly over $k=\F_3$. Put $T=k[s,t]/(s,t)^3$, a quotient of $k[G]$ by sending $x,y$ to $1+s,1+t$. Send a pair $(V,A_1,A_2)$ to
+\[
+ (T\otimes_k V)/\{s^2\otimes v+st\otimes A_1v+t^2\otimes A_2v:v\in V\}.
+\]
+The relation subspace lies in the socle. Eliminating its $s^2$ coordinate displays five functorial vector-space copies of $V$, proving exactness. Any module map induces a head map $P$ that respects these relations, so $PA_i=A'_iP$. Every intertwiner lifts by tensoring. The ideal of head-zero maps has cube zero by the radical filtration. Thus isomorphisms are reflected, and a nontrivial splitting would induce a nontrivial head idempotent. This explains the representation embedding over the finite field without invoking scalar descent.
+
+Fix the frame and use just the positive positions in \eqref{low}, so $R$ has scalar signs $1,-1$ on the two lines. Allow the two $L_i$ to be arbitrary endomorphisms of the same space. On this category of presentations, taking heads gives a full essentially surjective functor to pairs of endomorphisms with simultaneous intertwiners. Its kernel ideal has fourth power zero.
+
+Indeed, put $\mathfrak m=(3,t_1,t_2)$. In the image of each source $E_i$ the own relation modulo three forces the opposite-line $E,W$ residues to vanish. Comparing $3E$ terms makes the two diagonal head maps equal. Comparing the same-line $3W$ terms gives $L_{t,i}P=PL_{s,i}$ since the scalar signs commute with the within-line corrections. Conversely any simultaneous intertwiner lifts by the same integral lift on both lines. Taking heads respects composition, and every pair occurs. The successive radical powers of the target are spanned by $(3E,W,Z_0)$, $(3W,Z_0)$, $(3W)$ and zero. A head-zero map drops each power by at least one step, proving the assertion.
+
+An additive functor in the reverse direction cannot send a nonzero pair to its order-nine presentation. Three times the identity vanishes in the source and survives in the target. Also, adjoining a transpose copy is contravariant on maps.
+
+\section{Finite checks and their limits}
+The companion files contain two checks with different purposes. In \texttt{../tests/recover.py} the degree is two, with the three distinct polynomials $z^2+1,z^2+z+2,z^2+2z+2$ in order. The test hides the frame and treats a nonsplit quotient of length loss one and a submodule of colength one. Repeated identical direct summands are compressed by adding image lengths for each individual equation matrix before taking maxima. For each of the two errors the following gaps are observed.
+\[
+\begin{array}{rrrrr}
+\toprule
+ b&q&\text{color gap}&\text{direction gap}&\text{spectral gap at each edge}\\
+\midrule
+ 9&7&75&6&8\\
+ 8&7&69&6&7\\
+ 9&6&72&5&8\\
+ 8&6&66&5&7\\
+\bottomrule
+\end{array}
+\]
+The first row is strictly inside the guaranteed region. Success on its boundary for these particular errors supplies no universal guarantee there.
+
+The independent program \texttt{stress27.py} checks Lemma~\ref{upper} on general block diagonal data, without imposing \eqref{edge}. For each $m=2,\ldots,6$ and each $1\le w<m$ it draws five samples of width $w$ in each of three configurations for $K$. These are a general subspace, four repeated projections with signs, and support on one line. The calculation solves for the corrections in \eqref{solve}, constructs maps on the independent additive basis, checks surjectivity modulo three, and compares both actions on every column modulo \eqref{stable}. All 225 corrected maps passed, including 90 with $C_s=C_t=0$. In these same samples the raw images $v_0$ failed the comparison in all 225 cases. This is a negative control for the omitted correction, without any assertion that the correction always has to be nonzero.
+
+\paragraph{Status.}
+This local research draft and its derivations were prepared with generative AI. The proofs have undergone an AI-assisted internal check. No independent human review or formal verification is claimed. The statements concern finite modules alone. The numerical checks accompanying the draft illustrate selected cases and are not needed in the proofs. No priority claim is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bongartz}
+K. Bongartz, \emph{Representation embeddings and the second Brauer--Thrall conjecture},
+\href{https://arxiv.org/pdf/1611.02017v5}{arXiv:1611.02017v5}.
+\bibitem{bss}
+P. Bubenik, J. Scott and D. Stanley,
+\emph{Exact weights, path metrics, and algebraic Wasserstein distances},
+\href{https://arxiv.org/pdf/1809.09654v4}{arXiv:1809.09654v4}.
+\bibitem{gp}
+L. Gregory and M. Prest,
+\emph{Representation embeddings, interpretation functors and controlled wild algebras},
+\href{https://arxiv.org/pdf/1411.3221v2}{arXiv:1411.3221v2}.
+\end{thebibliography}
+\end{document}

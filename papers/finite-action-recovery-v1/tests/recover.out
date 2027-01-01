@@ -1,0 +1,56 @@
+40 toy image groups checked by exhaustive enumeration.
+First blocks in order: companion, marker, joint quotient, joint submodule.
+Lengths: [160, 80, 239, 239]
+All action, comparison-map and nonsplitting checks passed.
+b,q 9 7 quotient ranks (400, 400, 400, 400, 800, 800, 800, 800) cube histogram [(22, 4), (97, 32), (99, 12), (100, 24)] gaps 75 6
+ marker winners and centered scores [((((2, 2), (2, 1)), (2, 1)), 16), ((((1, 1), (1, 2)), (2, 1)), 22), ((((1, 2), (1, 1)), (1, 2)), 22), ((((2, 1), (2, 2)), (1, 2)), 22)]
+ edge 0 [12, 12, 20, 20, 20, 20] monic coefficients (0, 1)
+ edge 1 [20, 20, 12, 12, 20, 20] monic coefficients (1, 2)
+ edge 2 [20, 20, 20, 20, 12, 12] monic coefficients (2, 2)
+b,q 9 7 submodule ranks (401, 401, 401, 401, 799, 799, 799, 799) cube histogram [(19, 4), (94, 68)] gaps 75 6
+ marker winners and centered scores [((((2, 2), (2, 1)), (2, 1)), 13), ((((1, 1), (1, 2)), (2, 1)), 19), ((((1, 2), (1, 1)), (1, 2)), 19), ((((2, 1), (2, 2)), (1, 2)), 19)]
+ edge 0 [9, 9, 17, 17, 17, 17] monic coefficients (0, 1)
+ edge 1 [17, 17, 9, 9, 17, 17] monic coefficients (1, 2)
+ edge 2 [17, 17, 17, 17, 9, 9] monic coefficients (2, 2)
+b,q 8 7 quotient ranks (368, 368, 368, 368, 736, 736, 736, 736) cube histogram [(20, 4), (89, 32), (91, 12), (92, 24)] gaps 69 6
+ marker winners and centered scores [((((2, 2), (2, 1)), (2, 1)), 14), ((((1, 1), (1, 2)), (2, 1)), 20), ((((1, 2), (1, 1)), (1, 2)), 20), ((((2, 1), (2, 2)), (1, 2)), 20)]
+ edge 0 [11, 11, 18, 18, 18, 18] monic coefficients (0, 1)
+ edge 1 [18, 18, 11, 11, 18, 18] monic coefficients (1, 2)
+ edge 2 [18, 18, 18, 18, 11, 11] monic coefficients (2, 2)
+b,q 8 7 submodule ranks (369, 369, 369, 369, 735, 735, 735, 735) cube histogram [(17, 4), (86, 68)] gaps 69 6
+ marker winners and centered scores [((((2, 2), (2, 1)), (2, 1)), 11), ((((1, 1), (1, 2)), (2, 1)), 17), ((((1, 2), (1, 1)), (1, 2)), 17), ((((2, 1), (2, 2)), (1, 2)), 17)]
+ edge 0 [8, 8, 15, 15, 15, 15] monic coefficients (0, 1)
+ edge 1 [15, 15, 8, 8, 15, 15] monic coefficients (1, 2)
+ edge 2 [15, 15, 15, 15, 8, 8] monic coefficients (2, 2)
+b,q 9 6 quotient ranks (384, 384, 384, 384, 768, 768, 768, 768) cube histogram [(21, 4), (93, 32), (95, 12), (96, 24)] gaps 72 5
+ marker winners and centered scores [((((2, 2), (2, 1)), (2, 1)), 16), ((((1, 1), (1, 2)), (2, 1)), 21), ((((1, 2), (1, 1)), (1, 2)), 21), ((((2, 1), (2, 2)), (1, 2)), 21)]
+ edge 0 [11, 11, 19, 19, 19, 19] monic coefficients (0, 1)
+ edge 1 [19, 19, 11, 11, 19, 19] monic coefficients (1, 2)
+ edge 2 [19, 19, 19, 19, 11, 11] monic coefficients (2, 2)
+b,q 9 6 submodule ranks (385, 385, 385, 385, 767, 767, 767, 767) cube histogram [(18, 4), (90, 68)] gaps 72 5
+ marker winners and centered scores [((((2, 2), (2, 1)), (2, 1)), 13), ((((1, 1), (1, 2)), (2, 1)), 18), ((((1, 2), (1, 1)), (1, 2)), 18), ((((2, 1), (2, 2)), (1, 2)), 18)]
+ edge 0 [8, 8, 16, 16, 16, 16] monic coefficients (0, 1)
+ edge 1 [16, 16, 8, 8, 16, 16] monic coefficients (1, 2)
+ edge 2 [16, 16, 16, 16, 8, 8] monic coefficients (2, 2)
+b,q 8 6 quotient ranks (352, 352, 352, 352, 704, 704, 704, 704) cube histogram [(19, 4), (85, 32), (87, 12), (88, 24)] gaps 66 5
+ marker winners and centered scores [((((2, 2), (2, 1)), (2, 1)), 14), ((((1, 1), (1, 2)), (2, 1)), 19), ((((1, 2), (1, 1)), (1, 2)), 19), ((((2, 1), (2, 2)), (1, 2)), 19)]
+ edge 0 [10, 10, 17, 17, 17, 17] monic coefficients (0, 1)
+ edge 1 [17, 17, 10, 10, 17, 17] monic coefficients (1, 2)
+ edge 2 [17, 17, 17, 17, 10, 10] monic coefficients (2, 2)
+b,q 8 6 submodule ranks (353, 353, 353, 353, 703, 703, 703, 703) cube histogram [(16, 4), (82, 68)] gaps 66 5
+ marker winners and centered scores [((((2, 2), (2, 1)), (2, 1)), 11), ((((1, 1), (1, 2)), (2, 1)), 16), ((((1, 2), (1, 1)), (1, 2)), 16), ((((2, 1), (2, 2)), (1, 2)), 16)]
+ edge 0 [7, 7, 14, 14, 14, 14] monic coefficients (0, 1)
+ edge 1 [14, 14, 7, 7, 14, 14] monic coefficients (1, 2)
+ edge 2 [14, 14, 14, 14, 7, 7] monic coefficients (2, 2)
+Spectral order [(0, 1), (0, 2), (1, 1), (1, 2), (2, 1), (2, 2)]
+mode 2 affine envelopes certified; marker gap q-1, spectral gap b-1.
+ b=q=1: four marker ties at 0 and six spectral ties per edge at -2
+mode 3 affine envelopes certified; marker gap q-1, spectral gap b-1.
+ b=q=1: four marker ties at -3 and six spectral ties per edge at -5
+quotient pure raw loss histogram [(0, 24), (1, 12), (2, 6), (3, 106)]
+quotient pencil raw loss histogram [(3, 2), (4, 16), (5, 18)]
+submodule pure raw loss histogram [(5, 7), (6, 141)]
+submodule pencil raw loss histogram [(6, 4), (7, 16), (8, 16)]
+Marker clean / deleting own inactive multiplier 176 156
+Distinct cached systems 736
+Finite examples only. No arithmetic realization or constant optimality claim.

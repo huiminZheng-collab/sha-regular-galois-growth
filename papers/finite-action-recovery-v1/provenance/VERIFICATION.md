@@ -1,0 +1,21 @@
+# Finite-action recovery, version 1: byte verification
+
+The eight approved scientific files retain their exact bytes. The input inventory is reproduced as provenance/INPUT-SHA256SUMS, SHA-256 dba83abcb9e49f6a8cc584cc13c9720a54ac61374c09f0426eb08311469e527e. It binds all eight files, including the ten-page reference PDF, paper/recovery.pdf, SHA-256 281399f127b297b4be0d6aeb54ed144a5717fd6ae5a32a08591e5ac6986a46ca. No parent-directory draft, ZIP, arithmetic result or later volume is included. No new license is granted.
+
+This publication contains only finite modules from Volumes 37-38: recovery of generators and polynomial labels under length errors, with order-of-growth upper and lower bounds. One-endpoint error D and a path through a common observation of length 2D are distinct. The hypotheses at exponents nine and twenty-seven differ. At exponent twenty-seven the C=0 failure of the naive bound requires the correction retained in the manuscript. Optimal numerical constants and arithmetic realization are not claimed. The 736 closed-system tests and 225 oblique quotient tests are finite illustrations; they do not prove an arithmetic statement. Targeted references and their limits remain in paper/README.md. The draft discloses AI generation and internal AI review, with no established independent human or formal verification or priority claim.
+
+From this version directory run:
+
+~~~text
+python -I -B provenance/verify.py --openssl openssl --replay
+~~~
+
+The replay needs Python and NumPy; the recorded environment is Python 3.12.4 and NumPy 2.2.0. The byte/signature verifier needs OpenSSL 3 and Python's standard library. It compares each program's standard output line by line with its frozen .out. Assertions must remain enabled. The original scripts use assert __debug__, which is itself removed under -O; do not treat optimized execution as verification. The publication verifier explicitly rejects -O with a non-assert guard and launches ordinary child interpreters. No scientific script was modified. Keep generated files outside this strict version subtree.
+
+Both canonical programs passed with assertions enabled from a clean desk copy. The original ten-page PDF was rendered and inspected. Two clean pdfLaTeX passes reproduced the page count and extracted text, without claiming byte-identical rebuilt PDFs. The original PDF remains the byte reference. These packaging checks are not a new mathematical review.
+
+provenance/SHA256SUMS is the final thirteen-entry inventory: eight scientific files, the input inventory, this explanation, public key, trusted root and verifier. It is anonymously signed with the established Ed25519 key and independently RFC3161 timestamped. Seven envelope files (final inventory, detached signature, original query and response, extracted token, saved chain and derived record) are checked separately to avoid self-reference. There are twenty files in this new version subtree. All prior repository files, tags, signatures and timestamps remain unchanged.
+
+The public key DER SPKI SHA-256 is c9d5500200f245ff82adc8f4bff8c88ff98a5ec50b95db3b05ea647f5c01280d. Content and Git identity are anonymous, while the GitHub account and reused public key remain linkable. The private key is not distributed. The Git commit itself is unsigned. The Ed25519 signature binds the final inventory; it does not identify a human author or certify mathematical correctness.
+
+Only the final manifest SHA-256 digest, positive nonce and protocol fields are sent to DigiCert's RFC3161 service. Verification checks Granted, SHA-256 query/reply/data imprints, matching nonce, serial, policy, UTC signing time, CMS signature, certificate validity and an explicit trust chain at signing time. Only DigiCert Trusted Root G4 is used for the independent CMS check, DER SHA-256 552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988. The original TSQ/TSR, token, chain and root are retained; no online revocation retrieval is performed. record.json contains the signed UTC time and UTC+08:00 conversion. Signatures and timestamps provide byte binding and time evidence, not authorship, correctness, novelty, priority, acceptance or review. Git/local dates are process records. No GitHub Release, tag or other venue action is included.

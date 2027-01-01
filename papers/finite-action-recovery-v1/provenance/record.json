@@ -1,0 +1,23 @@
+{
+  "chain_pem_sha256": "1457ae2f7e0ca61b86379cc2ac70eb3037480639aa8a82a228348ae15bcffb64",
+  "key_spki_sha256": "c9d5500200f245ff82adc8f4bff8c88ff98a5ec50b95db3b05ea647f5c01280d",
+  "root_der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+  "signature_sha256": "b7380586f49e3eb8386b4305b914a3c7479cfed69e049b90586196c26e332452",
+  "timestamps": [
+    {
+      "bytes": 1109,
+      "input": "provenance/SHA256SUMS",
+      "nonce": "0x43AB3645CBE0D47C",
+      "policy": "2.16.840.1.114412.7.1",
+      "query_sha256": "8743f121d127bad4123ae36a5789df1ee8480be9787b2bfe81d28ef72b9626aa",
+      "reply_sha256": "4ab3a44e843b8f40b4d321554115832ca9aab79f49c08be447fc703b319d70a6",
+      "serial": "0x794ED44F96EDC7E6C9F1F65B49A2C2FE",
+      "sha256": "05805cb92698ce7e008f0610b1963571e8afada93cbd279dc8e47333d40feac7",
+      "tsa": "unspecified",
+      "utc": "2027-01-01T12:12:40+00:00",
+      "utc_plus_8": "2027-01-01T20:12:40+08:00"
+    }
+  ],
+  "token_der_sha256": "3254f9859a996fd181aa20e21017dcd10d8024be3eba60505367dd24e7106e02",
+  "tsa_endpoint": "http://timestamp.digicert.com"
+}
